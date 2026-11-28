@@ -84,7 +84,10 @@ test('a folder inside a stage folder takes the stage colour, a named one keeps i
     assert.notEqual(now[room].n02journal.before.mask, now[room].floor.before.mask, 'Journal lost its own glyph');
     assert.equal(now[room].wfloor04.textColor, rgb(STAGE.control[room]), `a Notes subfolder is not Control in the ${room} room`);
     assert.equal(now[room].wfloor09.textColor, rgb(STAGE.refine[room]), `an AI subfolder is not Refine in the ${room} room`);
-    assert.deepEqual(now[room].wdate03, now[room].date, `a Journal date folder is styled unlike a daily date folder in the ${room} room`);
+    /* 1.11.0 (Tom, 2026-11-28): date folders and AI Chat sessions are in their stage too; until 1.10.0 they stayed plain */
+    assert.equal(now[room].wdate03.textColor, rgb(STAGE.control[room]), `a Journal date folder is not Control in the ${room} room`);
+    assert.equal(now[room].date2.textColor, rgb(STAGE.input[room]), `a Daily Notes month folder is not Input in the ${room} room`);
+    assert.equal(now[room].session.textColor, rgb(STAGE.control[room]), `an AI Chat session folder is not in its stage in the ${room} room`);
   }
 });
 

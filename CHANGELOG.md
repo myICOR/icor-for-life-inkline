@@ -8,6 +8,23 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 1.11.0 (2026-11-28)
+
+- The content of a coloured folder takes that folder's colour (Tom, 2026-11-28). Everything inside a stage folder, at any
+  depth, now reads in the stage's colour: subfolders with their name and glyph as before, and now files and the collapse
+  chevrons too, a step softer (70% of the stage colour over the row colour; chevrons at 60%), so the folder on top and
+  the folder names still stand out. Hover, the open note and a selection keep their own colours.
+- It works by inheritance (rooms section 1.3): the folder's container carries `--room-branch` / `--room-branch-paper`,
+  and its children redefine Obsidian's own `--nav-item-color` and `--nav-collapse-icon-color`. The nearest coloured
+  folder wins, so a subfolder a member coloured differently hands on its own colour. ICOR Interface 0.13.0 sets the
+  branch (`data-icor-branch`) on every folder it colours; without it, the stage folders set it by full name (2.4).
+- Fixed: dated folders under a stage folder ("08 Workbench/2026-11-28 ...") showed grey. The `/20` test that kept date
+  trees and AI Chat sessions plain also caught them; it is gone, and date folders and sessions are in their stage too.
+- The ICOR for Life banner is centred (Tom: "seems offset to the right"). The banner's box was centred, but the artwork
+  inside the 640x160 image was not: 92px of transparent margin on the left and 67px on the right (dark), 133px and 117px
+  (light). Both images are shifted left inside the same canvas, nothing cropped, and re-encoded at the same size.
+
+
 ## 1.10.0 (2026-11-28)
 
 - The Workbench layout: without ICOR Interface, the file explorer still colours the twelve folders of ICOR for Life 3.0 by

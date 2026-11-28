@@ -12,9 +12,10 @@
  * folders under their names from before the stage layout, folders whose
  * number matches a stage folder but whose name does not (06 AI Team, 03 WiP),
  * named subfolders, an unnamed folder inside a stage folder (the family
- * floor), a date-nested folder and an AI-session folder (both excluded from
- * the floor), a plain root folder that must stay untouched, and the
- * housekeeping files.
+ * floor), a date-nested folder and an AI-session folder (excluded from the
+ * floor until 1.10.0, in their stage since 1.11.0), a plain root folder that
+ * must stay untouched, and the housekeeping files. 1.11.0 re-recorded the
+ * baseline for exactly those four probes (date, date2, wdate03, session).
  */
 
 import { execFileSync } from 'node:child_process';

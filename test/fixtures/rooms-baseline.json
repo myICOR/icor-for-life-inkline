@@ -267,15 +267,21 @@
    "after": "none"
   },
   "wdate03": {
-   "roomColor": "",
+   "roomColor": "#52f49a",
    "borderLeft": "0px none rgb(0, 0, 0)",
    "background": "rgba(0, 0, 0, 0)",
    "opacity": "1",
    "arrow": "block",
-   "textSize": "16px",
-   "textColor": "rgb(0, 0, 0)",
-   "textDisplay": "block",
-   "before": "none",
+   "textSize": "14px",
+   "textColor": "rgb(82, 244, 154)",
+   "textDisplay": "flex",
+   "before": {
+    "w": "14px",
+    "h": "14px",
+    "mr": "6px",
+    "bg": "rgb(82, 244, 154)",
+    "mask": "svg#52d66a44:325"
+   },
    "after": "none"
   },
   "s00": {
@@ -800,39 +806,57 @@
    "after": "none"
   },
   "date": {
-   "roomColor": "",
+   "roomColor": "#5271fc",
    "borderLeft": "0px none rgb(0, 0, 0)",
    "background": "rgba(0, 0, 0, 0)",
    "opacity": "1",
    "arrow": "block",
-   "textSize": "16px",
-   "textColor": "rgb(0, 0, 0)",
-   "textDisplay": "block",
-   "before": "none",
+   "textSize": "14px",
+   "textColor": "rgb(82, 113, 252)",
+   "textDisplay": "flex",
+   "before": {
+    "w": "14px",
+    "h": "14px",
+    "mr": "6px",
+    "bg": "rgb(82, 113, 252)",
+    "mask": "svg#52d66a44:325"
+   },
    "after": "none"
   },
   "date2": {
-   "roomColor": "",
+   "roomColor": "#5271fc",
    "borderLeft": "0px none rgb(0, 0, 0)",
    "background": "rgba(0, 0, 0, 0)",
    "opacity": "1",
    "arrow": "block",
-   "textSize": "16px",
-   "textColor": "rgb(0, 0, 0)",
-   "textDisplay": "block",
-   "before": "none",
+   "textSize": "14px",
+   "textColor": "rgb(82, 113, 252)",
+   "textDisplay": "flex",
+   "before": {
+    "w": "14px",
+    "h": "14px",
+    "mr": "6px",
+    "bg": "rgb(82, 113, 252)",
+    "mask": "svg#52d66a44:325"
+   },
    "after": "none"
   },
   "session": {
-   "roomColor": "",
+   "roomColor": "#52f49a",
    "borderLeft": "0px none rgb(0, 0, 0)",
    "background": "rgba(0, 0, 0, 0)",
    "opacity": "1",
    "arrow": "block",
-   "textSize": "16px",
-   "textColor": "rgb(0, 0, 0)",
-   "textDisplay": "block",
-   "before": "none",
+   "textSize": "14px",
+   "textColor": "rgb(82, 244, 154)",
+   "textDisplay": "flex",
+   "before": {
+    "w": "14px",
+    "h": "14px",
+    "mr": "6px",
+    "bg": "rgb(82, 244, 154)",
+    "mask": "svg#52d66a44:325"
+   },
    "after": "none"
   },
   "plain": {
@@ -1164,15 +1188,21 @@
    "after": "none"
   },
   "wdate03": {
-   "roomColor": "",
+   "roomColor": "#2a7c4f",
    "borderLeft": "0px none rgb(0, 0, 0)",
    "background": "rgba(0, 0, 0, 0)",
    "opacity": "1",
    "arrow": "block",
-   "textSize": "16px",
-   "textColor": "rgb(0, 0, 0)",
-   "textDisplay": "block",
-   "before": "none",
+   "textSize": "14px",
+   "textColor": "rgb(42, 124, 79)",
+   "textDisplay": "flex",
+   "before": {
+    "w": "14px",
+    "h": "14px",
+    "mr": "6px",
+    "bg": "rgb(42, 124, 79)",
+    "mask": "svg#52d66a44:325"
+   },
    "after": "none"
   },
   "s00": {
@@ -1697,39 +1727,57 @@
    "after": "none"
   },
   "date": {
-   "roomColor": "",
+   "roomColor": "#4863de",
    "borderLeft": "0px none rgb(0, 0, 0)",
    "background": "rgba(0, 0, 0, 0)",
    "opacity": "1",
    "arrow": "block",
-   "textSize": "16px",
-   "textColor": "rgb(0, 0, 0)",
-   "textDisplay": "block",
-   "before": "none",
+   "textSize": "14px",
+   "textColor": "rgb(72, 99, 222)",
+   "textDisplay": "flex",
+   "before": {
+    "w": "14px",
+    "h": "14px",
+    "mr": "6px",
+    "bg": "rgb(72, 99, 222)",
+    "mask": "svg#52d66a44:325"
+   },
    "after": "none"
   },
   "date2": {
-   "roomColor": "",
+   "roomColor": "#4863de",
    "borderLeft": "0px none rgb(0, 0, 0)",
    "background": "rgba(0, 0, 0, 0)",
    "opacity": "1",
    "arrow": "block",
-   "textSize": "16px",
-   "textColor": "rgb(0, 0, 0)",
-   "textDisplay": "block",
-   "before": "none",
+   "textSize": "14px",
+   "textColor": "rgb(72, 99, 222)",
+   "textDisplay": "flex",
+   "before": {
+    "w": "14px",
+    "h": "14px",
+    "mr": "6px",
+    "bg": "rgb(72, 99, 222)",
+    "mask": "svg#52d66a44:325"
+   },
    "after": "none"
   },
   "session": {
-   "roomColor": "",
+   "roomColor": "#2a7c4f",
    "borderLeft": "0px none rgb(0, 0, 0)",
    "background": "rgba(0, 0, 0, 0)",
    "opacity": "1",
    "arrow": "block",
-   "textSize": "16px",
-   "textColor": "rgb(0, 0, 0)",
-   "textDisplay": "block",
-   "before": "none",
+   "textSize": "14px",
+   "textColor": "rgb(42, 124, 79)",
+   "textDisplay": "flex",
+   "before": {
+    "w": "14px",
+    "h": "14px",
+    "mr": "6px",
+    "bg": "rgb(42, 124, 79)",
+    "mask": "svg#52d66a44:325"
+   },
    "after": "none"
   },
   "plain": {
