@@ -8,6 +8,13 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 1.10.0 (2026-11-28)
+
+- The Workbench layout: without ICOR Interface, the file explorer still colours the twelve folders of ICOR for Life 3.0 by
+  ICOR stage, each with its icon and its name minus the number: 02 My Life, 03 Journal, 04 Notes, 05 Contacts,
+  06 Sources, 10 Files and 11 Databases (Control), 07 Planner and 08 Workbench (Output), and 09 AI in the new Refine
+  colour #FFB547 (#916728 on paper, 4.5:1). The early 3.0 names keep their colours until a vault moves.
+
 ## 1.9.0 (2026-11-23)
 
 - Tooltips are INKLINE's one tooltip (`.ik-tip`, DESIGN 13): a small solid label in the body face (600 12.5px/1.25),

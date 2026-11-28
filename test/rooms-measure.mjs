@@ -36,6 +36,19 @@ export const BASELINE = resolve(repo, 'test', 'fixtures', 'rooms-baseline.json')
    otherwise, the family floor, named subfolders, the exclusions and the
    plain folders. */
 export const TREE = [
+  ['w02', '02 My Life'],          /* the Workbench layout: Control */
+  ['w03', '03 Journal'],
+  ['w04', '04 Notes'],
+  ['w05', '05 Contacts'],
+  ['w06', '06 Sources'],
+  ['w07', '07 Planner'],          /* Output */
+  ['w08', '08 Workbench'],
+  ['w09', '09 AI'],               /* Refine */
+  ['w10', '10 Files'],            /* Control */
+  ['w11', '11 Databases'],
+  ['wfloor04', '04 Notes/Clients'],
+  ['wfloor09', '09 AI/Log'],
+  ['wdate03', '03 Journal/2026'],
   ['s00', '00 Daily Notes'],      /* Input */
   ['s01', '01 Inbox'],            /* Input */
   ['s02', '02 Inner World'],      /* Control */

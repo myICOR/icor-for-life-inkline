@@ -41,7 +41,7 @@ settings:
     default: false
   - id: icor-rooms-off
     title: Turn off folder icons and colors
-    description: The ICOR stage folders (00 Daily Notes to 06 Planner) keep their numbers and Obsidian's default folder look.
+    description: The ICOR stage folders (00 Daily Notes to 11 Databases) keep their numbers and Obsidian's default folder look.
     type: class-toggle
     default: false
   - id: icor-scaffold-chrome

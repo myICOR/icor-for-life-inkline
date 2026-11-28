@@ -49,11 +49,16 @@ const STAGE = {
   input: { ink: '#5271fc', paper: '#4863de' },
   control: { ink: '#52f49a', paper: '#2a7c4f' },
   output: { ink: '#fd63ff', paper: '#ac43ad' },
+  refine: { ink: '#ffb547', paper: '#916728' },
 };
 const TOP = {
   s00: ['input', 'Daily Notes'], s01: ['input', 'Inbox'],
   s02: ['control', 'Inner World'], s03: ['control', 'Outer World'], s04: ['control', 'Assets'], s05: ['control', 'Databases'],
   s06: ['output', 'Planner'],
+  w02: ['control', 'My Life'], w03: ['control', 'Journal'], w04: ['control', 'Notes'], w05: ['control', 'Contacts'],
+  w06: ['control', 'Sources'], w10: ['control', 'Files'], w11: ['control', 'Databases'],
+  w07: ['output', 'Planner'], w08: ['output', 'Workbench'],
+  w09: ['refine', 'AI'],
 };
 
 test('each new top folder wears its ICOR stage colour, its icon and its name minus the number, in both rooms', () => {
@@ -77,6 +82,9 @@ test('a folder inside a stage folder takes the stage colour, a named one keeps i
     assert.equal(now[room].n02journal.textColor, rgb(STAGE.control[room]), `Journal is not Control in the ${room} room`);
     assert.equal(now[room].floor06.textColor, rgb(STAGE.output[room]), `a Planner subfolder is not Output in the ${room} room`);
     assert.notEqual(now[room].n02journal.before.mask, now[room].floor.before.mask, 'Journal lost its own glyph');
+    assert.equal(now[room].wfloor04.textColor, rgb(STAGE.control[room]), `a Notes subfolder is not Control in the ${room} room`);
+    assert.equal(now[room].wfloor09.textColor, rgb(STAGE.refine[room]), `an AI subfolder is not Refine in the ${room} room`);
+    assert.deepEqual(now[room].wdate03, now[room].date, `a Journal date folder is styled unlike a daily date folder in the ${room} room`);
   }
 });
 
