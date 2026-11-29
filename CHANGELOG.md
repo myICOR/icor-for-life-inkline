@@ -8,6 +8,15 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 1.13.0 (2026-11-29)
+
+- Backlinks as cards (Tom, 2026-11-29, after Heptabase). In a note's own backlinks and in the side pane, each source is
+  a group titled in the interface face (no longer small mono capitals), and each block that mentions the note is a card
+  of its own under it: body type, a hairline edge, a 4px corner, indented beneath its source, no rule down the side. The
+  match is no longer washed with the marker: the link is the mention. ICOR Objects 0.13.0 adds the source's type icon,
+  a day's date in words, and shows links and days inside the block as they read in the note (src/64-backlinks.css).
+
+
 ## 1.12.0 (2026-11-29)
 
 - The ribbon in ICOR colours (Tom, 2026-11-29). In the left ribbon, each ICOR for Life app now takes the colour of its

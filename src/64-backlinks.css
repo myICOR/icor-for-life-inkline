@@ -1,0 +1,74 @@
+/* ============================================================
+   BACKLINKS AS CARDS (1.13.0, Tom 2026-11-29, after Heptabase)
+
+   Every mention of a note is shown where it was written: one group
+   per source note, and under it each block that mentions this note
+   as a card of its own, in body type, not as a search hit. Same in
+   the note's own backlinks (Backlinks in document) and in the side
+   pane.
+
+   The source's title reads in the interface face, sentence case,
+   with its type's icon in front when ICOR Objects draws one (0.13.0;
+   a daily note shows its calendar and its date in words). The match
+   is not washed with the marker here: the link is the mention, and
+   ICOR Objects shows it as it reads in the note (a day as its pill).
+   Without ICOR Objects the cards still stand; the link shows as the
+   text Obsidian gives.
+   ============================================================ */
+
+.backlink-pane .search-result-file-title,
+.embedded-backlinks .search-result-file-title {
+  padding-top: 6px;
+  padding-bottom: 4px;
+}
+.backlink-pane .tree-item-self.is-clickable > .tree-item-inner,
+.embedded-backlinks .tree-item-self.is-clickable > .tree-item-inner {
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-small);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-paper-dim);
+}
+.backlink-pane .tree-item-self.is-clickable:hover > .tree-item-inner,
+.embedded-backlinks .tree-item-self.is-clickable:hover > .tree-item-inner {
+  color: var(--ink-paper);
+}
+
+/* the blocks: no rule down the side, cards indented under their source */
+.backlink-pane .search-result-file-matches,
+.embedded-backlinks .search-result-file-matches {
+  border-left: 0;
+  margin: 2px 0 10px 22px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-paper);
+}
+.backlink-pane .search-result-file-match,
+.embedded-backlinks .search-result-file-match {
+  margin: 0 0 6px;
+  padding: 6px 8px 6px 14px;
+  border: 1px solid var(--ink-hairline-subtle);
+  border-radius: 4px;
+  background: var(--background-primary-alt);
+  color: var(--ink-paper);
+  font-family: var(--font-text);
+  font-size: var(--font-ui-medium);
+  line-height: 1.55;
+}
+.backlink-pane .search-result-file-match:hover,
+.embedded-backlinks .search-result-file-match:hover {
+  border-color: var(--ink-hairline);
+  background: var(--background-primary-alt);
+}
+/* Obsidian draws a rule between matches; the card edge is enough */
+.backlink-pane .search-result-file-match::after,
+.embedded-backlinks .search-result-file-match::after {
+  display: none;
+}
+.backlink-pane .search-result-file-match .search-result-file-matched-text,
+.embedded-backlinks .search-result-file-match .search-result-file-matched-text {
+  background: transparent;
+  color: inherit;
+}
