@@ -830,6 +830,10 @@ body {
   --canvas-dot-pattern: var(--ink-hairline-subtle);
 }
 
+/* tabs take the hand too (1.14.7): Obsidian leaves a tab header on the arrow
+   even where its icons read --cursor. */
+.workspace-tab-header { cursor: var(--cursor); }
+
 /* ---------- 3. type: the display voice on every headline ---------------- */
 
 body {

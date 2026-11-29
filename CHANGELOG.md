@@ -8,6 +8,12 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 1.14.7 (2026-11-29)
+
+- Tabs show the hand too (Tom). Obsidian leaves a tab header on the arrow even where its icons read `--cursor`;
+  INKLINE gives it `cursor: var(--cursor)`, so 1.14.6's promise holds for tabs as well.
+
+
 ## 1.14.6 (2026-11-29)
 
 - The hand on everything you can click (Tom): ribbon icons, tabs, menu items, file rows and buttons now show the
