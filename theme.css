@@ -2176,6 +2176,30 @@ li.is-collapsed .list-bullet::after,
   padding-right: 10px;
 }
 .multi-select-pill:hover { border-color: var(--ink-hairline-emphasis); color: var(--ink-paper); }
+/* the remove button only on hover, over the end of the pill (as Capacities does it, Tom 2026-11-29): the pill keeps
+   its width, the label fades under the button, nothing shifts */
+.multi-select-pill { position: relative; }
+.multi-select-pill .multi-select-pill-remove-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 6px 0 12px;
+  margin: 0;
+  border-radius: 0 var(--ink-radius-pill) var(--ink-radius-pill) 0;
+  background: linear-gradient(to right, transparent, var(--background-primary) 45%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms var(--ink-ease-draw);
+}
+.multi-select-pill:hover .multi-select-pill-remove-button,
+.multi-select-pill:focus-within .multi-select-pill-remove-button {
+  opacity: 1;
+  pointer-events: auto;
+}
+.multi-select-pill .multi-select-pill-remove-button svg { width: 12px; height: 12px; }
 .multi-select-pill.is-active { border-color: var(--ink-marker); color: var(--ink-paper); }
 /* tag pills in properties are the same quiet chip as every pill above, in the
    body face: no second look for tags. */

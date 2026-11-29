@@ -8,6 +8,12 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 1.14.0 (2026-11-29)
+
+- Pills in properties show their remove button only on hover (Tom, after Capacities). It sits over the end of the
+  pill, the label fading under it, so the pill keeps its width and nothing shifts; keyboard focus shows it too.
+
+
 ## 1.13.1 (2026-11-29)
 
 - Fixed: the first and last backlink card lost their rounded corners (Tom). Obsidian rounds and clips the box around
