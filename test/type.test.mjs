@@ -35,9 +35,10 @@ const themeCss = readFileSync(process.env.THEME_CSS || resolve(repo, 'theme.css'
 const CHROME = process.env.CHROME_BIN
   || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
-/* INKLINE's solid and on-solid, per room: paper on ink, ink on paper. */
+/* INKLINE's solid and on-solid, per room: paper on ink, ink on paper. The ink
+   room's ink is graphite since 1.15.0. */
 const SOLID = {
-  'theme-dark': { bg: 'rgb(246, 243, 236)', fg: 'rgb(9, 10, 12)' },
+  'theme-dark': { bg: 'rgb(246, 243, 236)', fg: 'rgb(34, 34, 31)' },
   'theme-light': { bg: 'rgb(23, 26, 32)', fg: 'rgb(246, 243, 236)' },
 };
 

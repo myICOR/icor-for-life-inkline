@@ -248,12 +248,15 @@ body {
 /* ---------- 1a. the ink room (dark) ------------------------------------- */
 
 .theme-dark {
-  --ink: #090a0c;
-  --ink-2: #0f1113;
-  --ink-3: #16181a;
-  --ink-overlay: #1b1c1f;
-  --ink-deep: #07080b;
-  --ink-input: #0d0f11;
+  /* the ink room is graphite, not black (1.15.0): a warm dark grey a long day
+     of reading can rest on, with the surfaces a step lighter each, the way
+     the calmer dark apps draw theirs */
+  --ink: #22221f;
+  --ink-2: #292926;
+  --ink-3: #31302d;
+  --ink-overlay: #2d2d2a;
+  --ink-deep: #1b1b19;
+  --ink-input: #1e1e1b;
   --ink-paper: #f6f3ec;
   --ink-paper-dim: #c9c4b8;
   --ink-paper-faint: #8e897d;
@@ -299,8 +302,8 @@ body {
   --ink-track: rgba(246, 243, 236, 0.10);
   --ink-scroll-thumb: #5e6064;
   --ink-scroll-thumb-hover: #636569;
-  --ink-scrim: rgba(7, 8, 11, 0.72);
-  --ink-float-shadow: 0 0 0 1px rgba(246, 243, 236, 0.12), 0 24px 48px rgba(7, 8, 11, 0.55);
+  --ink-scrim: rgba(14, 14, 12, 0.62);
+  --ink-float-shadow: 0 0 0 1px rgba(246, 243, 236, 0.12), 0 24px 48px rgba(10, 10, 9, 0.45);
   --ink-destructive: #d33737;
   --ink-destructive-text: #e36350;
   --ink-warning: #c2a35c;
@@ -315,12 +318,12 @@ body {
   --ink-list-bullet: rgba(246, 243, 236, 0.55);
   --ink-code-fg: #c9c4b8;
   --ink-blockquote: #c9c4b8;
-  --ink-glass: rgba(15, 17, 19, 0.92);
+  --ink-glass: rgba(41, 41, 38, 0.92);
   --ink-hand-ink: #ff5a2d;
   /* solid controls invert with the ground (INKLINE --ik-solid / --ik-on-solid):
      paper on ink here, ink on paper in the paper room */
   --ink-solid: #f6f3ec;
-  --ink-on-solid: #090a0c;
+  --ink-on-solid: #22221f;
 
   /* Obsidian accent (hsl of #FF5A2D) */
   --accent-h: 13;

@@ -8,6 +8,14 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 1.15.0 (2026-11-29)
+
+- The ink room is graphite, not black (Tom): the dark mode's ground is a warm dark grey (#22221f) instead of near-black,
+  with each surface a step lighter (cards and columns #292926, raised #31302d, dialogs and menus #2d2d2a) and the
+  sidebars a step darker (#1b1b19), the way Todoist and Claude draw their dark modes. Easier on the eyes for a long day,
+  and the surfaces read as layers. Text, the marker and the light room are unchanged.
+
+
 ## 1.14.7 (2026-11-29)
 
 - Tabs show the hand too (Tom). Obsidian leaves a tab header on the arrow even where its icons read `--cursor`;

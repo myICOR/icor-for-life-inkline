@@ -21,7 +21,8 @@ The one orange is reserved, so when you see it, it means something.
 ## What you get
 
 **Two full modes**, ink and paper, designed as one system rather than one
-inverted into the other.
+inverted into the other. The ink room is a warm graphite, not black: easy on
+the eyes for a long day, with each surface a quiet step lighter.
 
 **Text you can read.** Quotes, callouts, `%%comments%%`, the word count and
 empty states read in the body face; tags are quiet chips; tooltips are small
