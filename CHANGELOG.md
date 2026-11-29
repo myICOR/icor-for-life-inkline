@@ -10,10 +10,14 @@ GitHub; this file starts with 1.6.1.
 
 ## 1.15.0 (2026-11-29)
 
-- The ink room is graphite, not black (Tom): the dark mode's ground is a warm dark grey (#22221f) instead of near-black,
-  with each surface a step lighter (cards and columns #292926, raised #31302d, dialogs and menus #2d2d2a) and the
-  sidebars a step darker (#1b1b19), the way Todoist and Claude draw their dark modes. Easier on the eyes for a long day,
-  and the surfaces read as layers. Text, the marker and the light room are unchanged.
+- The ink room is a neutral graphite, not black (Tom): the dark mode's page is #191919 instead of near-black, the
+  sidebars a step deeper (#141414), cards and columns a step lighter (#202020), raised surfaces #2a2a2a and dialogs and
+  menus #232323, all without a tint. Measured from Claude's and Todoist's dark modes in the browser (Claude: page
+  #191919, raised #202020; Todoist: page #1f1f1f, side #262626, raised #282828), and kept on the darker side so the
+  room stays quiet. Text, the marker and the light room are unchanged.
+- A second shade per room (Tom), under Style Settings: the dark room is Graphite (the default above) or Ink, the full
+  dark, neutral like GrokBot's (page #111111, sidebar #0e0e0e, cards #1f1f1f); the light room is Cream (INKLINE's
+  paper, the default) or Paper, a brighter page nearly white with white cards.
 
 
 ## 1.14.7 (2026-11-29)

@@ -27,6 +27,33 @@ settings:
         value: inkline-flat
       - label: Gradient
         value: inkline-gradient
+  - id: inkline-rooms-heading
+    title: The rooms
+    type: heading
+    level: 1
+    collapsed: false
+  - id: inkline-dark-room
+    title: Dark room
+    description: Graphite is a dark grey with lighter cards and a deeper sidebar, quiet for a long day. Ink is the full dark, nearly black.
+    type: class-select
+    allowEmpty: false
+    default: inkline-dark-graphite
+    options:
+      - label: Graphite
+        value: inkline-dark-graphite
+      - label: Ink
+        value: inkline-dark-ink
+  - id: inkline-light-room
+    title: Light room
+    description: Cream is INKLINE's warm paper. Paper is a brighter page, nearly white, with white cards.
+    type: class-select
+    allowEmpty: false
+    default: inkline-light-cream
+    options:
+      - label: Cream
+        value: inkline-light-cream
+      - label: Paper
+        value: inkline-light-paper
   - id: inkline-layer-heading
     title: Handwriting
     type: heading
@@ -354,15 +381,17 @@ body {
 /* ---------- 1a. the ink room (dark) ------------------------------------- */
 
 .theme-dark {
-  /* the ink room is graphite, not black (1.15.0): a warm dark grey a long day
-     of reading can rest on, with the surfaces a step lighter each, the way
-     the calmer dark apps draw theirs */
-  --ink: #22221f;
-  --ink-2: #292926;
-  --ink-3: #31302d;
-  --ink-overlay: #2d2d2a;
-  --ink-deep: #1b1b19;
-  --ink-input: #1e1e1b;
+  /* the ink room is a neutral graphite, not black (1.15.0): the page #191919,
+     the sidebars a step deeper, cards and dialogs a step lighter, all without
+     a tint, measured from Claude's and Todoist's dark modes (Claude: page
+     #191919, deeper #151515, raised #202020; Todoist: page #1f1f1f, side
+     #262626, raised #282828). Dark enough to stay quiet and expensive. */
+  --ink: #191919;
+  --ink-2: #202020;
+  --ink-3: #2a2a2a;
+  --ink-overlay: #232323;
+  --ink-deep: #141414;
+  --ink-input: #1d1d1d;
   --ink-paper: #f6f3ec;
   --ink-paper-dim: #c9c4b8;
   --ink-paper-faint: #8e897d;
@@ -408,8 +437,8 @@ body {
   --ink-track: rgba(246, 243, 236, 0.10);
   --ink-scroll-thumb: #5e6064;
   --ink-scroll-thumb-hover: #636569;
-  --ink-scrim: rgba(14, 14, 12, 0.62);
-  --ink-float-shadow: 0 0 0 1px rgba(246, 243, 236, 0.12), 0 24px 48px rgba(10, 10, 9, 0.45);
+  --ink-scrim: rgba(0, 0, 0, 0.6);
+  --ink-float-shadow: 0 0 0 1px rgba(246, 243, 236, 0.12), 0 24px 48px rgba(0, 0, 0, 0.5);
   --ink-destructive: #d33737;
   --ink-destructive-text: #e36350;
   --ink-warning: #c2a35c;
@@ -424,12 +453,12 @@ body {
   --ink-list-bullet: rgba(246, 243, 236, 0.55);
   --ink-code-fg: #c9c4b8;
   --ink-blockquote: #c9c4b8;
-  --ink-glass: rgba(41, 41, 38, 0.92);
+  --ink-glass: rgba(32, 32, 32, 0.92);
   --ink-hand-ink: #ff5a2d;
   /* solid controls invert with the ground (INKLINE --ik-solid / --ik-on-solid):
      paper on ink here, ink on paper in the paper room */
   --ink-solid: #f6f3ec;
-  --ink-on-solid: #22221f;
+  --ink-on-solid: #191919;
 
   /* Obsidian accent (hsl of #FF5A2D) */
   --accent-h: 13;
@@ -520,6 +549,35 @@ body {
   --accent-h: 13;
   --accent-s: 81%;
   --accent-l: 40%;
+}
+
+/* ---------- 1c. a second shade per room (1.15.0) ------------------------
+   Style Settings -> Dark room / Light room. Only the grounds move; the text
+   inks, the marker and every hairline stay the room's own. Graphite and
+   Cream are the defaults above; these two are the alternatives:
+   Ink is the full dark, neutral like GrokBot's (page #111111, sidebar
+   #0e0e0e, cards #1f1f1f); Paper is a bright, nearly white page with white
+   cards, like Todoist's and Claude's light modes, for people who find cream
+   too yellow. */
+.theme-dark.inkline-dark-ink {
+  --ink: #111111;
+  --ink-2: #1b1b1b;
+  --ink-3: #262626;
+  --ink-overlay: #1b1b1b;
+  --ink-deep: #0e0e0e;
+  --ink-input: #161616;
+  --ink-glass: rgba(27, 27, 27, 0.92);
+  --ink-on-solid: #111111;
+}
+.theme-light.inkline-light-paper {
+  --ink: #fbfbfa;
+  --ink-2: #ffffff;
+  --ink-3: #f0f0ee;
+  --ink-overlay: #ffffff;
+  --ink-deep: #f4f4f2;
+  --ink-input: #ffffff;
+  --ink-glass: rgba(255, 255, 255, 0.96);
+  --ink-on-solid: #fbfbfa;
 }
 
 /* ---------- 2. Obsidian variable map (both rooms read the tokens) ------- */

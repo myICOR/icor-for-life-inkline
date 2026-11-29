@@ -36,9 +36,9 @@ const CHROME = process.env.CHROME_BIN
   || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 /* INKLINE's solid and on-solid, per room: paper on ink, ink on paper. The ink
-   room's ink is graphite since 1.15.0. */
+   room's ink is a neutral graphite since 1.15.0. */
 const SOLID = {
-  'theme-dark': { bg: 'rgb(246, 243, 236)', fg: 'rgb(34, 34, 31)' },
+  'theme-dark': { bg: 'rgb(246, 243, 236)', fg: 'rgb(25, 25, 25)' },
   'theme-light': { bg: 'rgb(23, 26, 32)', fg: 'rgb(246, 243, 236)' },
 };
 

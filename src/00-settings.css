@@ -19,6 +19,33 @@ settings:
         value: inkline-flat
       - label: Gradient
         value: inkline-gradient
+  - id: inkline-rooms-heading
+    title: The rooms
+    type: heading
+    level: 1
+    collapsed: false
+  - id: inkline-dark-room
+    title: Dark room
+    description: Graphite is a dark grey with lighter cards and a deeper sidebar, quiet for a long day. Ink is the full dark, nearly black.
+    type: class-select
+    allowEmpty: false
+    default: inkline-dark-graphite
+    options:
+      - label: Graphite
+        value: inkline-dark-graphite
+      - label: Ink
+        value: inkline-dark-ink
+  - id: inkline-light-room
+    title: Light room
+    description: Cream is INKLINE's warm paper. Paper is a brighter page, nearly white, with white cards.
+    type: class-select
+    allowEmpty: false
+    default: inkline-light-cream
+    options:
+      - label: Cream
+        value: inkline-light-cream
+      - label: Paper
+        value: inkline-light-paper
   - id: inkline-layer-heading
     title: Handwriting
     type: heading

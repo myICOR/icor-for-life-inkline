@@ -21,7 +21,7 @@ The one orange is reserved, so when you see it, it means something.
 ## What you get
 
 **Two full modes**, ink and paper, designed as one system rather than one
-inverted into the other. The ink room is a warm graphite, not black: easy on
+inverted into the other. The ink room is a neutral graphite, not black: easy on
 the eyes for a long day, with each surface a quiet step lighter.
 
 **Text you can read.** Quotes, callouts, `%%comments%%`, the word count and
@@ -56,7 +56,9 @@ Everything is on out of the box.
 ## Changing it
 
 Install the [Style Settings](https://obsidian.md/plugins?id=obsidian-style-settings)
-plugin and the theme appears there with five switches: turn off
+plugin and the theme appears there. Pick each room's shade: the dark room
+Graphite or Ink (the full dark), the light room Cream or Paper (nearly white).
+And five switches: turn off
 handwriting, hide the banner, turn off folder icons and colours, reduce
 Obsidian's own controls, and hide the left ribbon.
 
