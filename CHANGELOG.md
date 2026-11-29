@@ -8,6 +8,12 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 1.13.1 (2026-11-29)
+
+- Fixed: the first and last backlink card lost their rounded corners (Tom). Obsidian rounds and clips the box around
+  the cards; it no longer does in backlinks, and each card rounds itself.
+
+
 ## 1.13.0 (2026-11-29)
 
 - Backlinks as cards (Tom, 2026-11-29, after Heptabase). In a note's own backlinks and in the side pane, each source is
