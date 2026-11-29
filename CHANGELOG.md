@@ -8,6 +8,17 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 1.12.0 (2026-11-29)
+
+- The ribbon in ICOR colours (Tom, 2026-11-29). In the left ribbon, each ICOR for Life app now takes the colour of its
+  ICOR stage, the colour of its folder in the file tree: today's daily note in Input blue; the Journal, New object, the
+  SQLite dashboards and the PDF highlights panel in Control green; the Planner in Output pink; AI chat, Terminal, the
+  myICOR dashboard and the Focus map in Refine orange. Obsidian's own tools keep the muted icon colour, so the apps stand
+  out. Hover adds a faint tint of the same colour. Paper uses the darker paper pairs, as the rooms do.
+- Keyed on each button's aria-label (src/62-ribbon.css), under the rooms guard: turning the folder colours off in Style
+  Settings turns these off too. A button whose label changes falls back to the plain icon.
+
+
 ## 1.11.0 (2026-11-28)
 
 - The content of a coloured folder takes that folder's colour (Tom, 2026-11-28). Everything inside a stage folder, at any
