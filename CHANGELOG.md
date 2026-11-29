@@ -8,6 +8,13 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 1.14.2 (2026-11-29)
+
+- Fixed, for real this time: pills in properties still lost 2px on hover and the pointer flickered at their edge (Tom).
+  Obsidian sets `--pill-border-width: 0` for pills in properties with a heavier selector, which outweighed 1.14.1's
+  fix; the theme now sets 1px at the same weight.
+
+
 ## 1.14.1 (2026-11-29)
 
 - Fixed: pills jumped on hover (Tom). Obsidian draws a hovered pill's border at `--pill-border-width`, which it leaves

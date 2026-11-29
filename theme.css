@@ -2185,10 +2185,13 @@ li.is-collapsed .list-bullet::after,
 .multi-select-pill:hover { border-color: var(--ink-hairline-emphasis); color: var(--ink-paper); }
 /* the remove button only on hover, over the end of the pill (as Capacities does it, Tom 2026-11-29): the pill keeps
    its width, the label fades under the button, nothing shifts */
-.multi-select-pill {
-  position: relative;
-  /* Obsidian draws a hovered pill's border at --pill-border-width, which it leaves at 0; the pill's own border here
-     is 1px, so a hover took 2px off it and the row reflowed (Tom, 2026-11-29: the pills jumped) */
+.multi-select-pill { position: relative; }
+/* Obsidian draws a hovered pill's border at --pill-border-width, and sets it to 0 for pills in properties
+   (.metadata-property-value .multi-select-pill); the pill's own border here is 1px, so a hover took 2px off it, the
+   row reflowed and the pointer flickered at the pill's edge (Tom, 2026-11-29). The same weight, later: 1px. */
+.multi-select-pill,
+.metadata-property-value .multi-select-pill,
+.multi-select-container .multi-select-pill {
   --pill-border-width: 1px;
 }
 .multi-select-pill .multi-select-pill-remove-button {
