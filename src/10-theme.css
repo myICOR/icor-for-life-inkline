@@ -1820,6 +1820,38 @@ body {
   border-top-left-radius: var(--ink-radius-subtle);
   border-top-right-radius: var(--ink-radius-subtle);
 }
+/* modals: the same section card as a settings pane, for every modal at once.
+   Obsidian draws a modal's rows as a bare list (no side padding, no radius, a
+   top rule only), and the --setting-items-border-width set above for the cards
+   leaks its base row rule's side and bottom edges into that list: boxes with no
+   room inside. Here a run of rows in a modal is one rounded card, each row
+   padded, hairlines between. Buttons belong in .modal-button-container, under
+   the card. The settings window (.mod-settings) keeps its own rules above. */
+.modal:not(.mod-settings) .setting-item:not(.setting-item-heading):not(.setting-group *) {
+  margin: 0;
+  padding: 12px 16px;
+  background: color-mix(in srgb, var(--ink-paper) 2.5%, transparent);
+  border: 1px solid var(--ink-hairline-subtle);
+  border-top: 0;
+  border-radius: 0;
+}
+/* the run's top: the first row, or the first after something that is not a row */
+.modal:not(.mod-settings) .setting-item:not(.setting-item-heading):not(.setting-group *):first-child,
+.modal:not(.mod-settings) :not(.setting-item) + .setting-item:not(.setting-item-heading):not(.setting-group *) {
+  padding-top: 12px;
+  border-top: 1px solid var(--ink-hairline-subtle);
+  border-top-left-radius: var(--ink-radius-subtle);
+  border-top-right-radius: var(--ink-radius-subtle);
+}
+/* the run's bottom: the last row, or the last before something that is not a row */
+.modal:not(.mod-settings) .setting-item:not(.setting-item-heading):not(.setting-group *):last-child,
+.modal:not(.mod-settings) .setting-item:not(.setting-item-heading):not(.setting-group *):has(+ :not(.setting-item)) {
+  padding-bottom: 12px;
+  border-bottom-left-radius: var(--ink-radius-subtle);
+  border-bottom-right-radius: var(--ink-radius-subtle);
+}
+.modal:not(.mod-settings) .modal-content > p.setting-item-description { margin: 0 0 12px; }
+.modal:not(.mod-settings) .modal-button-container { margin-top: 16px; }
 .vertical-tab-nav-item { border-radius: var(--ink-radius-subtle); color: var(--ink-paper-dim); position: relative; }
 .vertical-tab-nav-item.is-active { background: var(--ink-hover-wash); color: var(--ink-paper); }
 .vertical-tab-nav-item.is-active::before {

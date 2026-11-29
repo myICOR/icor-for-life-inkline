@@ -8,6 +8,11 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 1.14.4 (2026-11-29)
+
+### Fixed
+- **Dialogs read as cards, in every dialog at once.** Obsidian draws a dialog's rows as a bare list, and the card borders this theme sets for Settings leaked into it: boxes with no padding and square corners (New bot, Rename and any plugin's dialog). A dialog's rows are now one rounded card, each row padded, hairlines between, and buttons in the dialog's button row sit under it. Settings keeps its own cards.
+
 ## 1.14.3 (2026-11-29)
 
 - Fixed: the search line of a prompt (quick switcher, command palette, every picker) was drawn as an ink well, its
