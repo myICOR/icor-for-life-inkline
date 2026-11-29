@@ -8,6 +8,13 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 1.14.6 (2026-11-29)
+
+- The hand on everything you can click (Tom): ribbon icons, tabs, menu items, file rows and buttons now show the
+  pointing hand on hover instead of the arrow. Obsidian draws them with `cursor: var(--cursor)` and sets that to the
+  arrow on a computer; INKLINE sets it to the hand, as Obsidian does on phones. Links keep `--cursor-link`.
+
+
 ## 1.14.5 (2026-11-29)
 
 - The picker row (Tom): one way for every picker in the suite to show what it offers instead of a bare path. A

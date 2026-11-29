@@ -813,6 +813,12 @@ body {
   --icon-opacity-hover: 1;
   --icon-opacity-active: 1;
 
+  /* the hand on everything you can click (1.14.6). Obsidian draws its icons,
+     tabs, menu items, file rows and buttons with `cursor: var(--cursor)` and
+     sets that to the arrow on a computer (the hand only on a phone), so a
+     clickable icon looked like a plain one. Links keep --cursor-link. */
+  --cursor: pointer;
+
   /* canvas: the ROOM only. The six --canvas-color-N group tokens are
      DELIBERATELY ABSENT and must not be re-added. They are the reader's own
      colour picker, carried in the canvas document, not our palette; and the
