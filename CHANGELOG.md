@@ -8,6 +8,15 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 1.14.1 (2026-11-29)
+
+- Fixed: pills jumped on hover (Tom). Obsidian draws a hovered pill's border at `--pill-border-width`, which it leaves
+  at 0, while INKLINE's pill has 1px: each hover took 2px off the pill and the row reflowed. The pill now keeps 1px.
+- Fixed: tooltips broke short labels onto two lines and spilled out of their box. Obsidian writes a fixed width and
+  height on each tooltip, measured before INKLINE's padding; the label now takes its own size (up to 260px) and a
+  label that wraps reads from the left.
+
+
 ## 1.14.0 (2026-11-29)
 
 - Pills in properties show their remove button only on hover (Tom, after Capacities). It sits over the end of the
