@@ -8,6 +8,13 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 1.14.3 (2026-11-29)
+
+- Fixed: the search line of a prompt (quick switcher, command palette, every picker) was drawn as an ink well, its
+  focus ring round all four sides, and the prompt's rounded corners cut the ring off (Tom). Prompt search lines are
+  out of the well rule now: a hairline under them that turns to the pen on focus.
+
+
 ## 1.14.2 (2026-11-29)
 
 - Fixed, for real this time: pills in properties still lost 2px on hover and the pointer flickered at their edge (Tom).

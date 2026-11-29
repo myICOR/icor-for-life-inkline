@@ -1461,10 +1461,14 @@ button.mod-warning, .mod-warning { background: var(--ink-destructive); color: va
 
 /* inputs: ink wells with a hairline; focus is the pen.
    Scoped: the properties panel, tag editors and other inline editors are
-   excluded here AND reset below, so the well never leaks into a bare field. */
+   excluded here AND reset below, so the well never leaks into a bare field.
+   The search line of a prompt (quick switcher, command palette, every picker) is
+   excluded too: it is the prompt's own top line, a hairline under it that turns
+   to the pen on focus (.prompt-input below). As a well its ring ran round all
+   four sides and the prompt's rounded corners cut it off (Tom, 2026-11-29). */
 :is(input[type="text"], input[type="search"], input[type="email"], input[type="password"],
 input[type="number"], input[type="date"], input[type="datetime-local"], input[type="time"],
-textarea, select, .dropdown):not(.metadata-container *):not(.multi-select-input):not(.metadata-property-key-input):not(.metadata-input-text):not(:where([data-ink-plugin], [data-ink-plugin] *)) {
+textarea, select, .dropdown):not(.metadata-container *):not(.prompt-input):not(.multi-select-input):not(.metadata-property-key-input):not(.metadata-input-text):not(:where([data-ink-plugin], [data-ink-plugin] *)) {
   background-color: var(--ink-input);
   color: var(--ink-paper);
   border: 1px solid var(--ink-control-border);
@@ -1478,7 +1482,7 @@ textarea, select, .dropdown):not(.metadata-container *):not(.multi-select-input)
    composite the alpha against the page instead. The edge does not move on hover in
    either room: it carries identity, and identity is a rest-state job. select and
    .dropdown are handled separately below, because they already own background-image. */
-:is(input[type="text"], input[type="search"], textarea):not(.metadata-container *):not(:where([data-ink-plugin], [data-ink-plugin] *)):hover {
+:is(input[type="text"], input[type="search"], textarea):not(.metadata-container *):not(.prompt-input):not(:where([data-ink-plugin], [data-ink-plugin] *)):hover {
   background-image: linear-gradient(var(--ink-hover-wash), var(--ink-hover-wash));
 }
 /* focus edge. The rest rule above carries four :not() guards and computes to
@@ -1489,10 +1493,10 @@ textarea, select, .dropdown):not(.metadata-container *):not(.multi-select-input)
    specificity ratchet for every state rule built on top of it. */
 :is(input[type="text"], input[type="search"], input[type="email"], input[type="password"],
     input[type="number"], input[type="date"], input[type="datetime-local"], input[type="time"],
-    textarea, select, .dropdown):not(.metadata-container *):not(.multi-select-input):not(.metadata-property-key-input):not(.metadata-input-text):not(:where([data-ink-plugin], [data-ink-plugin] *)):focus,
+    textarea, select, .dropdown):not(.metadata-container *):not(.prompt-input):not(.multi-select-input):not(.metadata-property-key-input):not(.metadata-input-text):not(:where([data-ink-plugin], [data-ink-plugin] *)):focus,
 :is(input[type="text"], input[type="search"], input[type="email"], input[type="password"],
     input[type="number"], input[type="date"], input[type="datetime-local"], input[type="time"],
-    textarea, select, .dropdown):not(.metadata-container *):not(.multi-select-input):not(.metadata-property-key-input):not(.metadata-input-text):not(:where([data-ink-plugin], [data-ink-plugin] *)):focus-visible {
+    textarea, select, .dropdown):not(.metadata-container *):not(.prompt-input):not(.multi-select-input):not(.metadata-property-key-input):not(.metadata-input-text):not(:where([data-ink-plugin], [data-ink-plugin] *)):focus-visible {
   border-color: var(--ink-marker);
   box-shadow: 0 0 0 1px var(--ink-marker-border);
 }
