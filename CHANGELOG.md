@@ -8,6 +8,14 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 1.14.5 (2026-11-29)
+
+- The picker row (Tom): one way for every picker in the suite to show what it offers instead of a bare path. A
+  thumbnail for a picture or an icon for anything else, the name without its extension, the folder in a quiet second
+  line, and the kind as a small badge (PNG, PDF). Plugins write `.ink-pick` markup in their suggestions; the theme draws
+  it (src/66-pick.css). First used by ICOR AI Chat's picture picker.
+
+
 ## 1.14.4 (2026-11-29)
 
 ### Fixed
