@@ -289,9 +289,8 @@ body {
      of the surfaces"): the page #090a0c, never #000; the sidebars a step up
      (#0d0e11); cards, wells and raised things as paper mixed into ink at
      3.2 / 6 / 9 % (#111113, #171819, #1e1f20); menus, the command bar and
-     toasts on their own float (#15161a). Raycast measures #07080a with greys
-     as white at fixed strengths; this is the same idea in INKLINE's ink, so
-     depth comes from light, not from boxes. Graphite (1.15.0) stays a shade. */
+     toasts on their own float (#15161a). Greys are white at fixed strengths
+     over INKLINE's ink, so depth comes from light, not from boxes. Graphite (1.15.0) stays a shade. */
   --ink: #090a0c;
   --ink-2: #111113;
   --ink-3: #171819;
@@ -492,7 +491,7 @@ body {
    inks, the marker and every hairline stay the room's own. Ink and Cream are
    the defaults above (Ink since 2.2.0); these two are the alternatives:
    Graphite is a neutral dark grey (1.15.0's default: page #191919, sidebar
-   #141414, cards #202020, measured from Claude's and Todoist's dark modes);
+   #141414, cards #202020, measured against common dark modes);
    Paper is a bright, nearly white page, for people who find cream too
    yellow. */
 .theme-dark.inkline-dark-graphite {
@@ -2243,7 +2242,7 @@ li.is-collapsed .list-bullet::after,
   padding-right: 10px;
 }
 .multi-select-pill:hover { border-color: var(--ink-hairline-emphasis); color: var(--ink-paper); }
-/* the remove button only on hover, over the end of the pill (as Capacities does it, Tom 2026-11-29): the pill keeps
+/* the remove button only on hover, over the end of the pill (Tom 2026-11-29): the pill keeps
    its width, the label fades under the button, nothing shifts */
 .multi-select-pill { position: relative; }
 /* Obsidian draws a hovered pill's border at --pill-border-width, and sets it to 0 for pills in properties

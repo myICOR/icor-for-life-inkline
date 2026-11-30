@@ -8,11 +8,16 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 2.2.1 (2026-11-30)
+
+- Comments and notes reworded; no change in behaviour.
+
+
 ## 2.2.0 (2026-11-30)
 
 - The dark room is INKLINER's ink by default (Tom: "reconsider the styling/color of the surfaces"). The page is #090a0c,
   the sidebars a step up (#0d0e11), cards and wells paper mixed into ink at 3.2 / 6 / 9 % (#111113, #171819), menus and
-  the command bar on #15161a. Depth comes from light on a near-black ground, as Raycast does it, not from grey boxes.
+  the command bar on #15161a. Depth comes from light on a near-black ground, not from grey boxes.
   Graphite, 1.15.0's grey, stays under Style Settings -> Dark room.
 
 
@@ -46,7 +51,7 @@ GitHub; this file starts with 1.6.1.
 
 ## 2.0.0 (2026-11-30)
 
-INKLINER: INKLINE refined by measuring Raycast's app (Tom). The interface goes quiet so the one thing that matters can
+INKLINER: INKLINE refined (Tom). The interface goes quiet so the one thing that matters can
 be seen. The audit behind it is in the vault's `08 Workbench/2026-11-30 INKLINER Obsidian audit/`.
 
 - One marker. The marker (#FF5A2D) now marks the one action, the `.mod-cta` button, and nothing else. Off: the stroke
@@ -81,11 +86,9 @@ be seen. The audit behind it is in the vault's `08 Workbench/2026-11-30 INKLINER
 
 - The ink room is a neutral graphite, not black (Tom): the dark mode's page is #191919 instead of near-black, the
   sidebars a step deeper (#141414), cards and columns a step lighter (#202020), raised surfaces #2a2a2a and dialogs and
-  menus #232323, all without a tint. Measured from Claude's and Todoist's dark modes in the browser (Claude: page
-  #191919, raised #202020; Todoist: page #1f1f1f, side #262626, raised #282828), and kept on the darker side so the
-  room stays quiet. Text, the marker and the light room are unchanged.
+  menus #232323, all without a tint. Measured against common dark modes, and kept on the darker side so the room stays quiet. Text, the marker and the light room are unchanged.
 - A second shade per room (Tom), under Style Settings: the dark room is Graphite (the default above) or Ink, the full
-  dark, neutral like GrokBot's (page #111111, sidebar #0e0e0e, cards #1f1f1f); the light room is Cream (INKLINE's
+  dark, neutral (page #111111, sidebar #0e0e0e, cards #1f1f1f); the light room is Cream (INKLINE's
   paper, the default) or Paper, a brighter page nearly white with white cards.
 
 
@@ -140,7 +143,7 @@ be seen. The audit behind it is in the vault's `08 Workbench/2026-11-30 INKLINER
 
 ## 1.14.0 (2026-11-29)
 
-- Pills in properties show their remove button only on hover (Tom, after Capacities). It sits over the end of the
+- Pills in properties show their remove button only on hover (Tom). It sits over the end of the
   pill, the label fading under it, so the pill keeps its width and nothing shifts; keyboard focus shows it too.
 
 
@@ -152,7 +155,7 @@ be seen. The audit behind it is in the vault's `08 Workbench/2026-11-30 INKLINER
 
 ## 1.13.0 (2026-11-29)
 
-- Backlinks as cards (Tom, 2026-11-29, after Heptabase). In a note's own backlinks and in the side pane, each source is
+- Backlinks as cards (Tom, 2026-11-29). In a note's own backlinks and in the side pane, each source is
   a group titled in the interface face (no longer small mono capitals), and each block that mentions the note is a card
   of its own under it: body type, a hairline edge, a 4px corner, indented beneath its source, no rule down the side. The
   match is no longer washed with the marker: the link is the mention. ICOR Objects 0.13.0 adds the source's type icon,
