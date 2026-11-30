@@ -72,3 +72,13 @@ test('a shadow token falls back to a shadow, never to none: none inside a list v
   const bad = rules.filter(([, d]) => /box-shadow:[^;]*var\(--ik-[a-z0-9-]+,\s*none\)[^;]*,/.test(d) || /box-shadow:[^;]*,[^;]*var\(--ik-[a-z0-9-]+,\s*none\)/.test(d)).map(([sel]) => sel);
   assert.deepEqual(bad, []);
 });
+
+test('the kit passes the Obsidian directory scanner\'s CSS rules (2.1.2)', () => {
+  // @eslint/css, as eslint-plugin-obsidianmd runs it, cannot read var() inside the font shorthand, wants a generic
+  // family last, and rejects user-select and resize as not baseline; a plugin bundling the kit would fail review.
+  const shorthand = rules.filter(([, d]) => /(^|;)\s*font\s*:/.test(d)).map(([sel]) => sel);
+  assert.deepEqual(shorthand, [], 'a font shorthand');
+  const noGeneric = rules.filter(([, d]) => /font-family:\s*var\([^;]*\)\s*;/.test(d) && !/font-family:[^;]*,\s*(sans-serif|serif|monospace)\s*;/.test(d)).map(([sel]) => sel);
+  assert.deepEqual(noGeneric, [], 'a family without a generic last');
+  assert.doesNotMatch(body, /user-select|(^|[\s;{])resize\s*:/, 'user-select or resize');
+});

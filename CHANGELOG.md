@@ -8,6 +8,15 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 2.1.2 (2026-11-30)
+
+- The kit passes the Obsidian directory's scanner. Its CSS rules (`@eslint/css`, as `eslint-plugin-obsidianmd` runs
+  them) could not read `var()` inside the `font:` shorthand and rejected `user-select` and `resize`, so a plugin that
+  lints its whole `styles.css` failed on the kit (found by ICOR Objects). Every font is now set with longhands and a
+  generic family last; the button no longer sets `user-select`, the text area no longer sets `resize`. No visual
+  change. `test/kit.test.mjs` holds the rule.
+
+
 ## 2.1.1 (2026-11-30)
 
 - The kit's rings hold without the theme. A lit edge fell back to `none` inside a list of shadows (`var(--ik-edge, none), 0 0 0 1px …`), which voids the whole `box-shadow`, so under another theme a button, a card or a selected row lost its ring. The fallback is now an empty shadow, and `test/kit.test.mjs` fails on the old shape. Found by ICOR Journal's stylesheet lint.
