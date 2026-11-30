@@ -8,6 +8,14 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 2.2.0 (2026-11-30)
+
+- The dark room is INKLINER's ink by default (Tom: "reconsider the styling/color of the surfaces"). The page is #090a0c,
+  the sidebars a step up (#0d0e11), cards and wells paper mixed into ink at 3.2 / 6 / 9 % (#111113, #171819), menus and
+  the command bar on #15161a. Depth comes from light on a near-black ground, as Raycast does it, not from grey boxes.
+  Graphite, 1.15.0's grey, stays under Style Settings -> Dark room.
+
+
 ## 2.1.2 (2026-11-30)
 
 - The kit passes the Obsidian directory's scanner. Its CSS rules (`@eslint/css`, as `eslint-plugin-obsidianmd` runs

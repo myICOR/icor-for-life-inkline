@@ -26,15 +26,15 @@ settings:
     collapsed: false
   - id: inkline-dark-room
     title: Dark room
-    description: Graphite is a dark grey with lighter cards and a deeper sidebar, quiet for a long day. Ink is the full dark, nearly black.
+    description: Ink is INKLINE's near-black, with surfaces lit a step at a time. Graphite is a dark grey with lighter cards and a deeper sidebar.
     type: class-select
     allowEmpty: false
-    default: inkline-dark-graphite
+    default: inkline-dark-ink
     options:
-      - label: Graphite
-        value: inkline-dark-graphite
       - label: Ink
         value: inkline-dark-ink
+      - label: Graphite
+        value: inkline-dark-graphite
   - id: inkline-light-room
     title: Light room
     description: Cream is INKLINE's warm paper. Paper is a brighter page, nearly white, with white cards.

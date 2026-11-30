@@ -34,15 +34,15 @@ settings:
     collapsed: false
   - id: inkline-dark-room
     title: Dark room
-    description: Graphite is a dark grey with lighter cards and a deeper sidebar, quiet for a long day. Ink is the full dark, nearly black.
+    description: Ink is INKLINE's near-black, with surfaces lit a step at a time. Graphite is a dark grey with lighter cards and a deeper sidebar.
     type: class-select
     allowEmpty: false
-    default: inkline-dark-graphite
+    default: inkline-dark-ink
     options:
-      - label: Graphite
-        value: inkline-dark-graphite
       - label: Ink
         value: inkline-dark-ink
+      - label: Graphite
+        value: inkline-dark-graphite
   - id: inkline-light-room
     title: Light room
     description: Cream is INKLINE's warm paper. Paper is a brighter page, nearly white, with white cards.
@@ -418,17 +418,19 @@ body {
 /* ---------- 1a. the ink room (dark) ------------------------------------- */
 
 .theme-dark {
-  /* the ink room is a neutral graphite, not black (1.15.0): the page #191919,
-     the sidebars a step deeper, cards and dialogs a step lighter, all without
-     a tint, measured from Claude's and Todoist's dark modes (Claude: page
-     #191919, deeper #151515, raised #202020; Todoist: page #1f1f1f, side
-     #262626, raised #282828). Dark enough to stay quiet and expensive. */
-  --ink: #191919;
-  --ink-2: #202020;
-  --ink-3: #2a2a2a;
-  --ink-overlay: #232323;
-  --ink-deep: #141414;
-  --ink-input: #1d1d1d;
+  /* the ink room is INKLINER's ink (2.2.0, Tom: "reconsider the styling/color
+     of the surfaces"): the page #090a0c, never #000; the sidebars a step up
+     (#0d0e11); cards, wells and raised things as paper mixed into ink at
+     3.2 / 6 / 9 % (#111113, #171819, #1e1f20); menus, the command bar and
+     toasts on their own float (#15161a). Raycast measures #07080a with greys
+     as white at fixed strengths; this is the same idea in INKLINE's ink, so
+     depth comes from light, not from boxes. Graphite (1.15.0) stays a shade. */
+  --ink: #090a0c;
+  --ink-2: #111113;
+  --ink-3: #171819;
+  --ink-overlay: #15161a;
+  --ink-deep: #0d0e11;
+  --ink-input: #111113;
   --ink-paper: #f6f3ec;
   --ink-paper-dim: #a9a497;   /* INKLINER text-2 (8:1); was #c9c4b8 */
   --ink-paper-faint: #8e897d;
@@ -490,12 +492,12 @@ body {
   --ink-list-bullet: rgba(246, 243, 236, 0.55);
   --ink-code-fg: #c9c4b8;
   --ink-blockquote: #c9c4b8;
-  --ink-glass: rgba(32, 32, 32, 0.92);
+  --ink-glass: rgba(21, 22, 26, 0.96);
   --ink-hand-ink: #ff5a2d;
   /* solid controls invert with the ground (INKLINE --ik-solid / --ik-on-solid):
      paper on ink here, ink on paper in the paper room */
   --ink-solid: #f6f3ec;
-  --ink-on-solid: #191919;
+  --ink-on-solid: #090a0c;
 
   /* INKLINER (2.0.0): fills, the lit top edge, depth and float, as paper and
      ink at fixed strengths, so they sit right on either shade of the room */
@@ -620,23 +622,21 @@ body {
 
 /* ---------- 1c. a second shade per room (1.15.0) ------------------------
    Style Settings -> Dark room / Light room. Only the grounds move; the text
-   inks, the marker and every hairline stay the room's own. Graphite and
-   Cream are the defaults above; these two are the alternatives:
-   Ink is the full dark, neutral like GrokBot's (page #111111, sidebar
-   #0e0e0e, cards #1f1f1f); Paper is a bright, nearly white page with white
-   cards, like Todoist's and Claude's light modes, for people who find cream
-   too yellow. */
-.theme-dark.inkline-dark-ink {
-  /* INKLINER's ink (2.0.0): ground #090a0c, surfaces as paper mixed into
-     ink at 3.2 / 6 / 9 %, menus and the command bar on their own float */
-  --ink: #090a0c;
-  --ink-2: #111113;
-  --ink-3: #171819;
-  --ink-overlay: #15161a;
-  --ink-deep: #0d0e11;
-  --ink-input: #111113;
-  --ink-glass: rgba(21, 22, 26, 0.96);
-  --ink-on-solid: #090a0c;
+   inks, the marker and every hairline stay the room's own. Ink and Cream are
+   the defaults above (Ink since 2.2.0); these two are the alternatives:
+   Graphite is a neutral dark grey (1.15.0's default: page #191919, sidebar
+   #141414, cards #202020, measured from Claude's and Todoist's dark modes);
+   Paper is a bright, nearly white page, for people who find cream too
+   yellow. */
+.theme-dark.inkline-dark-graphite {
+  --ink: #191919;
+  --ink-2: #202020;
+  --ink-3: #2a2a2a;
+  --ink-overlay: #232323;
+  --ink-deep: #141414;
+  --ink-input: #1d1d1d;
+  --ink-glass: rgba(32, 32, 32, 0.92);
+  --ink-on-solid: #191919;
 }
 .theme-light.inkline-light-paper {
   --ink: #fbfaf7;
