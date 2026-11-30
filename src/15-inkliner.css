@@ -9,6 +9,33 @@
    notices as toasts. See 08 Workbench/2026-11-30 INKLINER Obsidian audit.
    ========================================================================== */
 
+/* ---------- the rest of INKLINER's tokens, for the plugin kit ----------- */
+/* 10-theme.css defines the fills, borders, edge, depth and float per room;
+   these name the room's own surfaces and inks the INKLINER way, so the kit
+   (68-kit.css, and the copy each plugin bundles from kit/ik-kit.css) reads
+   one vocabulary. Without the theme, the kit falls back to Obsidian's own. */
+.theme-dark,
+.theme-light {
+  --ik-bg: var(--ink);
+  --ik-bg-2: var(--ink-deep);
+  --ik-surface: var(--ink-2);
+  --ik-surface-2: var(--ink-3);
+  --ik-surface-3: color-mix(in srgb, var(--ink-paper) 7%, var(--ink-3));
+  --ik-text: var(--ink-paper);
+  --ik-text-2: var(--ink-paper-dim);
+  --ik-text-3: var(--ink-paper-faint);
+  --ik-solid: var(--ink-solid);
+  --ik-on-solid: var(--ink-on-solid);
+  --ik-on-marker: var(--ink-on-marker);
+  --ik-good: var(--ink-success-dot);
+  --ik-bad: var(--ink-destructive-text);
+  --ik-warn: var(--ink-warning);
+  --ik-scrim: var(--ink-scrim);
+  --ik-font-body: var(--ink-font-body);
+  --ik-font-display: var(--ink-font-display);
+  --ik-font-code: var(--ink-font-code);
+}
+
 /* ---------- labels: the body face, sentence case, no tracking ---------- */
 /* every head that wore 10.5 px mono capitals is a 13 px section head in the
    body face, and every count, date and path a 12 px meta line with tabular

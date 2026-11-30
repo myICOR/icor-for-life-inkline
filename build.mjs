@@ -33,7 +33,7 @@
  * with its own text quoted, rather than shipping a rule that renders nothing.
  */
 
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -284,6 +284,16 @@ function build() {
 
 const result = build();
 
+/* The plugin kit (2.1.0): src/68-kit.css also ships on its own as
+   kit/ik-kit.css, for each ICOR plugin to bundle, so a plugin draws the same
+   components with or without the theme. Same bytes, one header line. */
+const KIT_SRC = join(SRC, '68-kit.css');
+const KIT_OUT = join(ROOT, 'kit', 'ik-kit.css');
+const kit =
+  `/* INKLINE plugin kit, from icor-for-life-inkline src/68-kit.css (generated:\n` +
+  `   edit the source, run \`npm run build\`, then copy this file into the plugin). */\n` +
+  readFileSync(KIT_SRC, 'utf8');
+
 if (process.argv.includes('--check')) {
   let current = '';
   try { current = readFileSync(OUT, 'utf8'); } catch { /* not built yet */ }
@@ -291,8 +301,16 @@ if (process.argv.includes('--check')) {
     console.error('theme.css does not match a fresh build of src/. Run: npm run build');
     process.exit(1);
   }
-  console.log('theme.css is in sync with src/');
+  let currentKit = '';
+  try { currentKit = readFileSync(KIT_OUT, 'utf8'); } catch { /* not built yet */ }
+  if (currentKit !== kit) {
+    console.error('kit/ik-kit.css does not match src/68-kit.css. Run: npm run build');
+    process.exit(1);
+  }
+  console.log('theme.css and kit/ik-kit.css are in sync with src/');
 } else {
   writeFileSync(OUT, result);
-  console.log(`theme.css written: ${result.length} bytes`);
+  mkdirSync(join(ROOT, 'kit'), { recursive: true });
+  writeFileSync(KIT_OUT, kit);
+  console.log(`theme.css written: ${result.length} bytes; kit/ik-kit.css written: ${kit.length} bytes`);
 }

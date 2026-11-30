@@ -8,6 +8,20 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 2.1.0 (2026-11-30)
+
+- The plugin kit (step 4 of the INKLINER plan). INKLINER's components for the ICOR for Life plugins, in one file: buttons
+  (one marker per view, resting on its deeper orange), icon buttons, keys, chips with a place light, the segmented
+  control, fields, rows with an icon, a second line and accessories, cards, panels, floats, section heads, the page
+  title and meta line, the action bar, empty states, skeletons and meters. The theme draws them (`src/68-kit.css`), and
+  the build writes the same file to `kit/ik-kit.css` for each plugin to bundle, so a plugin looks right under any
+  theme: every value reads an INKLINER token and falls back to Obsidian's own. `kit/README.md` has the markup and the
+  rules a plugin keeps. `test/kit.test.mjs` fails on a token without a fallback, a hex colour, a size off the scale,
+  the marker anywhere but the marker button and the keyboard ring, or a token the theme does not define.
+- The theme names its surfaces and inks the INKLINER way (`--ik-surface`, `--ik-text-2`, `--ik-solid` and the rest),
+  so the kit and the plugins read one vocabulary.
+
+
 ## 2.0.0 (2026-11-30)
 
 INKLINER: INKLINE refined by measuring Raycast's app (Tom). The interface goes quiet so the one thing that matters can
