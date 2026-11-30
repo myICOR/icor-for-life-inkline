@@ -8,6 +8,11 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 2.1.1 (2026-11-30)
+
+- The kit's rings hold without the theme. A lit edge fell back to `none` inside a list of shadows (`var(--ik-edge, none), 0 0 0 1px …`), which voids the whole `box-shadow`, so under another theme a button, a card or a selected row lost its ring. The fallback is now an empty shadow, and `test/kit.test.mjs` fails on the old shape. Found by ICOR Journal's stylesheet lint.
+
+
 ## 2.1.0 (2026-11-30)
 
 - The plugin kit (step 4 of the INKLINER plan). INKLINER's components for the ICOR for Life plugins, in one file: buttons

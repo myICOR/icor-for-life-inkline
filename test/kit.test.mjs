@@ -67,3 +67,8 @@ test('every token the kit reads is defined by the theme', () => {
   const missing = [...read].filter((t) => !local.has(t) && !new RegExp(`${t}\\s*:`).test(theme));
   assert.deepEqual(missing, [], `the theme does not define: ${missing.join(', ')}`);
 });
+
+test('a shadow token falls back to a shadow, never to none: none inside a list voids the whole box-shadow', () => {
+  const bad = rules.filter(([, d]) => /box-shadow:[^;]*var\(--ik-[a-z0-9-]+,\s*none\)[^;]*,/.test(d) || /box-shadow:[^;]*,[^;]*var\(--ik-[a-z0-9-]+,\s*none\)/.test(d)).map(([sel]) => sel);
+  assert.deepEqual(bad, []);
+});
