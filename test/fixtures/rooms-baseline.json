@@ -162,9 +162,9 @@
    }
   },
   "w09": {
-   "roomColor": "#ffb547",
-   "borderLeft": "2px solid rgb(255, 181, 71)",
-   "background": "color(srgb 1 0.709804 0.278431 / 0.07)",
+   "roomColor": "#f8a73e",
+   "borderLeft": "2px solid rgb(248, 167, 62)",
+   "background": "color(srgb 0.972549 0.654902 0.243137 / 0.07)",
    "opacity": "1",
    "arrow": "none",
    "textSize": "0px",
@@ -174,12 +174,12 @@
     "w": "15px",
     "h": "15px",
     "mr": "7px",
-    "bg": "rgb(255, 181, 71)",
+    "bg": "rgb(248, 167, 62)",
     "mask": "svg#652faa8a:551"
    },
    "after": {
     "content": "\"AI\"",
-    "color": "rgb(255, 181, 71)",
+    "color": "rgb(248, 167, 62)",
     "size": "14px",
     "weight": "400"
    }
@@ -249,19 +249,19 @@
    "after": "none"
   },
   "wfloor09": {
-   "roomColor": "#ffb547",
+   "roomColor": "#f8a73e",
    "borderLeft": "0px none rgb(0, 0, 0)",
    "background": "rgba(0, 0, 0, 0)",
    "opacity": "1",
    "arrow": "block",
    "textSize": "14px",
-   "textColor": "rgb(255, 181, 71)",
+   "textColor": "rgb(248, 167, 62)",
    "textDisplay": "flex",
    "before": {
     "w": "14px",
     "h": "14px",
     "mr": "6px",
-    "bg": "rgb(255, 181, 71)",
+    "bg": "rgb(248, 167, 62)",
     "mask": "svg#52d66a44:325"
    },
    "after": "none"

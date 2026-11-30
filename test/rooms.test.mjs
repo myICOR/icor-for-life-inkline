@@ -49,7 +49,7 @@ const STAGE = {
   input: { ink: '#5271fc', paper: '#4863de' },
   control: { ink: '#52f49a', paper: '#2a7c4f' },
   output: { ink: '#fd63ff', paper: '#ac43ad' },
-  refine: { ink: '#ffb547', paper: '#916728' },
+  refine: { ink: '#f8a73e', paper: '#916728' },
 };
 const TOP = {
   s00: ['input', 'Daily Notes'], s01: ['input', 'Inbox'],

@@ -8,6 +8,39 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 2.0.0 (2026-11-30)
+
+INKLINER: INKLINE refined by measuring Raycast's app (Tom). The interface goes quiet so the one thing that matters can
+be seen. The audit behind it is in the vault's `08 Workbench/2026-11-30 INKLINER Obsidian audit/`.
+
+- One marker. The marker (#FF5A2D) now marks the one action, the `.mod-cta` button, and nothing else. Off: the stroke
+  under every note's title, the active tab's underline, the glowing bar on the active file and the bars on selected
+  suggestions, settings and outline rows (all now a lifted fill), links (text with a quiet underline, so a link is
+  never told by colour alone), toggles and ticked boxes (solid, with an inverted knob or tick), the caret, active icons,
+  the matched letters in a picker, the tip callout, and the marker hovers on dividers, resize handles and buttons. A
+  field in focus gets a strong neutral edge; the keyboard focus ring stays the marker, at 1.5 px, as INKLINE's own.
+- The marker button rests on its deeper orange (#B8380F) with an inset light and a 10 px corner, and the light room's
+  marker is the same #FF5A2D as the dark room's, with ink text on it.
+- Type. Headlines are Inter (INKLINE's display face since 15 Nov), embedded as a 48 KB variable font; Bricolage
+  Grotesque is gone. No mono in the interface: sidebar heads, the status bar, breadcrumbs, table heads, callout
+  titles, properties, keys, counts and dates use the body face, in sentence case, with tabular figures. Code keeps a
+  mono, the system's own. The app sizes are 12 / 13.5 / 15 / 22; a note's title is 28 px (was up to 46), h1 24, h2 20.
+  Spline Sans Mono stays embedded for the plugins that still use it.
+- Light, not effects. Menus, the command palette, popovers, notices and graph controls sit on a solid float with a lit
+  top edge and INKLINER's float shadow; the palette's glass blur is gone. Rings replace borders, so states never shift.
+- Corners by the size of the thing: rows, tabs and icon buttons 8, buttons 10, menus and cards 14, dialogs 16, keys 5.
+- Keys are drawn as keys: every hotkey in the palette, settings and kbd is a small lit key in the body face.
+- The command palette is a ⌘K bar: 640 px wide, a 56 px search line at 17 px, 40 px rows, keys on the right, its
+  footer an action bar.
+- Notices are toasts at the bottom centre, on the float ground.
+- Colours. The Ink shade is INKLINER's ink: #090A0C, with surfaces stepped by light (#111113, #171819, menus #15161A).
+  Graphite stays the default. In the dark room, muted text is #A9A497 (8:1). The light room's text is ink #090A0C, and
+  its bright Paper shade no longer uses pure white. Obsidian's own colours (`--color-blue` … `--color-cyan`) now take
+  the place lights, so a canvas, a Base or a plugin that asks for blue gets Input's blue. Selected text is a neutral
+  wash, so a selected highlight still shows. Refine is #F8A73E everywhere (it was #FFB547 in the rooms and the ribbon).
+- Icons draw on a 1.5 line at 16 px.
+
+
 ## 1.15.0 (2026-11-29)
 
 - The ink room is a neutral graphite, not black (Tom): the dark mode's page is #191919 instead of near-black, the

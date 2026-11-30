@@ -17,7 +17,7 @@
      Control  #52F49A / #2A7C4F   the Journal, New object, the SQLite
                                   dashboards, the PDF highlights panel
      Output   #FD63FF / #AC43AD   the Planner
-     Refine   #FFB547 / #916728   AI chat, Terminal, the myICOR
+     Refine   #f8a73e / #916728   AI chat, Terminal, the myICOR
                                   dashboard, the Focus map
 
    Keyed on the button's aria-label, which each plugin sets to a fixed
@@ -40,7 +40,7 @@
   --ribbon-stage-paper: #ac43ad;
 }
 .side-dock-ribbon-action:is([aria-label="AI chat"], [aria-label="Terminal"], [aria-label="Open myICOR dashboard"], [aria-label="Open the Focus map"]) {
-  --ribbon-stage: #ffb547;
+  --ribbon-stage: #f8a73e;
   --ribbon-stage-paper: #916728;
 }
 

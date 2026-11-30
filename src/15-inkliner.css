@@ -1,0 +1,123 @@
+/* ==========================================================================
+   15 · INKLINER (2.0.0)
+
+   INKLINE refined by measuring Raycast: the interface is quiet so the one
+   thing that matters can be seen. The tokens and the Obsidian map live in
+   10-theme.css; this file holds the rules that carry the new voice into the
+   chrome: labels in the body face (no mono kicker), the four app sizes,
+   tabular figures, corners by the size of the thing, the ⌘K command bar, and
+   notices as toasts. See 08 Workbench/2026-11-30 INKLINER Obsidian audit.
+   ========================================================================== */
+
+/* ---------- labels: the body face, sentence case, no tracking ---------- */
+/* every head that wore 10.5 px mono capitals is a 13 px section head in the
+   body face, and every count, date and path a 12 px meta line with tabular
+   figures. Code keeps a mono (--ink-font-code). */
+.nav-folder.mod-root > .nav-folder-title .nav-folder-title-content,
+.tree-item-self.tree-item-heading,
+.setting-item-heading .setting-item-name,
+.vertical-tab-header-group-title,
+.vertical-tab-content .setting-item-heading .setting-item-name,
+.metadata-properties-heading,
+.metadata-properties-title,
+.markdown-embed-title,
+.markdown-embed .embed-title,
+.canvas-group-label,
+.graph-controls .tree-item-inner,
+.callout-title,
+.backlink-pane .tree-item-self.is-clickable > .tree-item-inner {
+  font-family: var(--ink-font-label);
+  font-size: var(--ik-t-section);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.status-bar,
+.view-header-breadcrumb,
+.view-header-breadcrumb-separator,
+.markdown-rendered th,
+.metadata-property-key-input,
+.search-result-count,
+.tree-item-flair,
+.nav-file-tag,
+.tag-pane-tag-count,
+.code-block-flair,
+.metadata-input.mod-date,
+.metadata-input.mod-datetime,
+.metadata-input-number {
+  font-family: var(--ink-font-label);
+  font-size: var(--ik-t-meta);
+  letter-spacing: 0;
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+}
+.markdown-rendered ol > li::marker,
+.footnote-ref,
+.footnotes { font-family: var(--ink-font-label); font-variant-numeric: tabular-nums; }
+.cm-s-obsidian .HyperMD-header-6,
+.cm-s-obsidian .cm-header-6,
+.markdown-rendered h6 { letter-spacing: 0; text-transform: none; }
+
+/* ---------- the four app sizes ----------------------------------------- */
+.workspace-tab-header { --tab-font-size: var(--ik-t-ui); }
+.workspace-tab-header-inner-title { font-size: var(--ik-t-ui); }
+.tooltip { font-size: var(--ik-t-meta); }
+
+/* ---------- corners by the size of the thing --------------------------- */
+/* a button is 10, a row 8, a key 5, a chip 6, a card 14, a window 16 */
+button:not(.clickable-icon):not(:where([data-ink-plugin], [data-ink-plugin] *)) { border-radius: var(--ik-r-btn); }
+.markdown-rendered code:not(pre code), .cm-s-obsidian .cm-inline-code { border-radius: var(--ik-r-key); }
+
+/* ---------- the command palette and quick switcher as a ⌘K bar --------- */
+/* 640 wide, a large search line, 40 px rows (56 with a path line), keys on
+   the right, the footer as an action bar. Obsidian renders "Plugin: command"
+   as one string, so grouping waits for ICOR Interface. */
+.prompt { width: min(640px, calc(100vw - 32px)); }
+.prompt .prompt-input-container .prompt-input,
+.prompt-input-container input.prompt-input {
+  height: 56px;
+  padding-inline: 18px;
+  font-size: 17px;
+}
+.prompt-results { padding: 6px; }
+.prompt .suggestion-item {
+  min-height: var(--ik-row);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: var(--ik-r-row);
+  font-size: var(--ik-t-ui);
+  transition: background-color var(--ik-quick);
+}
+.prompt .suggestion-item.mod-complex { min-height: var(--ik-row-tall); }
+.prompt .suggestion-aux { margin-left: auto; display: flex; gap: 3px; align-items: center; }
+.prompt-instructions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--ik-bar);
+  padding: 0 10px 0 16px;
+  font-size: 12.5px;
+  color: var(--ink-paper-dim);
+}
+.prompt-instruction { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ---------- notices as toasts ------------------------------------------ */
+/* bottom centre, one line, on the float ground; the newest sits lowest */
+.notice-container {
+  top: auto;
+  bottom: 24px;
+  inset-inline-end: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+}
+.notice {
+  min-height: 40px;
+  padding: 10px 16px;
+  max-width: min(520px, calc(100vw - 32px));
+}
+
+/* ---------- rows: hover is one step, selected two ---------------------- */
+.nav-file-title, .nav-folder-title { min-height: var(--ik-row-tree); align-items: center; }
+.vertical-tab-nav-item { transition: background-color var(--ik-quick); }

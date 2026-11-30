@@ -6,9 +6,9 @@ The four typefaces embedded below as base64 woff2 are redistributed under
 the SIL Open Font License, Version 1.1. Each retains its own copyright and
 is not relicensed by this theme's LICENSE file.
 
-  Bricolage Grotesque
-    Copyright 2022 The Bricolage Grotesque Project Authors
-    (https://github.com/ateliertriay/bricolage)
+  Inter
+    Copyright (c) 2016 The Inter Project Authors
+    (https://github.com/rsms/inter)
 
   Instrument Sans
     Copyright 2022 The Instrument Sans Project Authors

@@ -4,7 +4,7 @@
  * the theme alone and behind every Obsidian app.css this machine has:
  *
  *   1. The tooltip is INKLINE's `.ik-tip` (inkline.css, DESIGN 13): a solid
- *      label, the body face at 600 12.5px/1.25, 7px 10px of padding, an 8px
+ *      label, the body face at 600 12px/1.25 (INKLINER's meta size, 2.0.0), 7px 10px of padding, an 8px
  *      corner, no tilt, no arrow, no shadow; a shortcut inside it is the kbd
  *      chip. 1.8.0 drew Obsidian's tooltip as a tilted handwritten note.
  *   2. Handwriting is the one deliberate aside (DESIGN 16), never interface
@@ -39,7 +39,7 @@ const CHROME = process.env.CHROME_BIN
    room's ink is a neutral graphite since 1.15.0. */
 const SOLID = {
   'theme-dark': { bg: 'rgb(246, 243, 236)', fg: 'rgb(25, 25, 25)' },
-  'theme-light': { bg: 'rgb(23, 26, 32)', fg: 'rgb(246, 243, 236)' },
+  'theme-light': { bg: 'rgb(9, 10, 12)', fg: 'rgb(246, 243, 236)' },
 };
 
 /* Every surface ruling 2 names, as Obsidian builds it, reduced to the parts the
@@ -198,7 +198,7 @@ function suite(room, host) {
       assert.doesNotMatch(t.font, /Caveat/, `${at} is still handwriting (${t.font})`);
       assert.match(t.font, BODY, `${at} is in ${t.font}, not the body face`);
       assert.equal(t.weight, '600', `${at} weighs ${t.weight}`);
-      assert.equal(t.size, '12.5px', `${at} is ${t.size}`);
+      assert.equal(t.size, '12px', `${at} is ${t.size}`);
       assert.equal(t.radius, '8px', `${at} has a ${t.radius} corner`);
       assert.equal(t.bg, SOLID[room].bg, `${at} is on ${t.bg}, not the room's solid`);
       assert.equal(t.fg, SOLID[room].fg, `${at} writes in ${t.fg}, not the room's on-solid`);
