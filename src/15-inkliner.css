@@ -144,6 +144,11 @@ button:not(.clickable-icon):not(:where([data-ink-plugin], [data-ink-plugin] *)) 
   padding: 10px 16px;
   max-width: min(520px, calc(100vw - 32px));
 }
+/* On a phone Obsidian places the notices itself (top, full width, left 0,
+   above the navbar). The centring shift above assumes left: 50%, so there it
+   pushed half of every notice off the left edge and cut its first words off
+   (Tom's iPhone, 1 Dec 2026). Obsidian's own phone placement stays. */
+.is-phone .notice-container { transform: none; }
 
 /* ---------- rows: hover is one step, selected two ---------------------- */
 .nav-file-title, .nav-folder-title { min-height: var(--ik-row-tree); align-items: center; }

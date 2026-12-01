@@ -8,6 +8,15 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 2.2.2 (2026-12-01)
+
+- On a phone, notices show in full again. The bottom-centre toast's centring shift also applied to Obsidian's own phone
+  placement (full width, at the top), which pushed half of every notice off the left edge and cut its first words off.
+- On a phone, the strip of the note that shows beside an open sidebar drawer is shaded almost solid in the drawer's own
+  ground. Under the scrim alone it read as a broken screen: the note's floating buttons and a canvas's controls stood
+  next to the Bots tab or a chat.
+
+
 ## 2.2.1 (2026-11-30)
 
 - Comments and notes reworded; no change in behaviour.

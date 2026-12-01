@@ -2467,6 +2467,14 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { border-color: var(--in
 /* mobile: the same room, touch scale */
 .is-mobile .prompt { border-radius: var(--ink-radius-elevated) var(--ink-radius-elevated) 0 0; }
 .is-mobile .workspace-drawer { background: var(--ink-deep); }
+/* An open drawer on a phone covers five sixths of the screen; Obsidian slides
+   the note aside and leaves a strip of it showing at the edge. Under the
+   scrim alone that strip read as a broken screen: the note's floating header
+   buttons and a canvas's controls stood beside the Bots tab or a chat (Tom's
+   iPhone, 1 Dec 2026). Shaded almost solid in the drawer's own ground, it
+   reads as the edge you tap to close. A colour, not opacity: Obsidian drives
+   the backdrop's opacity while the drawer is dragged. */
+.is-phone .workspace-drawer-backdrop { background-color: color-mix(in srgb, var(--ink-deep) 90%, transparent); }
 .is-mobile .workspace-drawer-header { border-bottom: 1px solid var(--ink-hairline-subtle); }
 .is-mobile .mobile-navbar { background: var(--ink-deep); border-top: 1px solid var(--ink-hairline-subtle); }
 .is-mobile .mobile-navbar-action.is-active { color: var(--ink-paper); }
