@@ -106,9 +106,9 @@ body {
   border-color: color-mix(in srgb, var(--text-normal) 10%, transparent);
 }
 
-/* ---- the marker's light: the one glow on a control ---- */
+/* ---- the primary button: lit from above, no coloured glow (2.3.0: calm first) ---- */
 .workspace button.mod-cta,
 .modal button.mod-cta,
 .prompt button.mod-cta {
-  box-shadow: 0 10px 26px -10px rgba(255, 90, 45, 0.6), 0 1px 0 rgba(255, 255, 255, 0.18) inset;
+  box-shadow: var(--ik-depth);
 }

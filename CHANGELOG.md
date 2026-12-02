@@ -8,6 +8,25 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## 2.3.0 (2026-12-02)
+
+- Note types have colours of their own (Tom, 2026-12-02). A type's own folder wears its type's colour, and so does
+  everything in it: `02 My Life/Goals` and `02 My Life/Projects` in the ICOR for Teams purple (#8863F3, #5B3AC0 on
+  paper), `02 My Life/Habits` in Output pink "as it is tasks to do". Key Elements and Topics stay Control green.
+- `03 Journal` is Input blue, in the file tree and its Journal button in the ribbon: "Inside the courses, I thought it's
+  an input concept, and therefore it would be blue." `_System/schema.json` says the same (`palette`, and a `color` per
+  type); with ICOR for Life - Interface 1.2.0 the schema decides, these rules are the fallback without it.
+- `--ik-place-teams`, the teams shade for small text: #BBA6FF on ink, #5B3AC0 on paper, beside the four stages'.
+- The folder order of 2026-12-02 (Tom: "move inbox top, then daily notes then journal"): `00 Inbox`, `01 Daily Notes`,
+  `02 Journal` (Input) and `03 My Life` (Control, with Goals, Projects and Habits in their type colours) have their
+  colours, icons and labels. The earlier 3.0 names (00 Daily Notes, 01 Inbox, 02 My Life, 03 Journal) keep theirs, so a
+  vault that has not moved yet looks the same.
+- Calm first (INKLINER for the plugins): a top folder's colour is light, not paint. Its edge glows and the glow is gone
+  halfway across the row; it was a flat tint behind the whole row. The primary button (`mod-cta`: "Add task", "Create",
+  "Write about it") is a calm button, a quiet surface one step above the panel with paper text, a hairline and the lit
+  top edge, no longer filled with the marker or lit by an orange glow. The marker stays for at most one small sign.
+- The test harness gives every headless Chrome run its own profile, so the gates run beside an open Chrome.
+
 ## 2.2.2 (2026-12-01)
 
 - On a phone, notices show in full again. The bottom-centre toast's centring shift also applied to Obsidian's own phone

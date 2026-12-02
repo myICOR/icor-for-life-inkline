@@ -40,6 +40,8 @@ const WB = '08 Workbench';
 const DATED = `${WB}/2026-11-28 ICOR for Life 3.0 release`;
 const plain = () => folder('notes', 'Notes', file('notesfile', 'Notes/hello.md'))
   + folder('journal', '03 Journal', folder('jyear', '03 Journal/2026', file('jentry', '03 Journal/2026/2026-11-28_walk.md')))
+  + folder('mylife', '02 My Life', folder('goals', '02 My Life/Goals', file('goalfile', '02 My Life/Goals/Run a marathon.md'))
+    + folder('topics', '02 My Life/Topics', file('topicfile', '02 My Life/Topics/Running.md')))
   + file('rootreadme', 'README.md');
 
 /* Without the plugin: the theme's own fallback keys the stage folders by name. */
@@ -60,7 +62,8 @@ const TREE_PLUGIN = folder('wb', WB,
   claim('family', '#fd63ff', '#ac43ad'))
   + file('readme', `${WB}/README.md`), claim('room', '#fd63ff', '#ac43ad')) + plain();
 
-const IDS = ['wb', 'dated', 'brief', 'deep', 'deepfile', 'done', 'readme', 'custom', 'customfile', 'notes', 'notesfile', 'journal', 'jyear', 'jentry', 'rootreadme'];
+const IDS = ['wb', 'dated', 'brief', 'deep', 'deepfile', 'done', 'readme', 'custom', 'customfile', 'notes', 'notesfile', 'journal', 'jyear', 'jentry', 'rootreadme',
+  'mylife', 'goals', 'goalfile', 'topics', 'topicfile'];
 
 function measure(host, room, tree, offClass = '') {
   const f = join(dir, `b${shot++}.html`);
@@ -95,6 +98,8 @@ const rgb = (s) => {
 const near = (a, b) => Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i]));
 const PINK = { 'theme-dark': 'rgb(253, 99, 255)', 'theme-light': 'rgb(172, 67, 173)' };
 const GREEN = { 'theme-dark': 'rgb(82, 244, 154)', 'theme-light': 'rgb(42, 124, 79)' };
+const BLUE = { 'theme-dark': 'rgb(82, 113, 252)', 'theme-light': 'rgb(72, 99, 222)' };
+const PURPLE = { 'theme-dark': 'rgb(136, 99, 243)', 'theme-light': 'rgb(91, 58, 192)' };
 
 function suite(host) {
   const tag = ` (Obsidian ${host.version})`;
@@ -110,7 +115,7 @@ function suite(host) {
           assert.notEqual(m[id].text, PINK[room], `${id} is as loud as the folders: files are meant a step softer`);
         }
         assert.notEqual(m.dated.chevron, m.notes.chevron, 'the chevron of a Workbench subfolder is still the plain colour');
-        assert.equal(m.jyear.text, GREEN[room], 'a Journal date folder is not in the Control colour');
+        assert.equal(m.jyear.text, BLUE[room], 'a Journal date folder is not in the Input colour (Journal is Input since 2.3.0)');
         assert.notEqual(m.jentry.text, base, 'a journal entry is still the plain row colour');
         if (how === 'ICOR Interface') {
           assert.ok(near(m.customfile.text, 'rgb(18, 52, 86)') < near(m.customfile.text, PINK[room]),
@@ -118,6 +123,16 @@ function suite(host) {
         }
       });
     }
+  }
+
+  for (const room of ['theme-dark', 'theme-light']) {
+    test(`a type's own folder hands its type's colour on: a goal reads purple, a topic green, the theme alone, ${room}${tag}`, () => {
+      const m = measure(host, room, TREE_THEME);
+      assert.equal(m.goals.text, PURPLE[room], 'Goals is not in the teams purple');
+      assert.equal(m.topics.text, GREEN[room], 'Topics is not in the Control colour');
+      assert.ok(near(m.goalfile.text, PURPLE[room]) < near(m.goalfile.text, GREEN[room]), `a goal (${m.goalfile.text}) is nearer green than purple`);
+      assert.ok(near(m.topicfile.text, GREEN[room]) < near(m.topicfile.text, PURPLE[room]), `a topic (${m.topicfile.text}) is nearer purple than green`);
+    });
   }
 
   test(`a plain folder and a root file are untouched, and the switch off takes it all away${tag}`, () => {

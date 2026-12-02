@@ -50,12 +50,13 @@ const STAGE = {
   control: { ink: '#52f49a', paper: '#2a7c4f' },
   output: { ink: '#fd63ff', paper: '#ac43ad' },
   refine: { ink: '#f8a73e', paper: '#916728' },
+  teams: { ink: '#8863f3', paper: '#5b3ac0' },
 };
 const TOP = {
   s00: ['input', 'Daily Notes'], s01: ['input', 'Inbox'],
   s02: ['control', 'Inner World'], s03: ['control', 'Outer World'], s04: ['control', 'Assets'], s05: ['control', 'Databases'],
   s06: ['output', 'Planner'],
-  w02: ['control', 'My Life'], w03: ['control', 'Journal'], w04: ['control', 'Notes'], w05: ['control', 'Contacts'],
+  w02: ['control', 'My Life'], w03: ['input', 'Journal'], w04: ['control', 'Notes'], w05: ['control', 'Contacts'],
   w06: ['control', 'Sources'], w10: ['control', 'Files'], w11: ['control', 'Databases'],
   w07: ['output', 'Planner'], w08: ['output', 'Workbench'],
   w09: ['refine', 'AI'],
@@ -85,9 +86,68 @@ test('a folder inside a stage folder takes the stage colour, a named one keeps i
     assert.equal(now[room].wfloor04.textColor, rgb(STAGE.control[room]), `a Notes subfolder is not Control in the ${room} room`);
     assert.equal(now[room].wfloor09.textColor, rgb(STAGE.refine[room]), `an AI subfolder is not Refine in the ${room} room`);
     /* 1.11.0 (Tom, 2026-11-28): date folders and AI Chat sessions are in their stage too; until 1.10.0 they stayed plain */
-    assert.equal(now[room].wdate03.textColor, rgb(STAGE.control[room]), `a Journal date folder is not Control in the ${room} room`);
+    assert.equal(now[room].wdate03.textColor, rgb(STAGE.input[room]), `a Journal date folder is not Input in the ${room} room`);
     assert.equal(now[room].date2.textColor, rgb(STAGE.input[room]), `a Daily Notes month folder is not Input in the ${room} room`);
     assert.equal(now[room].session.textColor, rgb(STAGE.control[room]), `an AI Chat session folder is not in its stage in the ${room} room`);
+  }
+});
+
+/* ---------------------------------------------------------------------------
+   COLOURS PER TYPE (2.3.0, Tom 2026-12-02). 03 Journal is Input, and a type's
+   own folder wears its type's colour: Goals and Projects the ICOR for Teams
+   purple, Habits Output pink; Key Elements and Topics stay Control, like
+   02 My Life. What is inside a type's folder takes its colour too.
+   --------------------------------------------------------------------------- */
+
+test('a type\'s own folder wears its type\'s colour, in both rooms', () => {
+  const want = { wgoals: 'teams', wgoalsub: 'teams', wprojects: 'teams', whabits: 'output', wkeys: 'control', wtopics: 'control', wmonth03: 'input' };
+  const wrong = [];
+  for (const room of ['ink', 'paper']) {
+    for (const [id, colour] of Object.entries(want)) {
+      const got = now[room][id].textColor;
+      if (got !== rgb(STAGE[colour][room])) wrong.push(`  ${room} ${id}: want ${colour} ${STAGE[colour][room]}, got ${got}`);
+    }
+  }
+  assert.equal(wrong.length, 0, `${wrong.length} folder(s) do not wear their type's colour:\n${wrong.join('\n')}`);
+  for (const room of ['ink', 'paper']) {
+    assert.notEqual(now[room].wgoals.before.mask, now[room].wfloor04.before.mask, 'Goals lost its own glyph');
+    assert.notEqual(now[room].whabits.before.mask, now[room].wfloor04.before.mask, 'Habits lost its own glyph');
+  }
+});
+
+test('the teams text shade is there for small text, in both rooms', () => {
+  const rules = themeCss.replace(/\/\*[\s\S]*?\*\//g, '');
+  const shades = [...rules.matchAll(/--ik-place-teams:\s*(#[0-9a-f]{6})/gi)].map((m) => m[1].toLowerCase());
+  assert.deepEqual(shades, ['#bba6ff', '#5b3ac0'], 'one --ik-place-teams in the ink room and one in the paper room');
+  for (const k of ['input', 'control', 'output', 'refine']) {
+    assert.equal([...rules.matchAll(new RegExp(`--ik-place-${k}:`, 'g'))].length, 2, `--ik-place-${k} is not in both rooms`);
+  }
+});
+
+test('the folder order of 2026-12-02: 00 Inbox, 01 Daily Notes, 02 Journal in Input, 03 My Life in Control, the earlier names kept', () => {
+  const tops = { o00: ['input', 'Inbox', 's01'], o01: ['input', 'Daily Notes', 's00'], o02: ['input', 'Journal', 'w03'], o03: ['control', 'My Life', 'w02'] };
+  const inside = { o00scan: 'input', o01month: 'input', o02month: 'input', o03goals: 'teams', o03projects: 'teams', o03habits: 'output', o03topics: 'control' };
+  for (const room of ['ink', 'paper']) {
+    for (const [id, [stage, label, was]] of Object.entries(tops)) {
+      const p = now[room][id];
+      assert.equal(p.roomColor.toLowerCase(), STAGE[stage][room], `${id} is not ${stage} in the ${room} room`);
+      assert.equal(p.after.content, JSON.stringify(label), `${id} is not labelled ${label}`);
+      assert.equal(p.before.mask, now[room][was].before.mask, `${id} does not draw the icon its earlier name drew`);
+    }
+    for (const [id, colour] of Object.entries(inside)) {
+      assert.equal(now[room][id].textColor, rgb(STAGE[colour][room]), `${id} is not ${colour} in the ${room} room`);
+    }
+    assert.equal(now[room].o03goals.before.mask, now[room].wgoals.before.mask, 'Goals under 03 My Life lost its glyph');
+    assert.equal(now[room].o00scan.before.mask !== now[room].wfloor04.before.mask, true, 'Scanner Inbox under 00 Inbox lost its glyph');
+  }
+});
+
+test('a top folder glows from its edge and the glow dies before the row ends, never a filled block', () => {
+  for (const room of ['ink', 'paper']) {
+    const bg = now[room].w02.backgroundImage;
+    assert.match(bg, /^linear-gradient\(90deg, /, `the top folder has no edge glow in the ${room} room: ${bg}`);
+    assert.match(bg, /transparent 55%\)$|rgba\(0, 0, 0, 0\) 55%\)$/, `the glow does not die before the row ends in the ${room} room: ${bg}`);
+    assert.equal(now[room].w02.background, 'rgba(0, 0, 0, 0)', `the top folder is a filled block in the ${room} room`);
   }
 });
 

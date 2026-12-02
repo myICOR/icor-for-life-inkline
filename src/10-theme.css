@@ -380,6 +380,7 @@ body {
   --ik-place-control: #7ff2b5;
   --ik-place-output: #fd9cff;
   --ik-place-refine: #f9c07a;
+  --ik-place-teams: #bba6ff;
 
   /* Obsidian accent (hsl of #FF5A2D) */
   --accent-h: 13;
@@ -479,6 +480,7 @@ body {
   --ik-place-control: #13794a;
   --ik-place-output: #a0259f;
   --ik-place-refine: #9a5a06;
+  --ik-place-teams: #5b3ac0;
 
   /* Obsidian accent (hsl of #FF5A2D: one marker in both rooms, 2.0.0) */
   --accent-h: 13;
@@ -1571,18 +1573,22 @@ button:not(.clickable-icon):not(:where([data-ink-plugin], [data-ink-plugin] *)) 
   font-weight: 500;
 }
 button:not(.clickable-icon):not(:where([data-ink-plugin], [data-ink-plugin] *)):hover { background: var(--ink-overlay); color: var(--ink-paper); border-color: var(--ink-hairline-emphasis); }
-/* the one marker: INKLINE's marker button, radius 10, resting on its deeper
-   orange with an inset light (2.0.0; it was a flat pill) */
+/* the primary button is calm (2.3.0, INKLINER for the plugins, Tom 2026-12-02:
+   "removing the prominent accent color buttons like 'add task' which are
+   distracting"): a quiet surface one step above the panel, paper text, a
+   1 px hairline and the lit top edge, radius 10. What makes it primary is
+   its key hint, not a colour; the marker stays for at most one small sign
+   per view. Until 2.2.2 every mod-cta was a filled marker button. */
 button.mod-cta, .mod-cta {
-  background: var(--ink-marker-fill);
-  color: var(--ink-on-marker);
-  border: 0;
+  background: var(--ink-overlay);
+  color: var(--ink-paper);
+  border: 1px solid var(--ink-hairline-emphasis);
   border-radius: var(--ik-r-btn);
   font-weight: 600;
-  box-shadow: 0 2px 0 var(--ik-marker-deep), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow: var(--ik-edge);
 }
-button.mod-cta:active, .mod-cta:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ik-marker-deep), inset 0 1px 2px rgba(9, 10, 12, 0.25); }
-button.mod-cta:hover, .mod-cta:hover { background: var(--ink-marker-fill-hover); color: var(--ink-on-marker); }
+button.mod-cta:active, .mod-cta:active { transform: translateY(1px); box-shadow: none; }
+button.mod-cta:hover, .mod-cta:hover { background: color-mix(in srgb, var(--ink-paper) 8%, var(--ink-overlay)); color: var(--ink-paper); }
 button.mod-warning, .mod-warning { background: var(--ink-destructive); color: var(--ink-on-destructive); border: 0; }
 .clickable-icon:hover { background: var(--ink-hover-wash); color: var(--ink-paper); }
 .clickable-icon.is-active { color: var(--ink-paper); background: var(--ik-fill); }

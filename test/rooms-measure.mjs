@@ -48,6 +48,24 @@ export const TREE = [
   ['wfloor04', '04 Notes/Clients'],
   ['wfloor09', '09 AI/Log'],
   ['wdate03', '03 Journal/2026'],
+  ['wkeys', '02 My Life/Key Elements'],   /* 2.3.0: a type's own folder wears its type's colour */
+  ['wgoals', '02 My Life/Goals'],          /* goal: teams */
+  ['wgoalsub', '02 My Life/Goals/Done'],
+  ['wprojects', '02 My Life/Projects'],    /* project: teams */
+  ['wtopics', '02 My Life/Topics'],        /* topic: control */
+  ['whabits', '02 My Life/Habits'],        /* habit: output */
+  ['wmonth03', '03 Journal/2026/12'],
+  ['o00', '00 Inbox'],                     /* the folder order of 2026-12-02 */
+  ['o00scan', '00 Inbox/Scanner Inbox'],
+  ['o01', '01 Daily Notes'],
+  ['o01month', '01 Daily Notes/2026/12'],
+  ['o02', '02 Journal'],
+  ['o02month', '02 Journal/2026/12'],
+  ['o03', '03 My Life'],
+  ['o03goals', '03 My Life/Goals'],
+  ['o03projects', '03 My Life/Projects'],
+  ['o03habits', '03 My Life/Habits'],
+  ['o03topics', '03 My Life/Topics'],
   ['s00', '00 Daily Notes'],      /* Input */
   ['s01', '01 Inbox'],            /* Input */
   ['s02', '02 Inner World'],      /* Control */
@@ -135,6 +153,7 @@ ${files}
       roomColor: (cs.getPropertyValue('--room-tone').trim() || cs.getPropertyValue('--room-color').trim()),
       borderLeft: cs.borderLeftWidth + ' ' + cs.borderLeftStyle + ' ' + cs.borderLeftColor,
       background: cs.backgroundColor,
+      backgroundImage: cs.backgroundImage,
       opacity: cs.opacity,
       arrow: arrow ? getComputedStyle(arrow).display : 'n/a',
       textSize: ccs.fontSize,
