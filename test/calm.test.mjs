@@ -44,6 +44,8 @@ function fixture(room, host) {
   </div></div>
   <div class="status-bar"><div class="status-bar-item plugin-sync">
     <div class="status-bar-item-segment"><span id="sync-off" class="status-bar-item-icon sync-status-icon mod-error"><svg class="svg-icon lucide-refresh-cw-off"></svg></span></div>
+  </div><div class="status-bar-item plugin-sync" aria-label="Uninitialized">
+    <span id="sync-off-bare" class="status-bar-item-icon sync-status-icon mod-error"><svg class="svg-icon refresh-cw-off"></svg></span>
     <div class="status-bar-item-segment"><span id="sync-error" class="status-bar-item-icon sync-status-icon mod-error"><svg class="svg-icon sync-small"></svg></span></div>
     <div class="status-bar-item-segment"><span id="sync-working" class="status-bar-item-icon sync-status-icon mod-working"><svg class="svg-icon sync-small"></svg></span></div>
     <div class="status-bar-item-segment"><span id="sync-ok" class="status-bar-item-icon sync-status-icon mod-success"><svg class="svg-icon check-small"></svg></span></div>
@@ -82,7 +84,7 @@ function fixture(room, host) {
     document.getElementById('out').textContent = JSON.stringify({
       selection: cs('#para', '::selection').backgroundColor,
       focused: cs('#focused').boxShadow,
-      sync: { off: cs('#sync-off').color, error: cs('#sync-error').color, working: cs('#sync-working').color, ok: cs('#sync-ok').color },
+      sync: { off: cs('#sync-off').color, offBare: cs('#sync-off-bare').color, offBareSvg: cs('#sync-off-bare svg').color, error: cs('#sync-error').color, working: cs('#sync-working').color, ok: cs('#sync-ok').color },
       modalClose: { color: cs('#modal-close').color, bg: cs('#modal-close').backgroundColor },
       clear: { color: cs('#clear').color, bg: cs('#clear').backgroundColor, mask: cs('#clear', '::after').webkitMaskImage },
       banner: { same: dark === light, dark: dark && await alphaBox(dark), light: light && await alphaBox(light) },
@@ -138,7 +140,9 @@ for (const host of hosts) {
     });
 
     test(`the sync icon is 45% grey; only a real error is red, never the marker ${label}`, () => {
-      for (const k of ['off', 'working', 'ok']) near(r.sync[k], [...t, 0.45], `sync ${k}`);
+      /* the off glyph under both class spellings: lucide-refresh-cw-off (app.js
+         1.15.1) and refresh-cw-off (the run-3 vault, "Uninitialized") */
+      for (const k of ['off', 'offBare', 'offBareSvg', 'working', 'ok']) near(r.sync[k], [...t, 0.45], `sync ${k}`);
       assert.ok(!isMarker(r.sync.error), `the real error state is the marker: ${r.sync.error}`);
       const [er, eg] = rgba(r.sync.error);
       assert.ok(er > 180 && eg < 80, `the real error state is not red: ${r.sync.error}`);

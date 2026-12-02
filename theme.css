@@ -2607,11 +2607,14 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { border-color: var(--ik
    and "disconnected" (refresh-cw-off, a vault with no Sync set up) as an
    error, so every view carried a marker-red icon. Only Obsidian's real error
    state (mod-error on its sync icon, app.js _updateStatusBar) keeps a colour,
-   the alert red, never the marker. */
+   the alert red, never the marker. The "off" glyph is excluded by both class
+   spellings Obsidian has used for it: `lucide-refresh-cw-off` (1.15.1, read
+   off app.js) and bare `refresh-cw-off` (the run-3 vault, whose status bar
+   says "Uninitialized" with mod-error on that glyph; 2.3.2). */
 .sync-status-icon,
 .sync-status-icon.mod-syncing, .sync-status-icon.mod-working,
 .sync-status-icon.mod-success, .sync-status-icon.mod-error { color: color-mix(in srgb, var(--ink-paper) 45%, transparent); }
-.sync-status-icon.mod-error:not(:has(.lucide-refresh-cw-off)) { color: var(--ink-callout-alert); }
+.sync-status-icon.mod-error:not(:has(.refresh-cw-off, .lucide-refresh-cw-off)) { color: var(--ink-callout-alert); }
 .tree-item-self .collapse-icon { color: var(--ink-paper-faint); }
 
 /* reduced motion: the line renders drawn, instantly.

@@ -8,6 +8,13 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [2.3.2] - 2026-12-02
+
+- The sync icon of a vault without Obsidian Sync is grey, not red. Obsidian marks that state as an error on its "off"
+  glyph, and in the run-3 vault the glyph's class is `refresh-cw-off`, not `lucide-refresh-cw-off`, so 2.3.1's
+  exclusion missed it. Both spellings are excluded now; only a real sync error keeps the alert red. The calm gate
+  renders both.
+
 ## [2.3.1] - 2026-12-02
 
 Run-3 design review (INKLINER): the marker is never a ring, a fill or a frame.
