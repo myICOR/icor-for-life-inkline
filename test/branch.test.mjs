@@ -14,7 +14,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { dumpDom } from './chrome.mjs';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
@@ -23,7 +23,6 @@ import { hostBuilds } from './obsidian-host.mjs';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const themeCss = readFileSync(resolve(repo, 'theme.css'), 'utf8');
-const CHROME = process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const dir = mkdtempSync(join(tmpdir(), 'inkline-branch-'));
 let shot = 0;
 
@@ -80,8 +79,7 @@ for (const id of ${JSON.stringify(IDS)}) {
 }
 document.getElementById('out').textContent = JSON.stringify(out);
 </script></body></html>`);
-  const dom = execFileSync(CHROME, ['--headless', '--disable-gpu', '--no-sandbox', '--virtual-time-budget=2000', '--dump-dom', `file://${f}`],
-    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
+  const dom = dumpDom(f);
   const m = dom.match(/<pre id="out">([^<]*)<\/pre>/);
   if (!m) throw new Error('the fixture produced no measurement');
   return JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&'));

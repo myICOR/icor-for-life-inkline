@@ -51,7 +51,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { CHROME, dumpDom } from './chrome.mjs';
 import {
   readFileSync, writeFileSync, mkdtempSync, existsSync, readdirSync,
   openSync, readSync, closeSync,
@@ -62,8 +62,6 @@ import { tmpdir, homedir } from 'node:os';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const themeCss = readFileSync(resolve(repo, 'theme.css'), 'utf8');
-const CHROME = process.env.CHROME_BIN
-  || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 /* ---------------------------------------------------------------------------
    THE HOST. Obsidian ships app.css inside an asar archive; the format is a
@@ -230,10 +228,7 @@ function render(host, bodyClass = '') {
   writeFileSync(file, fixture(bodyClass, host));
   let dom;
   try {
-    dom = execFileSync(CHROME, [
-      '--headless', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
-      '--virtual-time-budget=2000', '--dump-dom', `file://${file}`,
-    ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
+    dom = dumpDom(file, ['--hide-scrollbars']);
   } catch (e) {
     assert.fail(
       `could not run Chrome at ${CHROME}. This gate MEASURES what the toggles do and cannot be `

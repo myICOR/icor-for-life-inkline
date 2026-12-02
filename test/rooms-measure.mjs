@@ -18,15 +18,13 @@
  * baseline for exactly those four probes (date, date2, wdate03, session).
  */
 
-import { execFileSync } from 'node:child_process';
+import { dumpDom } from './chrome.mjs';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
 import { tmpdir } from 'node:os';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const CHROME = process.env.CHROME_BIN
-  || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 export const BASELINE = resolve(repo, 'test', 'fixtures', 'rooms-baseline.json');
 
@@ -161,10 +159,7 @@ let shot = 0;
 export function measure(themeCss, room = 'theme-dark', extraAttrs = {}) {
   const file = join(dir, `r${shot++}.html`);
   writeFileSync(file, fixture(themeCss, room, extraAttrs));
-  const dom = execFileSync(CHROME, [
-    '--headless', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
-    '--virtual-time-budget=2000', '--dump-dom', `file://${file}`,
-  ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
+  const dom = dumpDom(file, ['--hide-scrollbars']);
   const m = dom.match(/<pre id="out">([^<]*)<\/pre>/);
   if (!m) throw new Error('the fixture produced no measurement');
   return JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&'));

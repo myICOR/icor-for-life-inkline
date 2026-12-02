@@ -28,7 +28,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { CHROME, dumpDom } from './chrome.mjs';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
@@ -39,8 +39,6 @@ const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const themeCss = readFileSync(process.env.THEME_CSS || resolve(repo, 'theme.css'), 'utf8');
 const rules = themeCss.replace(/\/\*[\s\S]*?\*\//g, '');
 
-const CHROME = process.env.CHROME_BIN
-  || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 /* Obsidian's file-explorer toolbar in the DOM order the host builds it (the
    `addNavButton` sequence: new note, new folder, sort, auto-reveal, collapse).
@@ -114,10 +112,7 @@ function measure(host, opts) {
   writeFileSync(file, fixture(host, opts));
   let dom;
   try {
-    dom = execFileSync(CHROME, [
-      '--headless', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
-      '--virtual-time-budget=2000', '--dump-dom', `file://${file}`,
-    ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
+    dom = dumpDom(file, ['--hide-scrollbars']);
   } catch (e) {
     assert.fail(`could not run Chrome at ${CHROME}. This gate MEASURES layout and fails rather `
       + `than skipping. Set CHROME_BIN. Underlying error: ${e && e.message}`);
