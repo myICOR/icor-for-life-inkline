@@ -790,8 +790,8 @@ body {
 
   /* tooltips: INKLINE's one tooltip (.ik-tip). Obsidian's own channels, so a
      plugin that reads them agrees with the rule in section 4. */
-  --tooltip-background: var(--ink-solid);
-  --tooltip-color: var(--ink-on-solid);
+  --tooltip-background: var(--ink-overlay);
+  --tooltip-color: var(--ink-paper);
   --tooltip-radius: 8px;
   --tooltip-padding: 7px 10px;
   --tooltip-font-size: 12.5px;
@@ -1392,7 +1392,27 @@ strong, b, .cm-strong { font-weight: 640; }
 .empty-state-action:hover { color: var(--ink-paper); text-decoration: underline; text-decoration-color: currentColor; }
 
 /* tooltips: INKLINE's one tooltip (.ik-tip, inkline.css; DESIGN 13). A small
-   solid label that names a control: no hand, no tilt, no arrow, no shadow.
+   label that names a control: no hand, no tilt, no arrow, no shadow.
+
+   ON THE FLOAT SURFACE (2.3.3, run-3 round 2 N1). Until 2.3.2 the label was
+   the room's solid, inverted: a white pill on ink and a black one on paper,
+   the brightest thing on screen for a word. It sits on the float surface
+   now, one step above the panel in each room (--ink-overlay, the ground of
+   menus and notices), with the one 1 px hairline and its text at 100%.
+
+   8 PX FROM ITS CONTROL, ON EVERY SIDE (2.3.3). Obsidian places the label
+   from its MEASURED box: 8 px below, left or right of the control, and 8 px
+   plus 5 px for an arrow above it. Two things in this file broke that:
+   - the entrance scaled the label from 0.94, and Obsidian measures it at the
+     first frame, so it reserved 94% of the width: a label to the left of its
+     control ran 6% of its width back towards it. The entrance is opacity and
+     a short travel now, no scale, so the measured box is the drawn box;
+   - the arrow is hidden, so a label above kept 13 px; margin-top: 5px gives
+     the 5 px back and every side is 8 px.
+   What CSS cannot reach is Obsidian's clamp at the window edge: a label that
+   would leave the window below is pulled up by its own height, onto the
+   control (the status bar, a list's last row). Only the control's owner can
+   prevent that, by asking for data-tooltip-position="top".
 
    THE TRANSFORM IS OBSIDIAN'S AND STAYS OBSIDIAN'S. app.css centres the label
    with `transform: translate(-50%)` (top, bottom) or `translateY(-50%)` (left,
@@ -1409,7 +1429,7 @@ strong, b, .cm-strong { font-weight: 640; }
 
    Direction: Obsidian marks top, left and right with mod-top / mod-left /
    mod-right and leaves the default, below the control, unmarked. The label
-   springs in from its control's side: 6px of travel and a 0.94 scale, on the
+   springs in from its control's side: 6px of travel (no scale since 2.3.3), on the
    SOFT spring at 0.55 of its length. */
 .tooltip {
   --ink-tip-from: 0 -6px;
@@ -1419,10 +1439,10 @@ strong, b, .cm-strong { font-weight: 640; }
   gap: 8px;
   max-width: 260px;
   padding: 7px 10px;
-  border: 0;
+  border: 1px solid var(--ik-border-2);
   border-radius: 8px;
-  background: var(--ink-solid);
-  color: var(--ink-on-solid);
+  background: var(--ink-overlay);
+  color: var(--ink-paper);
   box-shadow: none;
   font-family: var(--ink-font-body);
   font-weight: 600;
@@ -1440,11 +1460,11 @@ strong, b, .cm-strong { font-weight: 640; }
   rotate: none;
   animation: ink-tip-in 275ms var(--ink-spring-soft) both;
 }
-.tooltip.mod-top { --ink-tip-from: 0 6px; }
+.tooltip.mod-top { --ink-tip-from: 0 6px; margin-top: 5px; }
 .tooltip.mod-left { --ink-tip-from: 6px 0; }
 .tooltip.mod-right { --ink-tip-from: -6px 0; }
 .tooltip .tooltip-arrow { display: none; }
-/* a shortcut inside a label is INKLINE's kbd chip on the solid ground */
+/* a shortcut inside a label is INKLINE's kbd chip, drawn in the label's ink */
 .tooltip kbd,
 .tooltip .kbd {
   display: inline-grid;
@@ -1465,8 +1485,8 @@ strong, b, .cm-strong { font-weight: 640; }
   letter-spacing: 0;
 }
 @keyframes ink-tip-in {
-  from { opacity: 0; translate: var(--ink-tip-from); scale: 0.94; }
-  to { opacity: 1; translate: 0 0; scale: 1; }
+  from { opacity: 0; translate: var(--ink-tip-from); }
+  to { opacity: 1; translate: 0 0; }
 }
 
 /* ---------- 4-off. opting out of handwriting ------------------------------
@@ -2489,7 +2509,17 @@ li.is-collapsed .list-bullet::after,
 /* canvas */
 .canvas-node { border-radius: var(--ink-radius-standard); }
 .canvas-node-container { background: var(--ink-2); border: 1px solid var(--ink-hairline); box-shadow: none; }
-.canvas-node.is-focused .canvas-node-container { border-color: var(--ink-line-rest); box-shadow: 0 0 0 1px var(--ik-border-2); }
+/* a selected or focused card is one hairline at 70% grey (2.3.3, run-3 round 2).
+   app.css draws both in --color-accent, which this theme sets to the marker, as
+   the card's border plus a 2 px ring (--shadow-border-accent); the ring goes, so
+   a dragged card keeps its drag shadow and no second line. A card the member
+   coloured (.is-themed) keeps its own colour: app.css's rule for it is heavier.
+   The multi-select box is the same hairline with no wash. */
+.canvas-wrapper { --shadow-border-accent: 0 0 0 0 transparent; }
+.canvas-node.is-selected .canvas-node-container,
+.canvas-node.is-focused .canvas-node-container { border-color: var(--ik-focus); box-shadow: none; }
+.canvas-selection { border: 1px solid var(--ik-focus); background-color: transparent; }
+.canvas-selection.mod-group-selection { border-width: 1px; border-color: var(--ik-border-2); background-color: transparent; }
 /* Canvas edges. The rule that used to sit here named `.canvas-edge path`,
    singular, which matches nothing. Obsidian creates the element as
    path.canvas-display-path inside a bare <g> under svg.canvas-edges, so the real

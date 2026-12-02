@@ -11,6 +11,10 @@
  *   #9   the sync icon: 45% grey; only a real sync error keeps a colour, red
  *   #10  one close button: a plain X at 70% grey, in pickers and dialogs
  *   R3-13 the banner wordmark: the same pixels in both rooms
+ *   N1   (round 2) a tooltip stays 8 px clear of its control on every side,
+ *        placed the way Obsidian places it (app.js gt(): from the box it
+ *        measures on the first frame, gap 8, plus 5 for an arrow above)
+ *   round 2: a selected canvas card and the selection box are a 70% hairline
  */
 
 import test from 'node:test';
@@ -53,8 +57,35 @@ function fixture(room, host) {
   <div class="modal-container"><div class="modal"><div id="modal-close" class="modal-close-button"></div></div></div>
   <div class="prompt"><div class="prompt-input-container"><input class="prompt-input" type="text" value="a">
     <div id="clear" class="search-input-clear-button"></div></div></div>
+  <div class="canvas-wrapper"><div class="canvas-node is-selected" id="card"><div class="canvas-node-container" id="card-box"></div></div>
+    <div class="canvas-selection" id="marquee"></div></div>
+  <button id="ctl" style="position: fixed; top: 300px; left: 420px; width: 40px; height: 28px">+</button>
   <pre id="out"></pre>
   <script>
+  /* Obsidian's tooltip placement, app.js 1.15.1 gt(): gap n = 8, 5 more above
+     for the arrow, the label measured right after it is attached (the first
+     frame of its entrance), then its measured size written back inline. */
+  const place = (side) => {
+    const ctl = q('#ctl').getBoundingClientRect(), n = 8;
+    const tip = document.createElement('div'); tip.className = 'tooltip'; tip.textContent = 'Zoom in to the card';
+    tip.appendChild(Object.assign(document.createElement('div'), { className: 'tooltip-arrow' }));
+    let m = 0, g = 0;
+    if (side === 'bottom') { m = ctl.top + ctl.height + n; g = ctl.left + ctl.width / 2; }
+    if (side === 'right') { m = ctl.top + ctl.height / 2; g = ctl.left + ctl.width + n; tip.classList.add('mod-right'); }
+    if (side === 'left') { m = ctl.top + ctl.height / 2; g = ctl.left - n; tip.classList.add('mod-left'); }
+    if (side === 'top') { m = ctl.top - n - 5; g = ctl.left + ctl.width / 2; tip.classList.add('mod-top'); }
+    tip.style.top = '0px'; tip.style.left = '0px'; document.body.appendChild(tip);
+    const b = tip.getBoundingClientRect();
+    const v = side === 'bottom' || side === 'top' ? b.width / 2 : b.width;
+    const y = side === 'right' || side === 'left' ? b.height / 2 : b.height;
+    if (side === 'left') g -= v; else if (side === 'top') m -= y;
+    tip.style.top = m + 'px'; tip.style.left = g + 'px'; tip.style.width = b.width + 'px'; tip.style.height = b.height + 'px';
+    return tip;
+  };
+  const gapOf = (side, tip) => {
+    const c = q('#ctl').getBoundingClientRect(), t = tip.getBoundingClientRect();
+    return Math.round(({ bottom: t.top - c.bottom, top: c.top - t.bottom, left: c.left - t.right, right: t.left - c.right })[side] * 10) / 10;
+  };
   const q = (s) => document.querySelector(s);
   const cs = (s, p) => getComputedStyle(q(s), p);
   const alphaBox = (url) => new Promise((done) => {
@@ -80,6 +111,15 @@ function fixture(room, host) {
     const m = v.match(/url\\("?([^")]+)"?\\)/); return m ? m[1] : null;
   };
   (async () => {
+    /* in the app the faces are loaded long before a tooltip shows */
+    await document.fonts.ready;
+    const gaps = {};
+    for (const side of ['bottom', 'top', 'left', 'right']) {
+      const tip = place(side);
+      tip.getAnimations().forEach((a) => a.finish());   /* where it comes to rest */
+      gaps[side] = gapOf(side, tip);
+      tip.remove();
+    }
     const dark = banner('theme-dark'), light = banner('theme-light');
     document.getElementById('out').textContent = JSON.stringify({
       selection: cs('#para', '::selection').backgroundColor,
@@ -87,6 +127,9 @@ function fixture(room, host) {
       sync: { off: cs('#sync-off').color, offBare: cs('#sync-off-bare').color, offBareSvg: cs('#sync-off-bare svg').color, error: cs('#sync-error').color, working: cs('#sync-working').color, ok: cs('#sync-ok').color },
       modalClose: { color: cs('#modal-close').color, bg: cs('#modal-close').backgroundColor },
       clear: { color: cs('#clear').color, bg: cs('#clear').backgroundColor, mask: cs('#clear', '::after').webkitMaskImage },
+      gaps,
+      card: { border: cs('#card-box').borderTopColor, width: cs('#card-box').borderTopWidth, shadow: cs('#card-box').boxShadow },
+      marquee: { border: cs('#marquee').borderTopColor, width: cs('#marquee').borderTopWidth, bg: cs('#marquee').backgroundColor },
       banner: { same: dark === light, dark: dark && await alphaBox(dark), light: light && await alphaBox(light) },
     });
   })();
@@ -155,6 +198,22 @@ for (const host of hosts) {
       assert.match(r.clear.bg, /rgba\(0, 0, 0, 0\)|transparent/, 'the picker close sits on a plate');
       assert.match(r.clear.mask, /M18 6 6 18/, 'the picker close is not the plain X glyph');
       assert.doesNotMatch(r.clear.mask, /fill-rule/, 'the picker close is still the filled disc');
+    });
+
+    /* placement is the host's (position: fixed and the centring transform are
+       app.css), so it is measured behind it */
+    if (host) test(`a tooltip stays 8 px clear of its control on every side, as Obsidian places it ${label}`, () => {
+      for (const [side, gap] of Object.entries(r.gaps)) {
+        assert.ok(gap >= 7.5 && gap <= 8.5, `the ${side} tooltip sits ${gap} px from its control, not 8 (${JSON.stringify(r.gaps)})`);
+      }
+    });
+
+    test(`a selected canvas card and the selection box are a 70% hairline, not the marker ${label}`, () => {
+      near(r.card.border, [...t, 0.7], 'selected card border');
+      assert.equal(r.card.shadow, 'none', `the selected card still has a ring: ${r.card.shadow}`);
+      near(r.marquee.border, [...t, 0.7], 'selection box');
+      assert.equal(r.marquee.width, '1px', `the selection box is ${r.marquee.width}`);
+      assert.match(r.marquee.bg, /rgba\(0, 0, 0, 0\)|transparent/, `the selection box is washed: ${r.marquee.bg}`);
     });
 
     if (!host && room === 'theme-dark') {

@@ -8,6 +8,23 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [2.3.3] - 2026-12-02
+
+Run-3 design review, round 2.
+
+- Tooltips sit on the float surface, one step above the panel in each room (the ground of menus and notices), with one
+  1 px hairline and their text at 100%. They were the room's solid, inverted: a white pill on ink, a black one on paper.
+- A tooltip keeps 8 px from its control on every side. Obsidian places it from the box it measures on the first frame,
+  and the entrance scaled that frame to 94%, so a tooltip to the left of its control ran back onto it (measured 0.2 px
+  from it). The entrance is opacity and a short travel now, no scale. Above a control it kept 13 px (5 px for an arrow
+  the theme hides); it keeps 8 like the other sides. A tooltip Obsidian pulls back inside the window (a control at the
+  bottom edge, such as the status bar or a list's last row) can still cover its control: that clamp is Obsidian's, and
+  only the control's owner can avoid it with `data-tooltip-position="top"`.
+- A selected or focused canvas card, and the canvas selection box, are one hairline at 70% grey. Obsidian drew them in
+  its accent colour, which this theme sets to the marker, with a 2 px ring. Cards the member coloured keep their colour.
+- `test/calm.test.mjs` measures the tooltip gap on all four sides the way Obsidian places it, and the canvas selection;
+  the type gate checks the new tooltip ground, ink and hairline.
+
 ## [2.3.2] - 2026-12-02
 
 - The sync icon of a vault without Obsidian Sync is grey, not red. Obsidian marks that state as an error on its "off"

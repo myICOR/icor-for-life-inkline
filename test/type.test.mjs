@@ -3,8 +3,8 @@
  * Two rulings from 2026-11-23, measured in a real engine in both rooms, with
  * the theme alone and behind every Obsidian app.css this machine has:
  *
- *   1. The tooltip is INKLINE's `.ik-tip` (inkline.css, DESIGN 13): a solid
- *      label, the body face at 600 12px/1.25 (INKLINER's meta size, 2.0.0), 7px 10px of padding, an 8px
+ *   1. The tooltip is INKLINE's `.ik-tip` (inkline.css, DESIGN 13): a
+ *      label on the float surface with one hairline (2.3.3), the body face at 600 12px/1.25 (INKLINER's meta size, 2.0.0), 7px 10px of padding, an 8px
  *      corner, no tilt, no arrow, no shadow; a shortcut inside it is the kbd
  *      chip. 1.8.0 drew Obsidian's tooltip as a tilted handwritten note.
  *   2. Handwriting is the one deliberate aside (DESIGN 16), never interface
@@ -33,11 +33,13 @@ import { hostBuilds } from './obsidian-host.mjs';
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const themeCss = readFileSync(process.env.THEME_CSS || resolve(repo, 'theme.css'), 'utf8');
 
-/* INKLINE's solid and on-solid, per room: paper on ink, ink on paper. The ink
-   room's ink is INKLINER's #090a0c since 2.2.0 (graphite 1.15.0 to 2.1.2). */
-const SOLID = {
-  'theme-dark': { bg: 'rgb(246, 243, 236)', fg: 'rgb(9, 10, 12)' },
-  'theme-light': { bg: 'rgb(9, 10, 12)', fg: 'rgb(246, 243, 236)' },
+/* The tooltip's ground and ink, per room (2.3.3, run-3 round 2 N1): the float
+   surface one step above the panel (--ink-overlay, the ground of menus and
+   notices) with the room's text at 100%. Until 2.3.2 it was the room's solid,
+   inverted: a white pill on ink, a black one on paper. */
+const FLOAT = {
+  'theme-dark': { bg: 'rgb(21, 22, 26)', fg: 'rgb(246, 243, 236)' },
+  'theme-light': { bg: 'rgb(255, 253, 247)', fg: 'rgb(9, 10, 12)' },
 };
 
 /* Every surface ruling 2 names, as Obsidian builds it, reduced to the parts the
@@ -186,7 +188,7 @@ function suite(room, host) {
     assert.match(d.handPage, /Caveat/, `an inkline-hand page renders in ${d.handPage}; the opt-in mode is untouched by 1.9.0`);
   });
 
-  test('the tooltip is INKLINE\'s solid label: body face, solid ground, 8px corner, no tilt' + tag, () => {
+  test('the tooltip is INKLINE\'s label: body face, float ground, one hairline, 8px corner, no tilt' + tag, () => {
     const { tips } = r();
     for (const [side, t] of Object.entries(tips)) {
       const at = `the ${side} tooltip`;
@@ -195,11 +197,11 @@ function suite(room, host) {
       assert.equal(t.weight, '600', `${at} weighs ${t.weight}`);
       assert.equal(t.size, '12px', `${at} is ${t.size}`);
       assert.equal(t.radius, '8px', `${at} has a ${t.radius} corner`);
-      assert.equal(t.bg, SOLID[room].bg, `${at} is on ${t.bg}, not the room's solid`);
-      assert.equal(t.fg, SOLID[room].fg, `${at} writes in ${t.fg}, not the room's on-solid`);
+      assert.equal(t.bg, FLOAT[room].bg, `${at} is on ${t.bg}, not the room's float surface`);
+      assert.equal(t.fg, FLOAT[room].fg, `${at} writes in ${t.fg}, not the room's text`);
       assert.equal(t.padding, '7px 10px', `${at} has ${t.padding} of padding`);
       assert.equal(t.shadow, 'none', `${at} casts ${t.shadow}`);
-      assert.equal(t.border, '0px', `${at} has a ${t.border} border`);
+      assert.equal(t.border, '1px', `${at} has a ${t.border} border, not the one hairline`);
       assert.match(t.display, /flex/, `${at} is display ${t.display}, not inline-flex`);
       assert.equal(t.rotate, 'none', `${at} is rotated (${t.rotate})`);
       assert.ok(!rotated(t.transform), `${at} is tilted: transform ${t.transform}`);
