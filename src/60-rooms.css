@@ -26,7 +26,7 @@
      --room-label         optional: what to show instead of the real
                           name; rooms only
 
-     data-icor-kind="room"     block, no arrow, prefix hidden, label
+     data-icor-kind="room"     edge, glyph, no arrow, prefix hidden, label
      data-icor-kind="family"   coloured name and a small glyph
 
    The defaults below apply ONLY to rows with no data-icor-kind, so a
@@ -124,12 +124,15 @@
   border-left: 2px solid var(--room-tone);
   border-radius: 3px;
   /* light, not paint (2.3.0, INKLINER: "a glow that dies before its box"):
-     the colour leaves the edge and is gone halfway across the row */
-  background: linear-gradient(90deg, color-mix(in srgb, var(--room-tone) 12%, transparent), transparent 55%);
+     the colour leaves the edge and is gone halfway across the row. 2.3.1
+     (run-3 review #9): the tint is capped at 6%, so the edge and the icon
+     carry the stage and the row stays calm. */
+  background: linear-gradient(90deg, color-mix(in srgb, var(--room-tone) 6%, transparent), transparent 55%);
   margin-bottom: 2px;
 }
 .nav-folder-title:is([data-icor-kind="room"], :not([data-icor-kind])[data-path="00 Daily Notes"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="01 Daily Notes"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="02 My Life"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="03 My Life"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="03 Journal"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="02 Journal"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="04 Notes"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="05 Contacts"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="06 Sources"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="10 Files"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="11 Databases"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="07 Planner"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="08 Workbench"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="09 AI"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="01 Inbox"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="00 Inbox"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="02 Inner World"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="03 Outer World"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="04 Assets"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="05 Databases"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="06 Planner"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="00 Daily Scratchpad"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="02 Planner"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="04 Inner World"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="05 Assets"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="06 Outer World"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="07 Databases"]:not([data-path*="/"])):hover {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--room-tone) 20%, transparent), transparent 75%);
+  /* hover is the ordinary row wash; the stage tint under it stays at 6% */
+  background: linear-gradient(90deg, color-mix(in srgb, var(--room-tone) 6%, transparent), transparent 55%), var(--ink-hover-wash, var(--background-modifier-hover));
 }
 
 /* no collapse arrows on rooms: icon + text only */
@@ -170,12 +173,14 @@
   mask-image: var(--room-icon);
 }
 
-/* the room name, in the room colour */
+/* the room name, in the normal text colour (2.3.1, run-3 review #9: the
+   edge and the icon say the stage; a coloured label was a third channel
+   saying the same thing, and every row of the tree shouted it) */
 .nav-folder-title:is([data-icor-kind="room"], :not([data-icor-kind])[data-path="00 Daily Notes"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="01 Daily Notes"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="02 My Life"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="03 My Life"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="03 Journal"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="02 Journal"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="04 Notes"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="05 Contacts"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="06 Sources"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="10 Files"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="11 Databases"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="07 Planner"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="08 Workbench"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="09 AI"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="01 Inbox"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="00 Inbox"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="02 Inner World"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="03 Outer World"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="04 Assets"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="05 Databases"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="06 Planner"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="00 Daily Scratchpad"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="02 Planner"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="04 Inner World"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="05 Assets"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="06 Outer World"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="07 Databases"]:not([data-path*="/"])) .nav-folder-title-content::after {
   content: var(--room-label, "");
   font-size: var(--nav-item-size, 14px);
   font-weight: var(--nav-item-weight-hover, 600);
-  color: var(--room-tone);
+  color: var(--text-normal);
 }
 
 

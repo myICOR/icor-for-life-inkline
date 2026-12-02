@@ -8,6 +8,37 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [2.3.1] - 2026-12-02
+
+Run-3 design review (INKLINER): the marker is never a ring, a fill or a frame.
+
+- Selected text is neutral: white at 18% in the ink room, black at 12% in the paper room, in notes, inputs and pickers.
+  It was the marker wash, which filled every selected word in orange. PDF text takes the paper wash.
+- The file tree's top folders are calm: the stage colour stays on the edge and the icon, the label is the normal text
+  colour, and the tint behind the row is capped at 6% (hover adds the ordinary row wash, not more colour).
+- The right-clicked or keyboard-focused row in the file tree has a 1 px hairline at 40% text, where Obsidian drew a 2 px
+  marker ring. The same for a row being renamed.
+- The sync icon in the status bar is 45% grey in every state. Only Obsidian's real sync error keeps a colour, the alert
+  red; "disconnected" (a vault without Sync) is no longer drawn as an error in marker red.
+- One close button: the picker's clear button was a filled disc, the dialog's close a plain X. Both are a plain X at 70%
+  grey now.
+- Every focus ring is neutral (`--ik-focus`, the room's text at 70%): the global keyboard ring, selects, checkboxes,
+  toggles, sliders, the properties heading, the banner link and the plugin kit's ring (`kit/ik-kit.css`). Obsidian's
+  focus colour (`--background-modifier-border-focus`) is the 40% text hairline, so the focused row in search, tags and
+  the outline is calm too, with or without ICOR for Life - Interface.
+- New gate `test/calm.test.mjs`: selection, the focused row, the sync icon, both close buttons and the banner are
+  measured in both rooms behind Obsidian's app.css, and no focus, selection or folded-state rule may read the marker.
+- Other marker uses made neutral: the folded-list halo, a focused property's key, the strikethrough line, table cell
+  selection and its drag handle, the highlighted tab text, the drag ghost and a highlighted pane's frame, Mermaid
+  sequence activations, the current search match's ring, a folder being dragged onto, the drop line, checked radio
+  buttons, active settings filter chips and selected cards.
+- Kept in the marker, one small sign each: `==highlights==` and search-match washes (the reader's own pen), the open
+  note in the graph, the one marker button of the plugin kit, the ruled-paper margin and handwriting a page opts into,
+  and Mermaid nodes an author marks `:::mark`.
+- The "ICOR for Life" banner is the same wordmark in both rooms. The paper artwork is now the ink artwork with the
+  colours swapped (ink wordmark, marker infinity and underline), so the brand no longer changes size and weight with
+  the room.
+
 ## 2.3.0 (2026-12-02)
 
 - Note types have colours of their own (Tom, 2026-12-02). A type's own folder wears its type's colour, and so does

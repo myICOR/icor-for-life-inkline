@@ -331,7 +331,7 @@ body {
      paper's hover at --ink-line-rest made the edge WEAKEN on hover (3.4647 ->
      3.1015 on --ink), which reads as the control receding from the pointer. */
   --ink-toggle-hover-edge: var(--ink-line-rest);
-  --ink-fold-halo: rgba(255, 90, 45, 0.69);
+  --ink-fold-halo: rgba(246, 243, 236, 0.69);   /* neutral since 2.3.1: a folded item is not the one thing */
   --ink-knob-shadow: 0 1px 2px rgba(7, 8, 11, 0.25);
   --ink-hover-wash: rgba(246, 243, 236, 0.09);
   --ink-line-rest: rgba(246, 243, 236, 0.6);
@@ -375,7 +375,11 @@ body {
   --ik-edge: inset 0 1px 0 rgba(246, 243, 236, 0.07);
   --ik-depth: inset 0 1px 0 rgba(246, 243, 236, 0.07), 0 1px 2px rgba(9, 10, 12, 0.35), 0 12px 32px -12px rgba(9, 10, 12, 0.6);
   --ik-float: inset 0 1px 0 rgba(246, 243, 236, 0.09), 0 0 0 1px rgba(246, 243, 236, 0.10), 0 2px 4px rgba(9, 10, 12, 0.3), 0 24px 64px -16px rgba(9, 10, 12, 0.7);
-  --ik-select: rgba(246, 243, 236, 0.18);
+  /* selection is neutral (2.3.1, run-3 review #5): white at 18% on ink */
+  --ik-select: rgba(255, 255, 255, 0.18);
+  /* the keyboard ring and every focus edge: paper at 70%, never the marker
+     (2.3.1). It clears 3:1 against every room surface. */
+  --ik-focus: rgba(246, 243, 236, 0.7);
   --ik-place-input: #9db0ff;
   --ik-place-control: #7ff2b5;
   --ik-place-output: #fd9cff;
@@ -428,7 +432,7 @@ body {
      a flat hover is accepted on an instrument whose real state is a fill change.
      A weak hover is fine here; an inverted one is not. */
   --ink-toggle-hover-edge: var(--ink-control-border);
-  --ink-fold-halo: rgba(212, 63, 22, 0.82);
+  --ink-fold-halo: rgba(9, 10, 12, 0.7);
   --ink-knob-shadow: 0 1px 2px rgba(23, 26, 32, 0.18);
   --ink-hover-wash: rgba(23, 26, 32, 0.10);
   /* 0.50 -> 0.60. The brand's resting-stroke band starts at 60 percent and this
@@ -475,7 +479,8 @@ body {
   --ik-edge: inset 0 1px 0 rgba(255, 255, 255, 0.7);
   --ik-depth: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 2px rgba(40, 30, 10, 0.08), 0 12px 32px -14px rgba(40, 30, 10, 0.18);
   --ik-float: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(9, 10, 12, 0.10), 0 2px 4px rgba(40, 30, 10, 0.06), 0 24px 64px -16px rgba(40, 30, 10, 0.22);
-  --ik-select: rgba(9, 10, 12, 0.14);
+  --ik-select: rgba(0, 0, 0, 0.12);
+  --ik-focus: rgba(9, 10, 12, 0.7);
   --ik-place-input: #2c47c9;
   --ik-place-control: #13794a;
   --ik-place-output: #a0259f;
@@ -530,7 +535,10 @@ body {
   --background-modifier-active-hover: var(--ik-fill-2);   /* selected is a fill, not orange (2.0.0) */
   --background-modifier-border: var(--ink-hairline);
   --background-modifier-border-hover: var(--ink-hairline-emphasis);
-  --background-modifier-border-focus: var(--ink-marker);
+  /* neutral since 2.3.1: the hairline at 40% text. app.css draws the file
+     tree's, search's, tags' and outline's focused row, buttons' and selects'
+     rings from it; it was the marker. */
+  --background-modifier-border-focus: color-mix(in srgb, var(--ink-paper) 40%, transparent);
   --background-modifier-error: var(--ink-destructive);
   --background-modifier-error-hover: var(--ink-destructive-text);
   --background-modifier-success: var(--ink-3);
@@ -692,13 +700,13 @@ body {
   --table-row-background-hover: var(--ink-hover-wash);
   --table-row-alt-background: transparent;
   --table-column-alt-background: transparent;
-  --table-selection: var(--ink-marker-soft);
+  --table-selection: var(--ik-select);
   --table-selection-border-color: var(--ik-border-2);
   --table-selection-border-width: 1px;
   --table-drag-handle-background: var(--ink-3);
-  --table-drag-handle-background-active: var(--ink-marker-fill);
+  --table-drag-handle-background-active: var(--ink-solid);
   --table-drag-handle-color: var(--ink-paper-faint);
-  --table-drag-handle-color-active: var(--ink-on-marker);
+  --table-drag-handle-color-active: var(--ink-on-solid);
   --table-text-color: var(--ink-paper-dim);
   --table-cell-padding: 0.55em 0.9em;
   --table-add-button-background: var(--ink-3);
@@ -778,7 +786,7 @@ body {
   --tab-text-color-active: var(--ink-paper-dim);
   --tab-text-color-focused: var(--ink-paper-dim);
   --tab-text-color-focused-active: var(--ink-paper);
-  --tab-text-color-focused-highlighted: var(--ink-marker-text);
+  --tab-text-color-focused-highlighted: var(--ink-paper);
   --tab-text-color-focused-active-current: var(--ink-paper);
   --tab-font-size: 13px;
   --tab-font-weight: 500;
@@ -1648,7 +1656,7 @@ textarea, select, .dropdown):not(.metadata-container *):not(.prompt-input):not(.
    the worst room surface. Same two-channel grammar as the button, the toggle and the
    slider: geometry from the outline, hue from the edge. */
 select:not(:where([data-ink-plugin], [data-ink-plugin] *)):focus-visible, .dropdown:not(:where([data-ink-plugin], [data-ink-plugin] *)):focus-visible {
-  outline: 1.5px solid var(--ink-marker);
+  outline: 1.5px solid var(--ik-focus);
   outline-offset: 2px;
 }
 
@@ -1705,7 +1713,7 @@ select.dropdown:hover, select.dropdown:focus, select.dropdown:focus-visible {
    so nothing restored it there and the checkbox rendered identically at rest and
    at focus. This is the same (0,3,1), typed, so the reset cannot reach it. */
 .metadata-container input[type="checkbox"]:focus-visible {
-  outline: 1.5px solid var(--ink-marker);
+  outline: 1.5px solid var(--ik-focus);
   outline-offset: 2px;
 }
 .metadata-container button:not(.clickable-icon) { background: transparent; border: none; box-shadow: none; }
@@ -1716,9 +1724,13 @@ select.dropdown:hover, select.dropdown:focus, select.dropdown:focus-visible {
 .search-input-container::before { color: var(--ink-paper-faint); }
 /* Obsidian nulls the UA outline app-wide (app.css:3217 `:focus { outline: none }`)
    and again on buttons (app.css:6655), so setting outline-color alone paints
-   nothing. Draw the pen for real. Ring measures 6.21:1 ink / 4.19:1 paper. */
+   nothing. Draw the pen for real. Since 2.3.1 every ring in this file is
+   --ik-focus, the room's text at 70%, never the marker (INKLINER: the marker
+   is never an outline on focus or selection); the ratios quoted in the
+   comments around here were measured on the marker ring and the neutral
+   one is higher in both rooms. */
 *:focus-visible {
-  outline: 1.5px solid var(--ink-marker);
+  outline: 1.5px solid var(--ik-focus);
   outline-offset: 2px;
 }
 /* THE exemption list. Two kinds of surface opt out of the global ring, for two
@@ -1784,7 +1796,7 @@ select.dropdown:hover, select.dropdown:focus, select.dropdown:focus-visible {
    reset had dropped to 1px and which Obsidian also uses to draw the focus ring. */
 .checkbox-container:focus-visible {
   box-shadow: inset 0 0 0 1px var(--ink-control-border);
-  outline: 1.5px solid var(--ink-marker);
+  outline: 1.5px solid var(--ik-focus);
   outline-offset: 2px;
 }
 /* mobile keeps Obsidian's 44px touch target; the -s- reset had forced 24x14 there too */
@@ -1808,7 +1820,9 @@ select.dropdown:hover, select.dropdown:focus, select.dropdown:focus-visible {
   font-weight: 600;
   letter-spacing: 0;
 }
-.modal-close-button { color: var(--ink-paper-faint); border-radius: var(--ink-radius-subtle); }
+/* one close button everywhere (2.3.1, run-3 review #10): a plain X at 70%
+   grey, no plate. The picker's clear button below draws the same X. */
+.modal-close-button { color: color-mix(in srgb, var(--ink-paper) 70%, transparent); background: transparent; border-radius: var(--ink-radius-subtle); }
 .modal-close-button:hover { color: var(--ink-paper); background: var(--ik-fill); }
 /* the command palette and every picker: a ⌘K bar on its own solid float,
    lit from above, no glass (2.0.0) */
@@ -2027,7 +2041,7 @@ body {
    of the same hue cannot reach 3:1 against each other in the paper room. */
 .cm-s-obsidian .cm-searchMatch-selected, .cm-s-obsidian .cm-searching.is-active {
   background: var(--ink-marker-selection);
-  box-shadow: 0 0 0 1.5px var(--ink-marker);
+  box-shadow: 0 0 0 1.5px var(--ik-focus);
 }
 
 /* scrollbars: pill thumb, 2px room border. background-clip: padding-box means the
@@ -2048,10 +2062,16 @@ body {
 ::-webkit-scrollbar-thumb:hover { background: var(--ink-scroll-thumb-hover); }
 ::-webkit-scrollbar-track { background: transparent; }
 
-/* selection is the marker */
-::selection { background: var(--ink-marker-selection); color: var(--ink-paper); }
+/* selection is neutral (2.3.1, run-3 review #5): white at 18% in the ink
+   room, black at 12% in the paper room, in notes, inputs and prompts alike.
+   It was the marker wash, which filled every selected word in orange. */
+::selection { background: var(--ik-select); color: var(--ink-paper); }
+/* a PDF page is white in both rooms, so its text layer takes the paper
+   room's wash; app.css paints it in --color-accent, the marker */
+.pdf-container .textLayer ::selection,
+.markdown-source-view.mod-cm6 .pdf-container .textLayer ::selection { background-color: rgba(0, 0, 0, 0.12); }
 /* The editor paints its selection layer and its ::selection from
-   --text-selection, mapped to the marker in the token map above. The
+   --text-selection, mapped to --ik-select in the token map above. The
    host rule that consumes it sits at (0,5,0) and reads the variable, so
    there is nothing here to outrank: a forced rule stood in this spot until
    1.6.0 and painted the same pixel the variable already paints. */
@@ -2133,7 +2153,7 @@ body {
    can meet (worst 3.83:1, paper on --ink-3). */
 .markdown-rendered input[type="checkbox"]:focus-visible,
 .cm-s-obsidian input[type="checkbox"]:focus-visible {
-  outline: 1.5px solid var(--ink-marker);
+  outline: 1.5px solid var(--ik-focus);
   outline-offset: 2px;
 }
 .markdown-rendered .task-list-item.is-checked, .cm-s-obsidian .HyperMD-task-line[data-task="x"] { color: var(--ink-paper-faint); }
@@ -2200,9 +2220,9 @@ li.is-collapsed .list-bullet::after,
 /* footnotes, strikethrough, kbd */
 .footnote-ref, .footnotes { font-family: var(--ink-font-label); font-size: 0.8em; }
 .footnotes { color: var(--ink-paper-dim); border-top: 1px solid var(--ink-hairline); }
-.cm-strikethrough, .markdown-rendered del { color: var(--ink-paper-faint); text-decoration-color: var(--ink-marker-muted); }
+.cm-strikethrough, .markdown-rendered del { color: var(--ink-paper-faint); text-decoration-color: var(--ink-paper-faint); }
 
-/* properties (frontmatter): mono labels, quiet divider, marker focus */
+/* properties (frontmatter): mono labels, quiet divider, neutral focus */
 .metadata-container { background: transparent; padding-bottom: 0.4em; border-bottom: 1px solid var(--ink-hairline); margin-bottom: 1.4em; }
 /* the properties bar: one row you open and close anywhere on it (ICOR for Life - Interface forwards the click), a
    hover so it reads as a control, no marker ring after a click; the ring is for the keyboard only */
@@ -2212,7 +2232,7 @@ li.is-collapsed .list-bullet::after,
 .metadata-container.is-collapsed:hover .metadata-properties-heading,
 .metadata-properties-heading:hover { color: var(--ink-paper); }
 .metadata-container:focus, .metadata-container:focus-within, .metadata-properties-heading:focus { outline: none; box-shadow: none; }
-.metadata-properties-heading:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+.metadata-properties-heading:focus-visible { outline: 1.5px solid var(--ik-focus); outline-offset: 2px; }
 .metadata-properties-heading, .metadata-properties-title {
   font-family: var(--ink-font-label);
   font-size: 10.5px;
@@ -2235,7 +2255,7 @@ li.is-collapsed .list-bullet::after,
 .metadata-property:focus-within { box-shadow: none; }
 /* the key text lives on the input, which carries its own colour: an element's own
    declaration beats an inherited value whatever the parent selector's specificity. */
-.metadata-property:focus-within .metadata-property-key-input { color: var(--ink-marker-text); }
+.metadata-property:focus-within .metadata-property-key-input { color: var(--ink-paper); }
 .metadata-add-button { color: var(--ink-paper-faint); }
 .metadata-add-button:hover { color: var(--ink-paper); }
 .multi-select-pill {
@@ -2439,19 +2459,26 @@ input[type="range"]::-webkit-slider-thumb {
    are all alphas of that exact hex, so any of them renders at 1.0000:1 against the
    thumb and paints nothing. A visible hover here needs a token outside the paper
    family, which is a design-system decision, not a repointed no-op. */
-input[type="range"]:focus-visible { outline: 1.5px solid var(--ink-marker); outline-offset: 2px; }
-input[type="range"]:focus-visible::-webkit-slider-thumb { border-color: var(--ink-marker); }
+input[type="range"]:focus-visible { outline: 1.5px solid var(--ik-focus); outline-offset: 2px; }
+input[type="range"]:focus-visible::-webkit-slider-thumb { border-color: var(--ik-focus); }
 
 /* drag ghost, flair, misc */
-.drag-ghost { background: var(--ink-overlay); color: var(--ink-paper); border: 1px solid var(--ink-marker-border); border-radius: var(--ink-radius-subtle); box-shadow: none; }
+.drag-ghost { background: var(--ink-overlay); color: var(--ink-paper); border: 1px solid var(--ik-border-2); border-radius: var(--ink-radius-subtle); box-shadow: none; }
 .flair.mod-flair, .flair { background: transparent; color: var(--ink-paper-faint); border: 1px solid var(--ink-hairline); border-radius: var(--ink-radius-control); }
-.workspace-leaf.is-highlighted { box-shadow: inset 0 0 0 1px var(--ink-marker-border); }
+.workspace-leaf.is-highlighted { box-shadow: inset 0 0 0 1px var(--ik-border-2); }
 .workspace-leaf-resize-handle:hover, .workspace-leaf-resize-handle.is-active { background: var(--ik-border-2); }
 .mod-left-split .workspace-tabs, .mod-right-split .workspace-tabs { background: var(--ink-deep); }
 .mod-left-split, .mod-right-split { border-color: var(--ink-hairline-subtle); }
-.sync-status-icon.mod-syncing, .sync-status-icon.mod-working { color: var(--ink-paper); }
-.sync-status-icon.mod-success { color: var(--ink-success-dot); }
-.sync-status-icon.mod-error { color: var(--ink-destructive-text); }
+/* the sync icon is chrome, not a sign (2.3.1, run-3 review #9): 45% grey in
+   every state. app.css paints "working" in --interactive-accent (the marker)
+   and "disconnected" (refresh-cw-off, a vault with no Sync set up) as an
+   error, so every view carried a marker-red icon. Only Obsidian's real error
+   state (mod-error on its sync icon, app.js _updateStatusBar) keeps a colour,
+   the alert red, never the marker. */
+.sync-status-icon,
+.sync-status-icon.mod-syncing, .sync-status-icon.mod-working,
+.sync-status-icon.mod-success, .sync-status-icon.mod-error { color: color-mix(in srgb, var(--ink-paper) 45%, transparent); }
+.sync-status-icon.mod-error:not(:has(.lucide-refresh-cw-off)) { color: var(--ink-callout-alert); }
 .tree-item-self .collapse-icon { color: var(--ink-paper-faint); }
 
 /* reduced motion: the line renders drawn, instantly.
@@ -2647,7 +2674,8 @@ body { --font-mermaid: var(--ink-font-body); }
 }
 
 /* -- sequence: actors are wells, lifelines are pencil, activations are
-      the marker's soft wash (the "active" semantic, quiet) -------------- */
+      a quiet fill (2.3.1: no longer the marker's wash, which put a
+      marker sign on every activation) --------------------------------- */
 .mermaid rect.actor {
   fill: var(--ink-2) !important;
   stroke: var(--ink-hairline-emphasis) !important;
@@ -2676,8 +2704,8 @@ body { --font-mermaid: var(--ink-font-body); }
   font-size: 13px !important;
 }
 .mermaid .activation0, .mermaid .activation1, .mermaid .activation2 {
-  fill: var(--ink-marker-bg) !important;
-  stroke: var(--ink-marker-border) !important;
+  fill: var(--ik-fill-2) !important;
+  stroke: var(--ik-border-2) !important;
 }
 /* notes: a soft wash, no box, plain text at the message size */
 .mermaid rect.note {

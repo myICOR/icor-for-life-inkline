@@ -153,3 +153,49 @@ button:not(.clickable-icon):not(:where([data-ink-plugin], [data-ink-plugin] *)) 
 /* ---------- rows: hover is one step, selected two ---------------------- */
 .nav-file-title, .nav-folder-title { min-height: var(--ik-row-tree); align-items: center; }
 .vertical-tab-nav-item { transition: background-color var(--ik-quick); }
+
+/* ---------- the marker is not a ring, a fill or a frame (2.3.1) --------
+   Run-3 design review: Obsidian's own app.css draws several focus and
+   selection states in --interactive-accent, which is the marker here. Each
+   rule below matches the host's selector weight exactly and wins on load
+   order (the theme comes after app.css). The marker stays on the one thing
+   that needs the member now; these are states, not signs. */
+
+/* the right-clicked or keyboard-focused file-tree row (review #6): a 1 px
+   hairline at 40% text, where app.css drew a 2 px marker ring */
+body:not(.is-phone) .workspace-leaf.mod-active .tree-item-self.has-focus,
+body:not(.is-phone) .workspace-leaf.mod-active .tree-item-self.has-focus:focus-within,
+.tree-item-self.is-being-renamed:focus-within {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink-paper) 40%, transparent);
+}
+
+/* dragging a note onto a folder: a quiet fill and a solid line, not orange */
+.nav-folder.is-being-dragged-over { background: var(--ik-fill-2); }
+.drop-indicator { border-color: var(--ik-focus); }
+
+/* selected states fill solid (like a ticked box), never with the marker */
+input[type=radio]:checked { background-color: var(--ink-solid); border-color: var(--ink-solid); }
+.setting-group-filter.is-active,
+.setting-group-filter.is-active:hover { background-color: var(--ink-solid); border-color: var(--ink-solid); color: var(--ink-on-solid); }
+.card.is-selected { border-color: var(--ik-focus); background-color: var(--ik-fill-2); }
+@media (hover: hover) {
+  .card.u-clickable:hover { border-color: var(--ik-border-2); background-color: var(--ik-fill); }
+}
+
+/* the picker's clear button (review #10): app.css draws it as a filled
+   circle with the X cut out, so a picker closed with a disc and a dialog
+   with an X. Both are a plain X at 70% grey now, the same glyph as the
+   dialog's close button. */
+body { --search-clear-button-color: color-mix(in srgb, var(--ink-paper) 70%, transparent); }
+.prompt-input-container { --search-clear-button-size: 16px; }
+.search-input-clear-button { color: var(--search-clear-button-color); background: transparent; }
+.search-input-clear-button:hover,
+.search-input-clear-button:active { color: var(--ink-paper); background: var(--ik-fill); }
+.search-input-clear-button::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}

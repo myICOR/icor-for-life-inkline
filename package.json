@@ -1,5 +1,6 @@
 {
   "name": "myicor-inkline",
+  "version": "2.3.1",
   "private": true,
   "scripts": {
     "build": "node build.mjs",
