@@ -8,6 +8,29 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [2.3.6] - 2026-12-03
+
+The tab strip is calm, the INKLINER way (Tom, 3 Dec 2026: "fix tab design using INKLINER Raycast design").
+
+- Every tab is a 30 px row with the 8 px row corner, centred in the 40 px strip. Inactive tabs are plain text in the
+  dim ink with a soft wash on hover; the vertical bar app.css draws between tabs is gone, and so are the capsule curves.
+- The active tab is lifted by a quiet opaque fill, its text at 100%: no ring (2.0.0's lit edge plus a 1 px border made
+  it a pill taller than the strip), no marker.
+- A tab keeps 120 px, so a title keeps about 7 to 10 characters. Obsidian lets a tab in the main area shrink to 0 and
+  clips the strip, so fifteen tabs read "P.."; the strip now scrolls sideways instead (trackpad or wheel, no
+  scrollbar), and the active tab stays in view, held at the edge it would leave by. A title that does not fit fades
+  out over its last 18 px instead of ending in "…".
+- The X is a 20 px key with a 14 px glyph in the faint ink, on the active tab and under the pointer only. A pinned
+  tab's pin is faint; app.css painted it in the accent colour, which this theme sets to the marker.
+- Tab icons are 14 px in the faint ink, on the active tab too; an icon a plugin colours keeps its colour.
+- "+" and the tab list are quiet 28 px icon buttons. A tab and its buttons take the kit focus ring from the keyboard.
+- Stacked tabs keep Obsidian's spines with the same quiet colours and no ring on the active one. Sidebar tab strips are
+  unchanged.
+- `test/tabs.test.mjs` measures the strip in both rooms and both looks, alone and behind Obsidian's app.css: the lift
+  without a ring, plain inactive tabs without bars, the small faint X and icon, the faint pin, the fade, the buttons,
+  the stacked spines, every tab inside the strip at one height, 118 px or more with the strip scrolling, and the active
+  tab in view when it lies past the edge. It fails on 2.3.5.
+
 ## [2.3.5] - 2026-12-03
 
 The properties block is a plain section, folded to one quiet row (Tom, 3 Dec 2026, on a hover preview card in Focus:

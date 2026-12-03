@@ -914,9 +914,9 @@ body {
   --nav-heading-weight-hover: 500;
 
   /* tabs */
-  --tab-background-active: var(--ink);
-  --tab-text-color: var(--ink-paper-faint);
-  --tab-text-color-active: var(--ink-paper-dim);
+  --tab-background-active: var(--ik-tab-lift);
+  --tab-text-color: var(--ink-paper-dim);
+  --tab-text-color-active: var(--ink-paper);
   --tab-text-color-focused: var(--ink-paper-dim);
   --tab-text-color-focused-active: var(--ink-paper);
   --tab-text-color-focused-highlighted: var(--ink-paper);
@@ -924,12 +924,16 @@ body {
   --tab-font-size: 13px;
   --tab-font-weight: 500;
   --tab-container-background: var(--ink-deep);
-  --tab-divider-color: var(--ink-hairline-subtle);
+  --tab-divider-color: transparent;
   --tab-outline-color: var(--ink-hairline-subtle);
   --tab-curve: 0;
   --tab-radius: var(--ink-radius-subtle);
   --tab-width: 200px;
   --tab-max-width: 320px;
+  /* the active tab's lift: the strip's ground with 10% of the room's text, OPAQUE, because the active tab stays in
+     view (sticky) over its neighbours when the strip scrolls (2.3.6) */
+  --ik-tab-lift: color-mix(in srgb, var(--ink-paper) 10%, var(--tab-container-background));
+  --ik-tab-min: 120px;
 
   /* ribbon, status bar, titlebar */
   --ribbon-background: var(--ink-deep);
@@ -1660,19 +1664,161 @@ body.inkline-no-hand {
   color: var(--ink-paper-faint);
 }
 
-/* tabs: the active tab is lifted, the editor's own surface with a lit edge (2.0.0) */
-.workspace-tab-header { transition: color 140ms var(--ink-ease-draw); }
+/* TABS: A CALM STRIP, THE INKLINER WAY (2.3.6, Tom 3 Dec 2026: "fix tab design using INKLINER Raycast design").
+   The strip read as a row of squeezed capsules: the active tab a pill with a ring (box-shadow on the inner box,
+   2.0.0's lit edge) taller than the strip, a vertical bar between every tab (app.css draws it on the inner box's
+   ::after), a big always-on X, and fifteen tabs squeezed to "P..", because app.css lets a root tab shrink to 0 and
+   CLIPS the strip, so it never scrolls. Now, as a Raycast list row:
+   - every tab is a 30 px row with the kit row corner, centred in the 40 px strip; plain text in the dim ink, a soft
+     wash on hover, no separators;
+   - the active tab is lifted by a quiet opaque fill (--ik-tab-lift), no ring, no marker, its text at 100%;
+   - a tab keeps 120 px, so a title keeps about 7 to 10 characters; past that the strip scrolls (trackpad or wheel)
+     instead of squeezing, and the active tab stays in view, sticky at the edge it would leave by;
+   - a title that does not fit fades out over its last 18 px instead of ending in "...";
+   - the X is a 20 px key with a 14 px glyph in the faint ink, on the active tab and under the pointer only
+     (app.css's own rule); a pinned or linked tab's status icon is faint, never the marker;
+   - the icon is 14 px in the faint ink (an icon a plugin colours keeps its colour: the colour is set on the box);
+   - "+" and the tab list are quiet 28 px icon buttons.
+   Stacked tabs keep Obsidian's spines, with the same quiet colours. Sidebar tab strips are not touched. */
+.workspace-tab-header { transition: color 140ms var(--ink-ease-draw), background-color var(--ik-quick); }
 .workspace-tab-header-inner-title { font-family: var(--ink-font-body); }
-.workspace-tab-header.is-active .workspace-tab-header-inner { position: relative; }
-.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
-  box-shadow: var(--ik-edge), 0 0 0 1px var(--ik-border);
-  color: var(--ink-paper);
-}
 .workspace-tab-header-container { border-bottom: 1px solid var(--ink-hairline-subtle); }
 .workspace-tabs .workspace-leaf { border-radius: 0; }
-.workspace-tab-header.is-active::before,
-.workspace-tab-header.is-active::after { display: none; }
-.workspace-split.mod-root .workspace-tabs .workspace-tab-header.is-active .workspace-tab-header-inner { background: var(--tab-background-active); }
+
+/* the strip: it scrolls rather than squeezing a tab below --ik-tab-min (the scrollbar stays hidden, app.css) */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header-container-inner {
+  align-self: stretch;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  margin: 0 6px; /* a margin, not padding: padding would leave a band at the scroll edge where the tab under the
+                    sticky active one shows through */
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+/* a tab: one 30 px row, the row corner, no capsule curves, no ring, no bar */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header {
+  flex: 1 1 0;
+  width: var(--tab-width);
+  min-width: var(--ik-tab-min);
+  max-width: var(--tab-max-width);
+  height: 30px;
+  padding: 0;
+  border-radius: var(--ik-r-row);
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--ink-paper-dim);
+}
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header::before,
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header::after,
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header-inner::after { display: none; }
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header:not(.is-active):hover {
+  background-color: var(--ik-fill);
+  box-shadow: none;
+}
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header.is-active {
+  position: sticky;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  background-color: var(--ik-tab-lift);
+  box-shadow: none;
+  color: var(--ink-paper);
+}
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner {
+  height: 100%;
+  gap: 6px;
+  padding: 0 5px 0 10px;
+  border: 0;
+  border-radius: inherit;
+  background-color: transparent;
+  box-shadow: none;
+}
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner-title {
+  text-overflow: clip;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent);
+}
+.mod-rtl .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner-title {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 18px), transparent);
+}
+/* the icon: 14 px, faint, on the active tab too (app.css lights it to 100% there at (0,7,1)) */
+body .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner > .workspace-tab-header-inner-icon {
+  --icon-size: 14px;
+  --icon-stroke: 1.5px;
+  padding: 0;
+  opacity: 1;
+  color: var(--ink-paper-faint);
+}
+/* the X and the status icons: small and faint; app.css paints a pinned tab's pin in --text-accent, the marker */
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner-close-button,
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-status-icon {
+  --icon-size: 14px;
+  --icon-stroke: 1.5px;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  justify-content: center;
+  border-radius: var(--ik-r-key);
+  color: var(--ink-paper-faint);
+  transition: background-color var(--ik-quick), color var(--ik-quick);
+}
+.workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner-close-button:hover {
+  background-color: var(--ik-fill-2);
+  color: var(--ink-paper);
+}
+
+/* stacked tabs: Obsidian's spines, the same quiet colours, no ring on the active one */
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header { color: var(--ink-paper-dim); }
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header.is-active { color: var(--ink-paper); }
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header .workspace-tab-header-inner { box-shadow: none; background-color: transparent; }
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header-inner-icon,
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header-status-icon {
+  --icon-size: 14px;
+  --icon-stroke: 1.5px;
+  color: var(--ink-paper-faint);
+  border-radius: var(--ik-r-row);
+}
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header-inner-icon:hover { background-color: var(--ik-fill); }
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header-inner-close-button {
+  --icon-size: 14px;
+  --icon-stroke: 1.5px;
+  border-radius: var(--ik-r-key);
+  color: var(--ink-paper-faint);
+}
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header-inner-close-button:hover { background-color: var(--ik-fill-2); color: var(--ink-paper); }
+
+/* "+" and the tab list: quiet icon buttons */
+.workspace .mod-root .workspace-tab-header-new-tab,
+.workspace .mod-root .workspace-tab-header-tab-list { align-self: center; padding: 0; margin-inline: 2px; }
+.workspace .mod-root .workspace-tab-header-new-tab .clickable-icon,
+.workspace .mod-root .workspace-tab-header-tab-list .clickable-icon {
+  --icon-size: 16px;
+  --icon-stroke: 1.5px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  justify-content: center;
+  border-radius: var(--ik-r-row);
+  color: var(--ink-paper-faint);
+  background-color: transparent;
+}
+.workspace .mod-root .workspace-tab-header-new-tab .clickable-icon:hover,
+.workspace .mod-root .workspace-tab-header-tab-list .clickable-icon:hover { background-color: var(--ik-fill); color: var(--ink-paper); }
+
+/* the keyboard ring, the kit's, on a tab and its buttons */
+.workspace .mod-root .workspace-tab-header:focus-visible,
+.workspace .mod-root .workspace-tab-header-inner-close-button:focus-visible,
+.workspace .mod-root .workspace-tab-header-new-tab .clickable-icon:focus-visible,
+.workspace .mod-root .workspace-tab-header-tab-list .clickable-icon:focus-visible {
+  outline: 1.5px solid var(--ik-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
 
 /* ribbon: single-stroke glyphs, the active one lit on a fill */
 .workspace-ribbon { border-right: 1px solid var(--ink-hairline-subtle); }
