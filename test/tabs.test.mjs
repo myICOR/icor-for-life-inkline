@@ -15,11 +15,13 @@
  *   tab only when nothing is hovered; the icon is 14 px and faint; a pinned
  *   tab's pin is faint, not the marker;
  * - a tab keeps at least 118 px (a title about 7 characters), the strip
- *   scrolls instead, and the active tab stays in view when it is past the edge;
+ *   scrolls instead; the active tab keeps its place in the strip, never
+ *   pinned (sticky) over a neighbour, as 2.3.6 did;
  * - a cut title fades instead of ending in "...";
  * - "+" and the tab list are 28 px quiet icon buttons;
  * - stacked tabs: no ring on the active spine, faint icons.
- * THEME_CSS=<path> renders another build: 2.3.5 fails here.
+ * THEME_CSS=<path> renders another build: 2.3.5 fails here, and 2.3.6 fails
+ * the no-pinning check.
  *
  * Chrome is REQUIRED, as in the other geometry gates.
  */
@@ -40,6 +42,7 @@ const TITLES = ['Projects', 'Project Phoenix brief', 'Weekly review', 'Paco', 'P
   'Podcast notes', 'Planner', 'Goals 2027', 'Reading queue', 'Henrik Berg', 'Q4 board deck', 'Graph view',
   'Website relaunch', 'Inbox'];
 const ACTIVE = 12; /* past the right edge of a 900 px window when the strip is scrolled to its start */
+/* (2.3.7: the active tab is never held in view; ICOR Interface scrolls it there) */
 
 const svg = (cls) => `<svg class="svg-icon ${cls}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6 6 18M6 6l12 12"></path></svg>`;
 
@@ -165,6 +168,8 @@ function suite(room, look, host) {
 
   test('the active tab is lifted by an opaque fill on the 8 px row corner: no ring, no outline' + tag, () => {
     const a = active();
+    assert.ok(!['sticky', 'absolute', 'fixed'].includes(a.position),
+      `the active tab is position: ${a.position}; pinned, it covers the tab beside it (2.3.6)`);
     assert.equal(a.radius, '8px', `the active tab has a ${a.radius} corner`);
     assert.ok(opaque(a.bg), `the active tab's fill is not an opaque lift (${a.bg})`);
     assert.ok(noShadow(a.shadow), `the active tab draws a ring or shadow: ${a.shadow}`);
@@ -251,12 +256,14 @@ function suite(room, look, host) {
     assert.ok(inner.scrolls, 'fifteen tabs fit: the fixture no longer tests the scroll');
   });
 
-  test('the active tab stays in view when it is past the edge of the strip' + tag, () => {
-    const { inner } = r();
-    const a = active();
-    assert.ok(a.rect.left >= inner.left - 0.5 && a.rect.right <= inner.right + 0.5,
-      `the active tab sits at ${a.rect.left.toFixed(0)}-${a.rect.right.toFixed(0)}, outside the strip's ${inner.left.toFixed(0)}-${inner.right.toFixed(0)}`);
+  test('no tab sits on top of another, the active one included' + tag, () => {
+    const { tabs } = r();
+    for (let i = 1; i < tabs.length; i++) {
+      assert.ok(tabs[i].rect.left >= tabs[i - 1].rect.right - 0.5,
+        `${tabs[i].id} overlaps ${tabs[i - 1].id} by ${(tabs[i - 1].rect.right - tabs[i].rect.left).toFixed(1)} px`);
+    }
   });
+
 }
 
 const hosts = hostBuilds();

@@ -797,8 +797,7 @@ body {
   --tab-radius: var(--ink-radius-subtle);
   --tab-width: 200px;
   --tab-max-width: 320px;
-  /* the active tab's lift: the strip's ground with 10% of the room's text, OPAQUE, because the active tab stays in
-     view (sticky) over its neighbours when the strip scrolls (2.3.6) */
+  /* the active tab's lift: the strip's ground with 10% of the room's text (2.3.6) */
   --ik-tab-lift: color-mix(in srgb, var(--ink-paper) 10%, var(--tab-container-background));
   --ik-tab-min: 120px;
 
@@ -1540,7 +1539,8 @@ body.inkline-no-hand {
      wash on hover, no separators;
    - the active tab is lifted by a quiet opaque fill (--ik-tab-lift), no ring, no marker, its text at 100%;
    - a tab keeps 120 px, so a title keeps about 7 to 10 characters; past that the strip scrolls (trackpad or wheel)
-     instead of squeezing, and the active tab stays in view, sticky at the edge it would leave by;
+     instead of squeezing. The active tab stays in its place in the strip, never pinned over a neighbour (2.3.7:
+     2.3.6 held it sticky at the edge, on top of the tab beside it); ICOR for Life - Interface scrolls it into view;
    - a title that does not fit fades out over its last 18 px instead of ending in "...";
    - the X is a 20 px key with a 14 px glyph in the faint ink, on the active tab and under the pointer only
      (app.css's own rule); a pinned or linked tab's status icon is faint, never the marker;
@@ -1558,8 +1558,7 @@ body.inkline-no-hand {
   align-items: center;
   gap: 2px;
   min-width: 0;
-  margin: 0 6px; /* a margin, not padding: padding would leave a band at the scroll edge where the tab under the
-                    sticky active one shows through */
+  margin: 0 6px;
   padding: 0;
   overflow-x: auto;
   overflow-y: hidden;
@@ -1586,10 +1585,6 @@ body.inkline-no-hand {
   box-shadow: none;
 }
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header.is-active {
-  position: sticky;
-  left: 0;
-  right: 0;
-  z-index: 2;
   background-color: var(--ik-tab-lift);
   box-shadow: none;
   color: var(--ink-paper);

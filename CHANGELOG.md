@@ -8,6 +8,14 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [2.3.7] - 2026-12-03
+
+- The active tab stays in its place in the scrolling tab strip. 2.3.6 held it sticky at the edge of the strip when it
+  lay past it, where it sat on top of the tab beside it (checked in the app with many tabs). ICOR for Life - Interface
+  scrolls the active tab into view; without it, Obsidian's own behaviour applies.
+- `test/tabs.test.mjs` asserts the active tab is not sticky, absolute or fixed, and that no tab overlaps another; it
+  fails on 2.3.6.
+
 ## [2.3.6] - 2026-12-03
 
 The tab strip is calm, the INKLINER way (Tom, 3 Dec 2026: "fix tab design using INKLINER Raycast design").
@@ -18,7 +26,7 @@ The tab strip is calm, the INKLINER way (Tom, 3 Dec 2026: "fix tab design using 
   it a pill taller than the strip), no marker.
 - A tab keeps 120 px, so a title keeps about 7 to 10 characters. Obsidian lets a tab in the main area shrink to 0 and
   clips the strip, so fifteen tabs read "P.."; the strip now scrolls sideways instead (trackpad or wheel, no
-  scrollbar), and the active tab stays in view, held at the edge it would leave by. A title that does not fit fades
+  scrollbar), and the active tab stays in view, held at the edge it would leave by (undone in 2.3.7). A title that does not fit fades
   out over its last 18 px instead of ending in "…".
 - The X is a 20 px key with a 14 px glyph in the faint ink, on the active tab and under the pointer only. A pinned
   tab's pin is faint; app.css painted it in the accent colour, which this theme sets to the marker.
