@@ -8,6 +8,20 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [2.3.4] - 2026-12-03
+
+Pills are chips, one line each (Tom, 3 Dec 2026: "the badges shouldn't look like this with two lines").
+
+- A pill in Properties and in a base cell (a link, a list item, a tag) has a chip's 6 px corner instead of a fully
+  rounded capsule, is 22 px tall, and is always one line. A name too long for its row ends in "…"; ICOR Objects puts
+  the whole name in a tooltip. Several pills wrap as whole chips to the next line, never inside one. Obsidian's app.css
+  gives a pill's label `word-break: break-word` and no `nowrap`, which is what broke a long name onto two lines (38 px).
+  The remove button that shows on hover ends in the same 6 px corner.
+- A picker row's badge and Obsidian's flairs never wrap.
+- Tags in a note and in the Tags pane keep their rounded look.
+- `test/pills.test.mjs` measures the pills in both rooms, alone and behind Obsidian's app.css: a 6 px corner, 20 to
+  24 px tall, one line, "…" on a long name inside its row, whole chips on the next line. It fails on 2.3.3.
+
 ## [2.3.3] - 2026-12-02
 
 Run-3 design review, round 2.

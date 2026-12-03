@@ -63,6 +63,7 @@
 .ink-pick__path { color: var(--ink-paper-faint); font-size: var(--font-ui-smaller); }
 .ink-pick__badge {
   flex-shrink: 0;
+  white-space: nowrap; /* a badge is one line (2.3.4) */
   padding: 1px 7px;
   border-radius: 5px;
   background: var(--ink-3);

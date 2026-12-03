@@ -2411,14 +2411,38 @@ li.is-collapsed .list-bullet::after,
 .metadata-property:focus-within .metadata-property-key-input { color: var(--ink-paper); }
 .metadata-add-button { color: var(--ink-paper-faint); }
 .metadata-add-button:hover { color: var(--ink-paper); }
+/* a pill is a chip, not a capsule (2.3.4, Tom 3 Dec 2026: "the badges shouldn't look like this with two lines"):
+   a chip's 6 px corner, one line always, about one text line tall. A name too long for the row ends in "…"
+   (ICOR Objects puts the whole name in a tooltip); several pills wrap as whole chips, never inside one.
+   app.css gives the label word-break: break-word and no nowrap, which is what broke a name onto two lines. */
 .multi-select-pill {
+  --pill-radius: var(--ik-r-chip);
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  min-width: 0;
+  max-width: calc(100% - var(--size-2-3, 6px) - 1ch); /* app.css's own: room for the input after the last pill */
   background: transparent;
   border: 1px solid var(--ink-hairline);
-  border-radius: var(--ink-radius-pill);
+  border-radius: var(--ik-r-chip);
   color: var(--ink-paper-dim);
+  line-height: 1;
+  white-space: nowrap;
   /* app default leaves the label touching the pill edge; give the text room */
-  padding-left: 10px;
-  padding-right: 10px;
+  padding-left: 8px;
+  padding-right: 8px;
+  padding-top: 0;
+  padding-bottom: 0;
+  transition: background-color 120ms var(--ink-ease-draw), border-color 120ms var(--ink-ease-draw);
+}
+.multi-select-pill .multi-select-pill-content {
+  min-width: 0;
+  margin-inline-start: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 .multi-select-pill:hover { border-color: var(--ink-hairline-emphasis); color: var(--ink-paper); }
 /* the remove button only on hover, over the end of the pill (Tom 2026-11-29): the pill keeps
@@ -2441,7 +2465,7 @@ li.is-collapsed .list-bullet::after,
   align-items: center;
   padding: 0 6px 0 12px;
   margin: 0;
-  border-radius: 0 var(--ink-radius-pill) var(--ink-radius-pill) 0;
+  border-radius: 0 var(--ik-r-chip) var(--ik-r-chip) 0;
   background: linear-gradient(to right, transparent, var(--background-primary) 45%);
   opacity: 0;
   pointer-events: none;
@@ -2627,7 +2651,7 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { border-color: var(--ik
 
 /* drag ghost, flair, misc */
 .drag-ghost { background: var(--ink-overlay); color: var(--ink-paper); border: 1px solid var(--ik-border-2); border-radius: var(--ink-radius-subtle); box-shadow: none; }
-.flair.mod-flair, .flair { background: transparent; color: var(--ink-paper-faint); border: 1px solid var(--ink-hairline); border-radius: var(--ink-radius-control); }
+.flair.mod-flair, .flair { background: transparent; color: var(--ink-paper-faint); border: 1px solid var(--ink-hairline); border-radius: var(--ink-radius-control); white-space: nowrap; }
 .workspace-leaf.is-highlighted { box-shadow: inset 0 0 0 1px var(--ik-border-2); }
 .workspace-leaf-resize-handle:hover, .workspace-leaf-resize-handle.is-active { background: var(--ik-border-2); }
 .mod-left-split .workspace-tabs, .mod-right-split .workspace-tabs { background: var(--ink-deep); }
@@ -3964,6 +3988,7 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
 .ink-pick__path { color: var(--ink-paper-faint); font-size: var(--font-ui-smaller); }
 .ink-pick__badge {
   flex-shrink: 0;
+  white-space: nowrap; /* a badge is one line (2.3.4) */
   padding: 1px 7px;
   border-radius: 5px;
   background: var(--ink-3);
