@@ -8,6 +8,29 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [2.3.5] - 2026-12-03
+
+The properties block is a plain section, folded to one quiet row (Tom, 3 Dec 2026, on a hover preview card in Focus:
+"preview cards, the properties collapse is broken UI").
+
+- The header row has its chevron inside it, before the word "Properties": the 14 px fold chevron in the faint ink,
+  always shown, pointing right folded and turning 90 degrees open in 160 ms. Obsidian's app.css hung it 22 px to the
+  left of the header (`position: absolute`), so in a card it sat over the card's edge. The row takes the 8 px row corner
+  and the quiet hover wash; the keyboard gets the kit focus ring, and app.css's box and 2 px ring on the header's
+  `::before` are gone.
+- Folded, the block is that one row in both looks: no box, no pill, no line under it. In the Gradient look it was a
+  glass box with the 18 px glass corner and 2 px of padding, which made a capsule. The count follows the word quietly,
+  "Properties · 9", where ICOR for Life - Interface writes it (`data-icor-count`, its folding option): the theme moves
+  the plugin's own count next to the word, so it is drawn once.
+- Open in a note, the Gradient look keeps the glass card with a card's 14 px corner (was 18) and room for the chevron
+  inside. The flat look stays a transparent block with a hairline under the rows.
+- Inside a hover preview, a popover, an embed or a canvas card, the block has no box at all in either look: the plain
+  rows and the hairline, no glass, no shadow, never a card in a card.
+- `test/properties.test.mjs` measures the block in both rooms and both looks, in a note (reading and editing view), an
+  embed and a hover preview, alone and behind Obsidian's app.css: no pill or box folded, the chevron in the flow inside
+  the row before the word, 14 px and turning, the 8 px header corner, the count after the word, and no glass, shadow or
+  corner inside a card. It fails on 2.3.4.
+
 ## [2.3.4] - 2026-12-03
 
 Pills are chips, one line each (Tom, 3 Dec 2026: "the badges shouldn't look like this with two lines").

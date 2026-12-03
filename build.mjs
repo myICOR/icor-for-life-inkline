@@ -75,6 +75,11 @@ const DESCENDANT_LEVEL = [
   '.prompt',
   '.side-dock',
   '.mod-root',
+  /* Preview cards and canvas cards (2.3.5). A hover preview is appended to
+     <body> as its own child, never onto it, so it is below body level too. */
+  '.popover',
+  '.hover-popover',
+  '.canvas-',
   /* The banner anchor myICOR Connect injects into the file-explorer header.
      Named here rather than matched by a wildcard, because `a` on its own is
      the one element that could plausibly sit at either level. */

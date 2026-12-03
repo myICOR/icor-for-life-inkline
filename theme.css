@@ -2376,16 +2376,66 @@ li.is-collapsed .list-bullet::after,
 .cm-strikethrough, .markdown-rendered del { color: var(--ink-paper-faint); text-decoration-color: var(--ink-paper-faint); }
 
 /* properties (frontmatter): mono labels, quiet divider, neutral focus */
+/* THE PROPERTIES BLOCK IS A PLAIN SECTION (2.3.5, Tom 3 Dec 2026, on a hover preview: "the properties collapse is
+   broken UI"). The way Raycast shows metadata in a detail view: one small header, labelled rows divided by hairlines,
+   folded to one quiet line. Open, a hairline under the rows; folded, the header row alone: no box, no pill, no line.
+   app.css hangs the chevron 22 px left of the header (position: absolute) and draws a box with a 2 px focus ring on
+   the header's ::before; the chevron comes inside the row, before the word, and the ::before goes (the keyboard ring
+   is the kit's outline). The same row in a note, in reading and editing view, and inside a preview card. */
 .metadata-container { background: transparent; padding-bottom: 0.4em; border-bottom: 1px solid var(--ink-hairline); margin-bottom: 1.4em; }
-/* the properties bar: one row you open and close anywhere on it (ICOR for Life - Interface forwards the click), a
-   hover so it reads as a control, no marker ring after a click; the ring is for the keyboard only */
-.metadata-properties-heading { display: flex; align-items: center; gap: 8px; width: 100%; padding: 4px 2px; border-radius: 8px; }
-.metadata-container.is-collapsed { padding-bottom: 0; }
-.metadata-container.is-collapsed .metadata-properties-heading { padding-block: 6px; }
-.metadata-container.is-collapsed:hover .metadata-properties-heading,
-.metadata-properties-heading:hover { color: var(--ink-paper); }
+.metadata-container.is-collapsed { padding-bottom: 0; border-bottom-color: transparent; margin-bottom: 1em; }
+/* the header: one row you open and close anywhere on it (ICOR for Life - Interface forwards the click), the row
+   corner and the quiet wash on hover so it reads as a control, no ring after a click; the ring is for the keyboard only */
+.metadata-properties-heading {
+  display: flex; align-items: center; gap: 6px;
+  width: 100%; box-sizing: border-box;
+  margin: 0 0 2px; padding: 4px 8px 4px 4px;
+  border-radius: var(--ik-r-row);
+  cursor: var(--cursor, pointer);
+  transition: background-color var(--ik-quick), color var(--ik-quick);
+}
+.metadata-container.is-collapsed .metadata-properties-heading { margin-bottom: 0; }
+.metadata-properties-heading::before { content: none; display: none; }
+.metadata-container .metadata-properties-heading:hover { background-color: var(--ink-hover-wash); color: var(--ink-paper); }
+.metadata-container .metadata-properties-heading:hover > .metadata-properties-title { color: var(--ink-paper); }
 .metadata-container:focus, .metadata-container:focus-within, .metadata-properties-heading:focus { outline: none; box-shadow: none; }
 .metadata-properties-heading:focus-visible { outline: 1.5px solid var(--ik-focus); outline-offset: 2px; }
+/* the chevron: inside the row, in the flow, before the word; the 14 px fold chevron in the faint ink, always shown,
+   pointing right folded and turning 90 degrees down open */
+.metadata-container .metadata-properties-heading > .collapse-indicator.collapse-indicator {
+  position: static; inset: auto; margin: 0; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 14px; width: 14px; height: 14px;
+  opacity: 1;
+  color: var(--ink-paper-faint);
+}
+.metadata-container .metadata-properties-heading > .collapse-indicator.collapse-indicator svg.svg-icon {
+  width: 14px; height: 14px;
+  stroke-width: 2.5px; /* app.css's 4px is drawn for a 10 px chevron; at 14 px it is the same 1.5 px line */
+  color: var(--ink-paper-faint);
+  transform: none;
+  transition: transform 160ms cubic-bezier(0.2, 0.9, 0.25, 1), color var(--ik-quick);
+}
+.metadata-container.is-collapsed .metadata-properties-heading > .collapse-indicator.collapse-indicator svg.svg-icon {
+  transform: rotate(calc(var(--direction, 1) * -90deg));
+}
+.metadata-container .metadata-properties-heading:hover > .collapse-indicator.collapse-indicator svg.svg-icon { color: var(--ink-paper); }
+/* folded, the count follows the word quietly: "Properties · 9". ICOR for Life - Interface writes it on the header
+   (data-icor-count) and draws it on the same ::after at the far end of the row; the theme moves that one ::after next
+   to the word, so it is never drawn twice (this selector is one class heavier than that rule). Without the attribute
+   there is no count. */
+body .metadata-container.metadata-container.is-collapsed > .metadata-properties-heading.metadata-properties-heading[data-icor-count]:not([data-icor-count=""])::after {
+  content: "\00b7  " attr(data-icor-count);
+  white-space: pre;
+  margin-left: 0;
+  padding-left: 0;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-paper-faint);
+}
+@media (prefers-reduced-motion: reduce) {
+  .metadata-container .metadata-properties-heading > .collapse-indicator.collapse-indicator svg.svg-icon { transition: none; }
+}
 .metadata-properties-heading, .metadata-properties-title {
   font-family: var(--ink-font-label);
   font-size: 10.5px;
@@ -4671,10 +4721,10 @@ body.icor-scaffold-chrome .nav-buttons-container .clickable-icon:has(svg.lucide-
 
    - No aura: a light across the top of the editor did not work in
      Obsidian (Tom, 2026-11-20), so the brand layer here is depth only.
-   - Depth and glass. Cards (callouts, embeds, the properties panel,
-     Bases cards) are a faint fill with a lit 1px top edge and a long
-     soft shadow; dialogs, menus and the command palette float the
-     same way, with larger radii.
+   - Depth and glass. Cards (callouts, embeds, the properties panel
+     open in a note, Bases cards) are a faint fill with a lit 1px top
+     edge and a long soft shadow; dialogs, menus and the command
+     palette float the same way, with larger radii.
    - The marker's light. The one action keeps its orange and gains a
      soft orange light under it. It is the only glow on a control.
 
@@ -4718,21 +4768,39 @@ body.inkline-gradient .markdown-rendered .internal-embed.file-embed{
   box-shadow: var(--ink-depth);
   padding: 4px 14px;
 }
+/* the properties block (2.3.5): open in a note, at most a card, with a card's 14 px corner (the glass radius made a
+   capsule of the folded row) and room for the chevron inside it. Folded, the header row alone, never a box: the
+   flat row from 10-theme. Inside a preview card or an embed, no box at all, never a card in a card: the plain rows
+   and the hairline, no glass, no shadow. */
 body.inkline-gradient .markdown-source-view .metadata-container,
 body.inkline-gradient .markdown-preview-view .metadata-container{
   background: var(--ink-glass);
   border: 1px solid var(--ink-glass-edge);
-  border-radius: var(--ink-radius-glass);
+  border-radius: var(--ik-r-card);
   box-shadow: var(--ink-depth);
-  padding: 8px 12px 10px;
+  padding: 6px 8px 8px;
 }
-/* folded: a slim glass row, lit a little on hover; focus keeps the depth, never a marker ring */
-body.inkline-gradient .markdown-source-view .metadata-container.is-collapsed,
-body.inkline-gradient .markdown-preview-view .metadata-container.is-collapsed{ padding: 2px 12px; transition: background-color 140ms ease; }
-body.inkline-gradient .markdown-source-view .metadata-container.is-collapsed:hover,
-body.inkline-gradient .markdown-preview-view .metadata-container.is-collapsed:hover{ background-color: color-mix(in srgb, var(--ink-glass) 80%, var(--ink-paper) 6%); }
 body.inkline-gradient .markdown-source-view .metadata-container:focus-within,
 body.inkline-gradient .markdown-preview-view .metadata-container:focus-within{ box-shadow: var(--ink-depth); }
+body.inkline-gradient .markdown-source-view .metadata-container.is-collapsed,
+body.inkline-gradient .markdown-preview-view .metadata-container.is-collapsed,
+body.inkline-gradient .hover-popover .metadata-container.metadata-container,
+body.inkline-gradient .popover .metadata-container.metadata-container,
+body.inkline-gradient .markdown-embed .metadata-container.metadata-container,
+body.inkline-gradient .canvas-node .metadata-container.metadata-container{
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+body.inkline-gradient .hover-popover .metadata-container.metadata-container:not(.is-collapsed),
+body.inkline-gradient .popover .metadata-container.metadata-container:not(.is-collapsed),
+body.inkline-gradient .markdown-embed .metadata-container.metadata-container:not(.is-collapsed),
+body.inkline-gradient .canvas-node .metadata-container.metadata-container:not(.is-collapsed){
+  border-bottom: 1px solid var(--ink-hairline);
+  padding-bottom: 0.4em;
+}
 body.inkline-gradient .view-content .bases-cards-item{
   background: var(--ink-glass);
   border: 1px solid var(--ink-glass-edge);

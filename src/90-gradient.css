@@ -10,10 +10,10 @@
 
    - No aura: a light across the top of the editor did not work in
      Obsidian (Tom, 2026-11-20), so the brand layer here is depth only.
-   - Depth and glass. Cards (callouts, embeds, the properties panel,
-     Bases cards) are a faint fill with a lit 1px top edge and a long
-     soft shadow; dialogs, menus and the command palette float the
-     same way, with larger radii.
+   - Depth and glass. Cards (callouts, embeds, the properties panel
+     open in a note, Bases cards) are a faint fill with a lit 1px top
+     edge and a long soft shadow; dialogs, menus and the command
+     palette float the same way, with larger radii.
    - The marker's light. The one action keeps its orange and gains a
      soft orange light under it. It is the only glow on a control.
 
@@ -57,21 +57,39 @@ body {
   box-shadow: var(--ink-depth);
   padding: 4px 14px;
 }
+/* the properties block (2.3.5): open in a note, at most a card, with a card's 14 px corner (the glass radius made a
+   capsule of the folded row) and room for the chevron inside it. Folded, the header row alone, never a box: the
+   flat row from 10-theme. Inside a preview card or an embed, no box at all, never a card in a card: the plain rows
+   and the hairline, no glass, no shadow. */
 .markdown-source-view .metadata-container,
 .markdown-preview-view .metadata-container {
   background: var(--ink-glass);
   border: 1px solid var(--ink-glass-edge);
-  border-radius: var(--ink-radius-glass);
+  border-radius: var(--ik-r-card);
   box-shadow: var(--ink-depth);
-  padding: 8px 12px 10px;
+  padding: 6px 8px 8px;
 }
-/* folded: a slim glass row, lit a little on hover; focus keeps the depth, never a marker ring */
-.markdown-source-view .metadata-container.is-collapsed,
-.markdown-preview-view .metadata-container.is-collapsed { padding: 2px 12px; transition: background-color 140ms ease; }
-.markdown-source-view .metadata-container.is-collapsed:hover,
-.markdown-preview-view .metadata-container.is-collapsed:hover { background-color: color-mix(in srgb, var(--ink-glass) 80%, var(--ink-paper) 6%); }
 .markdown-source-view .metadata-container:focus-within,
 .markdown-preview-view .metadata-container:focus-within { box-shadow: var(--ink-depth); }
+.markdown-source-view .metadata-container.is-collapsed,
+.markdown-preview-view .metadata-container.is-collapsed,
+.hover-popover .metadata-container.metadata-container,
+.popover .metadata-container.metadata-container,
+.markdown-embed .metadata-container.metadata-container,
+.canvas-node .metadata-container.metadata-container {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+.hover-popover .metadata-container.metadata-container:not(.is-collapsed),
+.popover .metadata-container.metadata-container:not(.is-collapsed),
+.markdown-embed .metadata-container.metadata-container:not(.is-collapsed),
+.canvas-node .metadata-container.metadata-container:not(.is-collapsed) {
+  border-bottom: 1px solid var(--ink-hairline);
+  padding-bottom: 0.4em;
+}
 .view-content .bases-cards-item {
   background: var(--ink-glass);
   border: 1px solid var(--ink-glass-edge);
