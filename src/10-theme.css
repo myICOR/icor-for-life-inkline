@@ -617,7 +617,7 @@ body {
   --inline-title-weight: 600;
   --inline-title-line-height: 1.04;
   --inline-title-color: var(--ink-paper);
-  --inline-title-margin-bottom: 1.4em;
+  --inline-title-margin-bottom: 0.8em;   /* 22 px under a 28 px title (2.4.1; 1.4em left 39 px over the first line) */
 
   /* links read as text with a quiet underline (INKLINER, 2.0.0): the marker is
      kept for the one action, and the underline means a link is never told by

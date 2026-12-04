@@ -8,6 +8,28 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [2.4.1] - 2026-12-05
+
+Notes and their mentions, closer (ICOR-63, the INKLINERL audit of notes and backlinks; Tom, 5 Dec 2026). New file `src/89-notes.css`. CSS on Obsidian's own classes only: ICOR Objects styles its own mentions block itself. No new colour, and none of it uses the marker.
+
+### Changed
+- **The mentions start 32 px under the last line.** Obsidian pads the editor 100 px at its foot and, on a short note, grows the editor to fill the window, so Linked mentions began 140 to 340 px down (half the window on an empty person). With the mentions in the document the note ends where its words end and the mentions follow 32 px later; without them, Obsidian's padding stays. Reading view the same.
+- **One divider above the mentions.** The note's mentions drew two hairlines 14 px apart (their own rule and the rule under the hidden button row).
+- **Unlinked mentions is one quiet line until asked**: "Look for unlinked mentions" with a glass, in text-2. Opened, it is the section it was. When nothing links to the note, its own block keeps only that line: no "Linked mentions 0" over "No backlinks found." (the side pane keeps its head with 0, without the empty sentence).
+- **Mention rows have room**: "Linked mentions" in the section size with its count in text-2; 8 px under the head, between a note's row and its sentences and between two sentences, 12 px between two notes. A note's own count ("1") shows on hover only. The name in a sentence is in the text colour, the sentence around it in text-2.
+- **Date chips** (ICOR Objects' days in a note) read in the text colour with a hairline under them, dashed when the day has no note yet; the line is a text decoration, so a chip no longer makes its line taller (27.9 px in a 26.9 px line).
+- **The type chip above the title** ("Source", "Person") has 12 px under it instead of 4 (Tom, 5 Dec: too tight).
+- **Inline code has room**: 6 px each side and the 6 px corner (was 2 by 4 px with an 8 px corner), and a code chip that breaks over two lines keeps its padding on both pieces.
+- **Icons sit on the first line** (INKLINERL rule 17): a note name that wraps in the backlinks pane, and a menu item that wraps, keep their icon on the first line instead of the middle of the block; a one-line row stays 32 px (44 px on touch).
+- **One header height across the window** (Tom, 5 Dec: "pixel perfect with sidebar headers"). The note's view header is Obsidian's `--header-height` (its column squeezed it to 38.6 px), and a sidebar pane's header row (backlinks, outline, bookmarks) is at least that tall with its buttons in the middle (it was 41 px), so the hairlines under the tab strips and under the headers run as two straight lines across the left sidebar, the note and the right sidebar (measured: every one at 40 and 80 px, both rooms). A shown search field grows the pane's header below that line.
+- **The note title has 22 px under it** (0.8em; it was 1.4em, 39 px, over the first line).
+- **The plugin kit's `.ik-panel` is flat** (INKLINERL rule 18: a soft shadow only on what floats): the lit top edge and one ring instead of the depth shadow.
+- A note with nothing linking to it shows no divider over its one "Look for unlinked mentions" line; a key on the right of a menu item sits on its first line.
+- Tests start Chrome with `--use-mock-keychain --password-store=basic`, so a run never asks for the keychain.
+
+### Added
+- `test/notes.test.mjs` measures the above in both rooms, alone and behind Obsidian's app.css; it fails on 2.4.0.
+
 ## [2.4.0] - 2026-12-04
 
 INKLINERL: the dense app layer, learned from Linear (Tom, 4 Dec 2026, after the mockups: "update all the plugins and theme ... with this final design"; ICOR-59; inkline-design DESIGN.md §51). New file `src/88-inklinerl.css`. No new colour, and none of it uses the marker.

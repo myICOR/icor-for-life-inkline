@@ -28,6 +28,7 @@ export function chromeArgs(profile, file, extra = []) {
     '--headless', '--disable-gpu', '--no-sandbox',
     `--user-data-dir=${profile}`,
     '--no-first-run', '--no-default-browser-check', '--disable-extensions',
+    '--use-mock-keychain', '--password-store=basic',
     ...extra,
     '--virtual-time-budget=2000', '--dump-dom', `file://${file}`,
   ];

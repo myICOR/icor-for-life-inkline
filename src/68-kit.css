@@ -249,7 +249,8 @@
 .ik-panel {
   border-radius: var(--ik-r-panel, 18px);
   background: var(--ik-surface, var(--background-primary-alt));
-  box-shadow: var(--ik-depth, var(--shadow-s));
+  /* in the flow, so flat (2.4.1, INKLINERL rule 18: a soft shadow only on what floats): the lit top edge and one ring */
+  box-shadow: var(--ik-edge, 0 0 transparent), 0 0 0 1px var(--ik-border, var(--background-modifier-border));
 }
 .ik-float {
   border-radius: var(--ik-r-card, 14px);
