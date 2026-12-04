@@ -8,6 +8,11 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [2.3.8] - 2026-12-04
+
+### Changed
+- Quiet key hints (ICOR-33). Obsidian's suggester foot (the command palette, quick switcher and every picker's "↑↓ choose · ↵ open · esc close") is a thin 28 px bar, right-aligned, with small muted caps: 16 px, no fill, a 1 px ring, 11 px in the faint ink. It now matches the ICOR plugins' own hint footers (ICOR kit 1.3.0). The rule for key hints is in `kit/README.md`.
+
 ## [2.3.7] - 2026-12-03
 
 - The active tab stays in its place in the scrolling tab strip. 2.3.6 held it sticky at the edge of the strip when it

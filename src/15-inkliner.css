@@ -118,16 +118,22 @@ button:not(.clickable-icon):not(:where([data-ink-plugin], [data-ink-plugin] *)) 
 }
 .prompt .suggestion-item.mod-complex { min-height: var(--ik-row-tall); }
 .prompt .suggestion-aux { margin-left: auto; display: flex; gap: 3px; align-items: center; }
+/* the suggester's foot is the suite's quiet key hints (2.3.8, ICOR-33): small muted caps and a word, right-aligned,
+   one thin bar; the same look as the ICOR kit's .ik-hints, so a plugin's footer and Obsidian's own match */
 .prompt-instructions {
   display: flex;
+  justify-content: flex-end;
   align-items: center;
-  gap: 14px;
-  min-height: var(--ik-bar);
-  padding: 0 10px 0 16px;
-  font-size: 12.5px;
-  color: var(--ink-paper-dim);
+  gap: 12px;
+  min-height: 28px;
+  padding: 0 12px;
+  font-size: 11px;
+  line-height: 18px;
+  color: var(--ik-text-3);
+  white-space: nowrap;
+  overflow: hidden;
 }
-.prompt-instruction { display: inline-flex; align-items: center; gap: 6px; }
+.prompt-instruction { display: inline-flex; align-items: center; gap: 5px; }
 
 /* ---------- notices as toasts ------------------------------------------ */
 /* bottom centre, one line, on the float ground; the newest sits lowest */

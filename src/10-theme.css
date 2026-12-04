@@ -2003,19 +2003,19 @@ select.dropdown:hover, select.dropdown:focus, select.dropdown:focus-visible {
 }
 .prompt-input:focus, .prompt-input:focus-visible { box-shadow: none; border-color: var(--ink-hairline); }
 .prompt-instructions { border-top: 1px solid var(--ink-hairline-subtle); }
-/* the palette's footer is an action bar: each key drawn as a key, its label beside it */
+/* the palette's footer: each key a quiet cap (16 px, no fill, a 1 px ring), its label beside it (2.3.8, ICOR-33) */
 .prompt-instruction-command {
   display: inline-grid;
   place-items: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 5px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
   border-radius: var(--ik-r-key);
   font: 500 11px/1 var(--ink-font-label);
   letter-spacing: 0;
-  color: var(--ink-paper-dim);
-  background: var(--ik-fill);
-  box-shadow: inset 0 -1px 0 var(--ik-border-2), inset 0 0 0 0.5px var(--ik-border);
+  color: var(--ik-text-3);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ik-border);
 }
 .suggestion-item { border-radius: var(--ink-radius-subtle); position: relative; }
 .suggestion-item.is-selected {
