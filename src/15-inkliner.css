@@ -118,11 +118,11 @@ button:not(.clickable-icon):not(:where([data-ink-plugin], [data-ink-plugin] *)) 
 }
 .prompt .suggestion-item.mod-complex { min-height: var(--ik-row-tall); }
 .prompt .suggestion-aux { margin-left: auto; display: flex; gap: 3px; align-items: center; }
-/* the suggester's foot is the suite's quiet key hints (2.3.8, ICOR-33): small muted caps and a word, right-aligned,
-   one thin bar; the same look as the ICOR kit's .ik-hints, so a plugin's footer and Obsidian's own match */
+/* the suggester's foot is the suite's quiet key hints (2.3.8, ICOR-33): small muted caps and a word in one thin bar,
+   the same look as the ICOR kit's .ik-hints; from the left since 2.4.0, as in the INKLINERL mockups' foot */
 .prompt-instructions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: center;
   gap: 12px;
   min-height: 28px;

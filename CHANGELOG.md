@@ -18,12 +18,13 @@ INKLINERL: the dense app layer, learned from Linear (Tom, 4 Dec 2026, after the 
 
 ### Changed
 - **Menus and submenus are tools, not cards.** A 4 px inset, the 12 px corner and the small float; 32 px items with a 16 px icon in text-2, the label in the text colour, the selected item a fill; the submenu's chevron small and faint at the end of the row; a group rule with 4 px of air. Delete stays last, with its icon, in the text colour: red is for something that broke. A `<kbd>` a plugin puts in a menu item is drawn as a bare key on the right (ICOR for Life - Interface adds the keys). 44 px items on touch.
-- **The command palette and quick switcher.** A 52 px search line with the glass in text-3; 32 px rows (the palette's rows were 56 px); the plugin a command comes from is meta after its name ("New object  ICOR Objects") instead of "ICOR Objects: New object"; keys in a row are bare; an alias row is one line, its file as meta that gives way first. The foot keeps 2.3.8's quiet hints. Groups (Recent, Commands, Notes) and type glyphs need code and come with ICOR for Life - Interface. 44 px rows on touch.
-- **Notices are quiet toasts.** Bottom right above the status bar, at most 360 px, on the raised surface with the small float, one line; an action (Undo) in the text colour, underlined, never orange. On a phone Obsidian still places them.
+- **The command palette and quick switcher.** A 52 px search line with the glass in text-3; 32 px rows (the palette's rows were 56 px); the plugin a command comes from is meta after its name ("New object  ICOR Objects") instead of "ICOR Objects: New object"; keys in a row are bare; an alias row is one line, its file as meta that gives way first. The foot keeps 2.3.8's quiet hints, now from the left as in the mockups (`kit/README.md` says so). Groups (Recent, Commands, Notes) and type glyphs need code and come with ICOR for Life - Interface. 44 px rows on touch.
+- **Notices are quiet toasts.** Bottom right above the status bar, at most 360 px, on the raised surface with the small float, one line; an action (Undo) in the text colour, underlined, never orange. On a phone the toast sits above the bottom bar, clear of the view header's buttons (app.css put it at the top, over them); CSS only.
 - **Linked mentions are rows.** "Linked mentions" is a plain section head with its count; each source note a 32 px row with its name in the text colour; each mention the sentence under it in text-2, aligned with the name, with no box (1.13.0 drew a bordered card per mention). Same in the side pane.
-- **Checkboxes are 16 px** (20 px on touch). A ticked task is a soft fill with the tick in text-2 and the words in text-3, struck through, not a solid paper square.
+- **Checkboxes are 16 px**, on touch too, with a 44 px tap area around the box on touch (a `::before` that takes no space, so nothing moves). A ticked task is a soft fill with the tick in text-2 and the words in text-3, struck through, not a solid paper square.
 - **The tab strip shows a note's icon and its name**; app.css hid a note's icon in the main strip.
 - Editor suggesters (links, tags) float on the small float with 32 px rows.
+- The last linked mention clears the status bar that floats over the note's foot.
 - Floating things open on QUICK (a 2 px rise and fade, no overshoot); none with reduced motion.
 
 ## [2.3.8] - 2026-12-04

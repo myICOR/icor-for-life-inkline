@@ -266,7 +266,26 @@ body:not(.is-phone) .notice-container {
 @media (hover: hover) {
   .notice .notice-cta:hover { color: var(--ik-text); text-decoration-color: var(--ik-text-3); }
 }
-.is-mobile .notice { min-height: var(--ik-touch); }
+/* On a phone the toast sits above the bottom bar, the width of the screen
+   less its margins, the way the quiet toast sits at the foot of the
+   window: never over the view header's buttons (app.css puts it at the
+   top, over the sidebar, edit and more buttons). CSS only; Obsidian still
+   creates and removes the notices. */
+body.is-phone .notice-container {
+  top: auto;
+  bottom: calc(var(--navbar-height, 48px) + var(--navbar-bottom-offset, 12px) + 12px);
+  margin: 0 auto;
+  flex-direction: column;
+}
+body.is-phone .notice {
+  min-height: var(--ik-touch);
+  padding: 12px 14px;
+  border: 0;
+  box-shadow: var(--ik-float-sm);
+  font-size: var(--ik-t-ui);
+  font-weight: 400;
+}
+body.is-mobile:not(.is-phone) .notice { min-height: var(--ik-touch); }
 
 /* ---------- linked mentions as rows ------------------------------------- */
 /* The note's own backlinks and the side pane: "Linked mentions" is a plain
@@ -344,14 +363,25 @@ body:not(.is-phone) .notice-container {
 .is-mobile .backlink-pane .search-result-file-title,
 .is-mobile .embedded-backlinks .search-result-file-title { min-height: var(--ik-touch); }
 
-/* ---------- checkboxes: 16 px, a quieter tick --------------------------- */
+/* ---------- checkboxes: 16 px, a quieter tick, 44 px to tap --------------------------- */
 /* a task in a note: a 16 px box with a hairline; ticked, it is a soft fill
    with the tick in text-2 and the words in text-3, struck through. Not the
    solid paper square (2.0.0): a done task steps back. Settings keep theirs. */
 body.theme-dark,
 body.theme-light { --checkbox-size: 16px; }
-body.is-mobile.theme-dark,
-body.is-mobile.theme-light { --checkbox-size: 20px; }
+/* touch: the same 16 px box, with a 44 px tap area around it (a ::before
+   that takes no space, so nothing moves) */
+body.is-mobile .task-list-item-checkbox { position: relative; overflow: visible; }
+body.is-mobile .task-list-item-checkbox::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--ik-touch);
+  height: var(--ik-touch);
+  transform: translate(-50%, -50%);
+  border-radius: var(--ik-r-xs);
+}
 .markdown-rendered,
 .markdown-source-view {
   --checkbox-color: var(--ik-fill-2);
