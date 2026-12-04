@@ -8,6 +8,24 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [2.4.0] - 2026-12-04
+
+INKLINERL: the dense app layer, learned from Linear (Tom, 4 Dec 2026, after the mockups: "update all the plugins and theme ... with this final design"; ICOR-59; inkline-design DESIGN.md §51). New file `src/88-inklinerl.css`. No new colour, and none of it uses the marker.
+
+### Added
+- Tokens `--ik-row-dense` (32 px), `--ik-nav-h` (30 px), `--ik-r-xs` (6 px), `--ik-r-md` (12 px), `--ik-touch` (44 px) and `--ik-float-sm`, the small float for menus, suggesters and notices (paper at half strength). The command bar and dialogs keep `--ik-float`.
+- `test/inklinerl.test.mjs` measures every surface below in both rooms, alone and behind Obsidian's app.css; it fails on 2.3.8.
+
+### Changed
+- **Menus and submenus are tools, not cards.** A 4 px inset, the 12 px corner and the small float; 32 px items with a 16 px icon in text-2, the label in the text colour, the selected item a fill; the submenu's chevron small and faint at the end of the row; a group rule with 4 px of air. Delete stays last, with its icon, in the text colour: red is for something that broke. A `<kbd>` a plugin puts in a menu item is drawn as a bare key on the right (ICOR for Life - Interface adds the keys). 44 px items on touch.
+- **The command palette and quick switcher.** A 52 px search line with the glass in text-3; 32 px rows (the palette's rows were 56 px); the plugin a command comes from is meta after its name ("New object  ICOR Objects") instead of "ICOR Objects: New object"; keys in a row are bare; an alias row is one line, its file as meta that gives way first. The foot keeps 2.3.8's quiet hints. Groups (Recent, Commands, Notes) and type glyphs need code and come with ICOR for Life - Interface. 44 px rows on touch.
+- **Notices are quiet toasts.** Bottom right above the status bar, at most 360 px, on the raised surface with the small float, one line; an action (Undo) in the text colour, underlined, never orange. On a phone Obsidian still places them.
+- **Linked mentions are rows.** "Linked mentions" is a plain section head with its count; each source note a 32 px row with its name in the text colour; each mention the sentence under it in text-2, aligned with the name, with no box (1.13.0 drew a bordered card per mention). Same in the side pane.
+- **Checkboxes are 16 px** (20 px on touch). A ticked task is a soft fill with the tick in text-2 and the words in text-3, struck through, not a solid paper square.
+- **The tab strip shows a note's icon and its name**; app.css hid a note's icon in the main strip.
+- Editor suggesters (links, tags) float on the small float with 32 px rows.
+- Floating things open on QUICK (a 2 px rise and fade, no overshoot); none with reduced motion.
+
 ## [2.3.8] - 2026-12-04
 
 ### Changed
