@@ -409,3 +409,11 @@ body .workspace .mod-root .workspace-tab-header[data-type=empty] .workspace-tab-
   body:not(.is-mobile) .suggestion-container,
   .notice { animation: none; }
 }
+
+/* 2.10.1 (flow qualification X2, 5 Dec 2026): the daily note's week strip (ICOR Objects' .ico-day-strip) never wraps in the
+   middle of the week. The seven days and the arrows stay on one line; a column too narrow for them scrolls sideways
+   (no bar shown) instead of putting "Sun 6" on a line of its own. */
+.ico-day-head .ico-day-strip { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+.ico-day-head .ico-day-strip::-webkit-scrollbar { display: none; }
+.ico-day-head .ico-day-strip > *, .ico-day-head .ico-day-strip__group > * { flex: none; }
+.ico-day-head .ico-day-strip__day, .ico-day-head .ico-day-strip__day > * { white-space: nowrap; }
