@@ -45,7 +45,7 @@
    with 4 px of air. Obsidian groups its file menu by verb already (open,
    action, copy, view, system, danger). */
 body:not(.is-mobile) .menu {
-  padding: 4px;
+  padding: var(--size-4-1, 4px);
   border-radius: var(--ik-r-md);
   background: var(--ik-float-bg);
   box-shadow: var(--ik-float-sm);
@@ -54,7 +54,7 @@ body:not(.is-mobile) .menu {
 .menu .menu-item {
   min-height: var(--ik-row-dense);
   gap: 10px;
-  padding: 0 8px;
+  padding: 0 var(--size-4-2, 8px);
   border-radius: var(--ik-r-xs);
   font-size: var(--ik-t-ui);
   color: var(--ik-text);
@@ -74,14 +74,14 @@ body:not(.is-mobile) .menu {
 .menu .menu-item .menu-item-icon.mod-submenu {
   --icon-size: 14px;
   margin-inline-start: auto;
-  padding-inline-start: 16px;
+  padding-inline-start: var(--size-4-4, 16px);
   color: var(--ik-text-3);
 }
-.menu .menu-separator { margin: 4px 6px; border-color: var(--ik-border); }
+.menu .menu-separator { margin: var(--size-4-1, 4px) var(--size-2-3, 6px); border-color: var(--ik-border); }
 /* a group label inside a menu (plugins use .is-label) */
 .menu .menu-item.is-label {
   min-height: 24px;
-  padding: 6px 8px 2px;
+  padding: var(--size-2-3, 6px) var(--size-4-2, 8px) var(--size-2-1, 2px);
   font-size: var(--ik-t-meta);
   font-weight: 500;
   color: var(--ik-text-3);
@@ -101,7 +101,7 @@ body:not(.is-mobile) .menu {
   min-width: 0;
   height: auto;
   margin-inline-start: auto;
-  padding: 0 0 0 16px;
+  padding: 0 0 0 var(--size-4-4, 16px);
   background: none;
   box-shadow: none;
   color: var(--ik-text-3);
@@ -137,7 +137,7 @@ body:not(.is-mobile) .menu {
   font-weight: 500;
   border-bottom-color: var(--ik-border);
 }
-.prompt .prompt-results { padding: 4px; }
+.prompt .prompt-results { padding: var(--size-4-1, 4px); }
 .prompt .suggestion-item,
 .prompt .suggestion-item.mod-complex {
   min-height: var(--ik-row-dense);
@@ -153,7 +153,7 @@ body:not(.is-mobile) .menu {
   display: flex;
   flex-direction: row;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--size-4-2, 8px);
   min-width: 0;
   overflow: hidden;
 }
@@ -184,7 +184,7 @@ body:not(.is-mobile) .menu {
 .prompt .suggestion-item .suggestion-title:has(> .suggestion-prefix) {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--size-4-2, 8px);
 }
 /* the plugin a command comes from is meta after its name ("New object
    Objects"), never "ICOR Objects: New object" (Obsidian 1.13 and later
@@ -239,11 +239,11 @@ body:not(.is-phone) .notice-container {
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 12px;
-  min-height: 44px;
+  gap: var(--size-4-1, 4px) var(--size-4-3, 12px);
+  min-height: var(--ik-touch, 44px);
   max-width: min(360px, calc(100vw - 32px));
-  margin-bottom: 8px;
-  padding: 12px 14px;
+  margin-bottom: var(--size-4-2, 8px);
+  padding: var(--size-4-3, 12px) 14px;
   border-radius: var(--ik-r-md);
   background: var(--ik-surface-2);
   color: var(--ik-text);
@@ -254,7 +254,7 @@ body:not(.is-phone) .notice-container {
 }
 .notice > .notice-message { flex: 1 1 auto; min-width: 0; }
 .notice progress { flex-basis: 100%; }
-.notice .notice-button-container { column-gap: 8px; }
+.notice .notice-button-container { column-gap: var(--size-4-2, 8px); }
 .notice .notice-cta,
 .notice a,
 .notice button:not(.clickable-icon) {
@@ -279,7 +279,7 @@ body.is-phone .notice-container {
 }
 body.is-phone .notice {
   min-height: var(--ik-touch);
-  padding: 12px 14px;
+  padding: var(--size-4-3, 12px) 14px;
   border: 0;
   box-shadow: var(--ik-float-sm);
   font-size: var(--ik-t-ui);
@@ -334,7 +334,7 @@ body.is-mobile:not(.is-phone) .notice { min-height: var(--ik-touch); }
 }
 .backlink-pane .search-result-file-matches,
 .embedded-backlinks .search-result-file-matches {
-  margin: 0 0 6px;
+  margin: 0 0 var(--size-2-3, 6px);
   padding: 0;
   border: 0;
   background: transparent;
@@ -343,7 +343,7 @@ body.is-mobile:not(.is-phone) .notice { min-height: var(--ik-touch); }
 .backlink-pane .search-result-file-match,
 .embedded-backlinks .search-result-file-match {
   margin: 0;
-  padding: 2px 10px 4px var(--ikl-mention-indent, 48px);
+  padding: var(--size-2-1, 2px) 10px var(--size-4-1, 4px) var(--ikl-mention-indent, 48px);
   border: 0;
   border-radius: var(--ik-r-xs);
   background: transparent;
@@ -359,7 +359,7 @@ body.is-mobile:not(.is-phone) .notice { min-height: var(--ik-touch); }
   color: var(--ik-text);
 }
 /* the last mention clears the status bar that floats over the note's foot */
-.embedded-backlinks { padding-bottom: 32px; }
+.embedded-backlinks { padding-bottom: var(--size-4-8, 32px); }
 .is-mobile .backlink-pane .search-result-file-title,
 .is-mobile .embedded-backlinks .search-result-file-title { min-height: var(--ik-touch); }
 

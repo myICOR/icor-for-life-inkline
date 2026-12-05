@@ -385,6 +385,11 @@ body {
   --ik-place-output: #fd9cff;
   --ik-place-refine: #f9c07a;
   --ik-place-teams: #bba6ff;
+  /* meaning colours (INKLINE tokens.css): done is green, caution is a word */
+  --ik-positive: #5bb46f;
+  --ik-positive-text: #7fc88d;
+  --ik-caution-text: #eec566;
+  --ik-touch: 44px;
 
   /* Obsidian accent (hsl of #FF5A2D) */
   --accent-h: 13;
@@ -486,6 +491,10 @@ body {
   --ik-place-output: #a0259f;
   --ik-place-refine: #9a5a06;
   --ik-place-teams: #5b3ac0;
+  --ik-positive: #2f8a55;
+  --ik-positive-text: #1f6b3f;
+  --ik-caution-text: #7a5300;
+  --ik-touch: 44px;
 
   /* Obsidian accent (hsl of #FF5A2D: one marker in both rooms, 2.0.0) */
   --accent-h: 13;
@@ -526,6 +535,17 @@ body {
 
 .theme-dark,
 .theme-light {
+  /* the work states (INKLINE tokens.css §51, 2.6.0): the shape says the
+     state, only done has a colour; overdue is a word in the caution text */
+  --ik-state-captured: var(--ik-text-2);
+  --ik-state-open: var(--ik-text-2);
+  --ik-state-started: var(--ik-text);
+  --ik-state-done: var(--ik-positive);
+  --ik-state-done-text: var(--ik-positive-text);
+  --ik-state-logged: var(--ik-text-3);
+  --ik-state-paused: var(--ik-text-3);
+  --ik-state-dropped: var(--ik-text-3);
+  --ik-state-overdue-text: var(--ik-caution-text);
   /* surfaces */
   --background-primary: var(--ink);
   --background-primary-alt: var(--ink-2);
@@ -1029,7 +1049,7 @@ body {
   font-family: var(--ink-font-display);
   letter-spacing: -0.022em;
   position: relative;
-  padding-bottom: 6px;
+  padding-bottom: var(--size-2-3, 6px);
 }
 /* the marker stroke under every note's title is gone (2.0.0): the marker marks
    the one action, and a title is a name, not a headline */
@@ -1306,11 +1326,11 @@ strong, b, .cm-strong { font-weight: 640; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--size-4-2, 8px);
   max-width: 260px;
   padding: 7px 10px;
   border: 1px solid var(--ik-border-2);
-  border-radius: 8px;
+  border-radius: var(--ik-r-row, 8px);
   background: var(--ink-overlay);
   color: var(--ink-paper);
   box-shadow: none;
@@ -1343,7 +1363,7 @@ strong, b, .cm-strong { font-weight: 640; }
   min-width: 18px;
   padding: 0 5px;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--ik-r-key, 5px);
   background: transparent;
   color: inherit;
   opacity: 0.75;
@@ -1556,9 +1576,9 @@ body.inkline-no-hand {
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header-container-inner {
   align-self: stretch;
   align-items: center;
-  gap: 2px;
+  gap: var(--size-2-1, 2px);
   min-width: 0;
-  margin: 0 6px;
+  margin: 0 var(--size-2-3, 6px);
   padding: 0;
   overflow-x: auto;
   overflow-y: hidden;
@@ -1591,7 +1611,7 @@ body.inkline-no-hand {
 }
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner {
   height: 100%;
-  gap: 6px;
+  gap: var(--size-2-3, 6px);
   padding: 0 5px 0 10px;
   border: 0;
   border-radius: inherit;
@@ -1656,7 +1676,7 @@ body .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-heade
 
 /* "+" and the tab list: quiet icon buttons */
 .workspace .mod-root .workspace-tab-header-new-tab,
-.workspace .mod-root .workspace-tab-header-tab-list { align-self: center; padding: 0; margin-inline: 2px; }
+.workspace .mod-root .workspace-tab-header-tab-list { align-self: center; padding: 0; margin-inline: var(--size-2-1, 2px); }
 .workspace .mod-root .workspace-tab-header-new-tab .clickable-icon,
 .workspace .mod-root .workspace-tab-header-tab-list .clickable-icon {
   --icon-size: 16px;
@@ -2009,7 +2029,7 @@ select.dropdown:hover, select.dropdown:focus, select.dropdown:focus-visible {
   place-items: center;
   min-width: 16px;
   height: 16px;
-  padding: 0 4px;
+  padding: 0 var(--size-4-1, 4px);
   border-radius: var(--ik-r-key);
   font: 500 11px/1 var(--ink-font-label);
   letter-spacing: 0;
@@ -2060,7 +2080,7 @@ select.dropdown:hover, select.dropdown:focus, select.dropdown:focus-visible {
   border: 0;
   border-radius: var(--ink-radius-standard);
   box-shadow: var(--ik-float);
-  padding: 6px;
+  padding: var(--size-2-3, 6px);
 }
 .menu-item { border-radius: var(--ink-radius-subtle); min-height: var(--ik-row-menu); font-size: var(--ik-t-ui); transition: background-color var(--ik-quick); }
 .menu-item:hover:not(.is-disabled) { background: var(--ik-fill); color: var(--ink-paper); }
@@ -2116,14 +2136,14 @@ body {
   border-left: 1px solid var(--ink-hairline-subtle);
   border-right: 1px solid var(--ink-hairline-subtle);
   border-bottom: 1px solid var(--ink-hairline-subtle);
-  padding: 12px 16px;
+  padding: var(--size-4-3, 12px) var(--size-4-4, 16px);
 }
 .vertical-tab-content .setting-item-heading:not(.setting-group *) {
   background: color-mix(in srgb, var(--ink-paper) 5.5%, transparent);
   border-top: 1px solid var(--ink-hairline-subtle);
   border-radius: var(--ink-radius-subtle) var(--ink-radius-subtle) 0 0;
   margin-top: 28px;
-  padding: 9px 16px;
+  padding: 9px var(--size-4-4, 16px);
 }
 .vertical-tab-content .setting-item-heading:not(.setting-group *):first-child { margin-top: 0; }
 /* section bottom: the last row before the next heading (or the pane end).
@@ -2149,7 +2169,7 @@ body {
    the card. The settings window (.mod-settings) keeps its own rules above. */
 .modal:not(.mod-settings) .setting-item:not(.setting-item-heading):not(.setting-group *) {
   margin: 0;
-  padding: 12px 16px;
+  padding: var(--size-4-3, 12px) var(--size-4-4, 16px);
   background: color-mix(in srgb, var(--ink-paper) 2.5%, transparent);
   border: 1px solid var(--ink-hairline-subtle);
   border-top: 0;
@@ -2158,7 +2178,7 @@ body {
 /* the run's top: the first row, or the first after something that is not a row */
 .modal:not(.mod-settings) .setting-item:not(.setting-item-heading):not(.setting-group *):first-child,
 .modal:not(.mod-settings) :not(.setting-item) + .setting-item:not(.setting-item-heading):not(.setting-group *) {
-  padding-top: 12px;
+  padding-top: var(--size-4-3, 12px);
   border-top: 1px solid var(--ink-hairline-subtle);
   border-top-left-radius: var(--ink-radius-subtle);
   border-top-right-radius: var(--ink-radius-subtle);
@@ -2166,12 +2186,12 @@ body {
 /* the run's bottom: the last row, or the last before something that is not a row */
 .modal:not(.mod-settings) .setting-item:not(.setting-item-heading):not(.setting-group *):last-child,
 .modal:not(.mod-settings) .setting-item:not(.setting-item-heading):not(.setting-group *):has(+ :not(.setting-item)) {
-  padding-bottom: 12px;
+  padding-bottom: var(--size-4-3, 12px);
   border-bottom-left-radius: var(--ink-radius-subtle);
   border-bottom-right-radius: var(--ink-radius-subtle);
 }
-.modal:not(.mod-settings) .modal-content > p.setting-item-description { margin: 0 0 12px; }
-.modal:not(.mod-settings) .modal-button-container { margin-top: 16px; }
+.modal:not(.mod-settings) .modal-content > p.setting-item-description { margin: 0 0 var(--size-4-3, 12px); }
+.modal:not(.mod-settings) .modal-button-container { margin-top: var(--size-4-4, 16px); }
 .vertical-tab-nav-item { border-radius: var(--ink-radius-subtle); color: var(--ink-paper-dim); position: relative; }
 .vertical-tab-nav-item.is-active { background: var(--ik-fill-2); color: var(--ink-paper); }
 .vertical-tab-header { background: var(--ink-deep); border-right: 1px solid var(--ink-hairline-subtle); }
@@ -2395,9 +2415,9 @@ li.is-collapsed .list-bullet::after,
 /* the header: one row you open and close anywhere on it (ICOR for Life - Interface forwards the click), the row
    corner and the quiet wash on hover so it reads as a control, no ring after a click; the ring is for the keyboard only */
 .metadata-properties-heading {
-  display: flex; align-items: center; gap: 6px;
+  display: flex; align-items: center; gap: var(--size-2-3, 6px);
   width: 100%; box-sizing: border-box;
-  margin: 0 0 2px; padding: 4px 8px 4px 4px;
+  margin: 0 0 var(--size-2-1, 2px); padding: var(--size-4-1, 4px) var(--size-4-2, 8px) var(--size-4-1, 4px) var(--size-4-1, 4px);
   border-radius: var(--ik-r-row);
   cursor: var(--cursor, pointer);
   transition: background-color var(--ik-quick), color var(--ik-quick);
@@ -2487,8 +2507,8 @@ body .metadata-container.metadata-container.is-collapsed > .metadata-properties-
   line-height: 1;
   white-space: nowrap;
   /* app default leaves the label touching the pill edge; give the text room */
-  padding-left: 8px;
-  padding-right: 8px;
+  padding-left: var(--size-4-2, 8px);
+  padding-right: var(--size-4-2, 8px);
   padding-top: 0;
   padding-bottom: 0;
   transition: background-color 120ms var(--ink-ease-draw), border-color 120ms var(--ink-ease-draw);
@@ -2521,7 +2541,7 @@ body .metadata-container.metadata-container.is-collapsed > .metadata-properties-
   bottom: 0;
   display: flex;
   align-items: center;
-  padding: 0 6px 0 12px;
+  padding: 0 var(--size-2-3, 6px) 0 var(--size-4-3, 12px);
   margin: 0;
   border-radius: 0 var(--ik-r-chip) var(--ik-r-chip) 0;
   background: linear-gradient(to right, transparent, var(--background-primary) 45%);
@@ -2542,7 +2562,7 @@ body .metadata-container.metadata-container.is-collapsed > .metadata-properties-
   font-family: var(--ink-font-body);
 }
 .metadata-input-longtext, .metadata-input-text { color: var(--ink-paper); }
-.metadata-input.mod-date, .metadata-input.mod-datetime, .metadata-input-number { font-family: var(--ink-font-label); font-size: 12px; }
+.metadata-input.mod-date, .metadata-input.mod-datetime, .metadata-input-number { font-family: var(--ink-font-label); font-size: var(--ik-t-meta, 12px); }
 
 /* outline, backlinks, graph controls */
 .outline .tree-item-inner { color: var(--ink-paper-dim); }
@@ -2795,7 +2815,7 @@ body { --font-mermaid: var(--ink-font-body); }
 .theme-dark .mermaid > svg { filter: none; }
 
 .mermaid {
-  margin: 8px 0;
+  margin: var(--size-4-2, 8px) 0;
   display: flex;
   justify-content: center; /* Tom 2026-08-28: diagrams center in the note */
 }

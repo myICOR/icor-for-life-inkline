@@ -74,7 +74,7 @@ body {
   content: '';
   display: block;
   aspect-ratio: 4 / 1;
-  margin: 12px var(--icor-header-inset) 4px;
+  margin: var(--size-4-3, 12px) var(--icor-header-inset) var(--size-4-1, 4px);
   background: center / contain no-repeat var(--icor-banner);
 }
 
@@ -90,7 +90,7 @@ body {
 a.micor-banner {
   display: block;
   aspect-ratio: 4 / 1;
-  margin: 12px var(--icor-header-inset) 4px;
+  margin: var(--size-4-3, 12px) var(--icor-header-inset) var(--size-4-1, 4px);
   background: center / contain no-repeat var(--icor-banner);
   border-radius: var(--ink-radius-subtle, 4px);
   cursor: pointer;

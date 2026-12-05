@@ -106,12 +106,12 @@ button:not(.clickable-icon):not(:where([data-ink-plugin], [data-ink-plugin] *)) 
   padding-inline: 18px;
   font-size: 17px;
 }
-.prompt-results { padding: 6px; }
+.prompt-results { padding: var(--size-2-3, 6px); }
 .prompt .suggestion-item {
   min-height: var(--ik-row);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--size-4-3, 12px);
   border-radius: var(--ik-r-row);
   font-size: var(--ik-t-ui);
   transition: background-color var(--ik-quick);
@@ -124,9 +124,9 @@ button:not(.clickable-icon):not(:where([data-ink-plugin], [data-ink-plugin] *)) 
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  gap: 12px;
+  gap: var(--size-4-3, 12px);
   min-height: 28px;
-  padding: 0 12px;
+  padding: 0 var(--size-4-3, 12px);
   font-size: 11px;
   line-height: 18px;
   color: var(--ik-text-3);
@@ -147,7 +147,7 @@ button:not(.clickable-icon):not(:where([data-ink-plugin], [data-ink-plugin] *)) 
 }
 .notice {
   min-height: 40px;
-  padding: 10px 16px;
+  padding: 10px var(--size-4-4, 16px);
   max-width: min(520px, calc(100vw - 32px));
 }
 /* On a phone Obsidian places the notices itself (top, full width, left 0,

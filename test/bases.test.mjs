@@ -111,8 +111,11 @@ test('no marker and no raw colour in the Bases layer; done is the one state with
   const code = src.replace(/\/\*[\s\S]*?\*\//g, '');
   assert.doesNotMatch(code, /--ik-marker|#ff5a2d/i);
   const hex = code.match(/#[0-9a-f]{3,8}\b/gi) || [];
-  assert.deepEqual([...new Set(hex.map((h) => h.toLowerCase()))].sort(), ['#2f8a55', '#5bb46f'], 'only the done greens, as fallbacks for --ik-positive');
-  assert.match(code, /--ik-state-done: var\(--ik-positive/);
+  assert.deepEqual(hex, [], 'no raw colour: the work states are tokens of the rooms (10-theme.css, 2.6.0)');
+  const rooms = readFileSync(new URL('../src/10-theme.css', import.meta.url), 'utf8');
+  assert.match(rooms, /--ik-state-done: var\(--ik-positive\)/);
+  assert.match(rooms, /--ik-positive: #5bb46f/);
+  assert.match(rooms, /--ik-positive: #2f8a55/);
 });
 
 for (const host of [null, ...hostBuilds()]) {

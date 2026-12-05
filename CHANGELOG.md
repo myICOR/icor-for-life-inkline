@@ -8,6 +8,14 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [2.6.0] - 2026-12-05
+
+### One segmented control, the work states for every view, common tokens (ICOR-70)
+
+- **The plugin kit 2.2.0: the INKLINERL segmented control.** `.ik-seg` is a hairline track with the chosen segment a flat soft fill (`--ik-fill-2`), no raised shadow (rule 18), 32 px under a mouse and 44 px on touch; `.ik-seg__icon`, `__label`, `__count`, icon-only segments (`.ik-seg--icons`, `.ik-seg__opt--icon`), `--sm` (28 px), `--fill` and `--scroll`. Older markup (aria-pressed, .is-sel, aria-current) draws the same. The ICOR kit 1.8.0's `segmentedControl()` draws the markup in every plugin.
+- **The work states for every view**: `--ik-state-*` (captured, open, started, done, done-text, logged, paused, dropped, overdue-text), `--ik-positive`, `--ik-positive-text` and `--ik-caution-text` are room tokens now (they lived only in the Bases layer); `.ik-status--*` colours each glyph from them.
+- **Common tokens**: spacing on Obsidian's 4 px scale (`--size-*`), type on the `--ik-t-*` scale, radii on the `--ik-r-*` steps and 44 px touch sizes (`--ik-touch`), each with its old value as the fallback. Nothing moves on screen.
+
 ## [2.5.0] - 2026-12-05
 
 Bases in the INKLINERL look (ICOR-69, from the research "INKLINERL for Bases"; Tom, 5 Dec 2026: Bases are in the main navigation now, so they read like the rest of the app). New file `src/87-bases.css`, on Obsidian 1.15's own Bases variables first and its class names only where no variable exists. No new colour, no marker; done is the one state with a colour (`--ik-state-done`, the INKLINE green). The values (a status as glyph and word, dates in words, names without a type suffix, "13 goals · 2 overdue") are ICOR Objects' part, not this file's.

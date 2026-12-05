@@ -128,7 +128,7 @@
      (run-3 review #9): the tint is capped at 6%, so the edge and the icon
      carry the stage and the row stays calm. */
   background: linear-gradient(90deg, color-mix(in srgb, var(--room-tone) 6%, transparent), transparent 55%);
-  margin-bottom: 2px;
+  margin-bottom: var(--size-2-1, 2px);
 }
 .nav-folder-title:is([data-icor-kind="room"], :not([data-icor-kind])[data-path="00 Daily Notes"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="01 Daily Notes"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="02 My Life"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="03 My Life"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="03 Journal"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="02 Journal"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="04 Notes"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="05 Contacts"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="06 Sources"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="10 Files"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="11 Databases"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="07 Planner"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="08 Workbench"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="09 AI"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="01 Inbox"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="00 Inbox"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="02 Inner World"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="03 Outer World"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="04 Assets"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="05 Databases"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="06 Planner"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="00 Daily Scratchpad"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="02 Planner"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="04 Inner World"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="05 Assets"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="06 Outer World"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="07 Databases"]:not([data-path*="/"])):hover {
   /* hover is the ordinary row wash; the stage tint under it stays at 6% */
@@ -209,7 +209,7 @@
   width: 14px;
   height: 14px;
   flex: 0 0 14px;
-  margin-right: 6px;
+  margin-right: var(--size-2-3, 6px);
   background-color: var(--room-tone);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;

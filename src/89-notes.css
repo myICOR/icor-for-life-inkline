@@ -35,11 +35,11 @@
   padding-bottom: 0 !important;
 }
 .markdown-source-view.mod-cm6 .cm-sizer > .embedded-backlinks {
-  margin-top: 32px;
+  margin-top: var(--size-4-8, 32px);
 }
 /* reading view: the mentions sit in the sizer's footer, 48 px down */
 .markdown-preview-view .markdown-preview-sizer > .mod-footer > .embedded-backlinks {
-  margin-top: 32px;
+  margin-top: var(--size-4-8, 32px);
 }
 
 /* ---------- the section head --------------------------------------------- */
@@ -48,19 +48,19 @@
    between two notes, so a note and its sentences read as one group. */
 .embedded-backlinks .backlink-pane > .tree-item-self:first-child,
 .backlink-pane > .tree-item-self:first-child {
-  margin-bottom: 8px;
+  margin-bottom: var(--size-4-2, 8px);
 }
 .backlink-pane .search-result-file-matches,
 .embedded-backlinks .search-result-file-matches {
-  margin: 8px 0 0;
+  margin: var(--size-4-2, 8px) 0 0;
 }
 .backlink-pane .search-results-children > .tree-item.search-result + .tree-item.search-result,
 .embedded-backlinks .search-results-children > .tree-item.search-result + .tree-item.search-result {
-  margin-top: 12px;
+  margin-top: var(--size-4-3, 12px);
 }
 .backlink-pane .search-result-file-match + .search-result-file-match,
 .embedded-backlinks .search-result-file-match + .search-result-file-match {
-  margin-top: 8px;
+  margin-top: var(--size-4-2, 8px);
 }
 .embedded-backlinks .backlink-pane > .tree-item-self > .tree-item-inner {
   font-size: var(--ik-t-section);
@@ -96,8 +96,8 @@
    accessible name stays Obsidian's ("Unlinked mentions"). */
 .backlink-pane > .tree-item-self.is-collapsed:nth-child(3) {
   min-height: var(--ik-row-dense);
-  margin-top: 8px;
-  padding-left: 8px;
+  margin-top: var(--size-4-2, 8px);
+  padding-left: var(--size-4-2, 8px);
   border-radius: var(--ik-r-xs);
   color: var(--ik-text-2);
 }
@@ -116,7 +116,7 @@
   content: "";
   width: 13px;
   height: 13px;
-  margin-right: 8px;
+  margin-right: var(--size-4-2, 8px);
   background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
@@ -184,7 +184,7 @@ body .ico-day-pill:hover .ico-day-pill__text {
    (Tom, 5 Dec: too tight): 12 px, on the spacing scale. */
 .markdown-source-view .ico-type-badge-row,
 .markdown-reading-view .ico-type-badge-row {
-  margin-bottom: 12px;
+  margin-bottom: var(--size-4-3, 12px);
 }
 
 /* ---------- inline code: room inside the chip ---------------------------- */
@@ -194,7 +194,7 @@ body .ico-day-pill:hover .ico-day-pill__text {
    6 px corner, and each piece of a broken chip keeps its own padding. */
 .markdown-rendered code:not(pre code),
 .cm-s-obsidian .cm-inline-code:not(.cm-formatting) {
-  padding: 1px 6px;
+  padding: 1px var(--size-2-3, 6px);
   border-radius: var(--ik-r-xs);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -208,8 +208,8 @@ body .ico-day-pill:hover .ico-day-pill__text {
 .backlink-pane .search-result-file-title,
 .embedded-backlinks .search-result-file-title {
   align-items: flex-start;
-  padding-top: 6px;
-  padding-bottom: 6px;
+  padding-top: var(--size-2-3, 6px);
+  padding-bottom: var(--size-2-3, 6px);
 }
 .backlink-pane .search-result-file-title > .tree-item-inner,
 .embedded-backlinks .search-result-file-title > .tree-item-inner {
@@ -225,13 +225,13 @@ body .ico-day-pill:hover .ico-day-pill__text {
 }
 .is-mobile .backlink-pane .search-result-file-title,
 .is-mobile .embedded-backlinks .search-result-file-title {
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: var(--size-4-3, 12px);
+  padding-bottom: var(--size-4-3, 12px);
 }
 .menu .menu-item {
   align-items: flex-start;
-  padding-top: 6px;
-  padding-bottom: 6px;
+  padding-top: var(--size-2-3, 6px);
+  padding-bottom: var(--size-2-3, 6px);
 }
 .menu .menu-item .menu-item-title {
   line-height: 20px;
@@ -244,11 +244,11 @@ body .ico-day-pill:hover .ico-day-pill__text {
 /* a key on the right sits on the first line too (a 16 px cap in a 20 px line) */
 .menu .menu-item > kbd {
   align-self: flex-start;
-  margin-top: 2px;
+  margin-top: var(--size-2-1, 2px);
 }
 body.is-mobile .menu .menu-item {
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: var(--size-4-3, 12px);
+  padding-bottom: var(--size-4-3, 12px);
 }
 
 /* ---------- one header height across the window -------------------------- */
@@ -277,5 +277,5 @@ body.is-mobile .menu .menu-item {
 }
 /* its search field, when shown, sits under the buttons with 8 px below it */
 .workspace-split:not(.mod-root) .workspace-leaf-content .nav-header:has(> .search-input-container:not([style*="display: none"])) {
-  padding-bottom: 8px;
+  padding-bottom: var(--size-4-2, 8px);
 }

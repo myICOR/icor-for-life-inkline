@@ -55,7 +55,7 @@ body {
   border: 1px solid var(--ink-glass-edge);
   border-radius: var(--ink-radius-glass);
   box-shadow: var(--ink-depth);
-  padding: 4px 14px;
+  padding: var(--size-4-1, 4px) 14px;
 }
 /* the properties block (2.3.5): open in a note, at most a card, with a card's 14 px corner (the glass radius made a
    capsule of the folded row) and room for the chevron inside it. Folded, the header row alone, never a box: the
@@ -67,7 +67,7 @@ body {
   border: 1px solid var(--ink-glass-edge);
   border-radius: var(--ik-r-card);
   box-shadow: var(--ink-depth);
-  padding: 6px 8px 8px;
+  padding: var(--size-2-3, 6px) var(--size-4-2, 8px) var(--size-4-2, 8px);
 }
 .markdown-source-view .metadata-container:focus-within,
 .markdown-preview-view .metadata-container:focus-within { box-shadow: var(--ink-depth); }
@@ -110,7 +110,7 @@ body {
 }
 .menu,
 .suggestion-container {
-  border-radius: 14px;
+  border-radius: var(--ik-r-card, 14px);
 }
 
 /* ---- the side menu: a hairline edge the light shines through ---- */

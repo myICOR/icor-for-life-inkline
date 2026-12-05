@@ -518,6 +518,11 @@ body {
   --ik-place-output: #fd9cff;
   --ik-place-refine: #f9c07a;
   --ik-place-teams: #bba6ff;
+  /* meaning colours (INKLINE tokens.css): done is green, caution is a word */
+  --ik-positive: #5bb46f;
+  --ik-positive-text: #7fc88d;
+  --ik-caution-text: #eec566;
+  --ik-touch: 44px;
 
   /* Obsidian accent (hsl of #FF5A2D) */
   --accent-h: 13;
@@ -619,6 +624,10 @@ body {
   --ik-place-output: #a0259f;
   --ik-place-refine: #9a5a06;
   --ik-place-teams: #5b3ac0;
+  --ik-positive: #2f8a55;
+  --ik-positive-text: #1f6b3f;
+  --ik-caution-text: #7a5300;
+  --ik-touch: 44px;
 
   /* Obsidian accent (hsl of #FF5A2D: one marker in both rooms, 2.0.0) */
   --accent-h: 13;
@@ -659,6 +668,17 @@ body {
 
 .theme-dark,
 .theme-light {
+  /* the work states (INKLINE tokens.css §51, 2.6.0): the shape says the
+     state, only done has a colour; overdue is a word in the caution text */
+  --ik-state-captured: var(--ik-text-2);
+  --ik-state-open: var(--ik-text-2);
+  --ik-state-started: var(--ik-text);
+  --ik-state-done: var(--ik-positive);
+  --ik-state-done-text: var(--ik-positive-text);
+  --ik-state-logged: var(--ik-text-3);
+  --ik-state-paused: var(--ik-text-3);
+  --ik-state-dropped: var(--ik-text-3);
+  --ik-state-overdue-text: var(--ik-caution-text);
   /* surfaces */
   --background-primary: var(--ink);
   --background-primary-alt: var(--ink-2);
@@ -1162,7 +1182,7 @@ body {
   font-family: var(--ink-font-display);
   letter-spacing: -0.022em;
   position: relative;
-  padding-bottom: 6px;
+  padding-bottom: var(--size-2-3, 6px);
 }
 /* the marker stroke under every note's title is gone (2.0.0): the marker marks
    the one action, and a title is a name, not a headline */
@@ -1439,11 +1459,11 @@ strong, b, .cm-strong { font-weight: 640; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--size-4-2, 8px);
   max-width: 260px;
   padding: 7px 10px;
   border: 1px solid var(--ik-border-2);
-  border-radius: 8px;
+  border-radius: var(--ik-r-row, 8px);
   background: var(--ink-overlay);
   color: var(--ink-paper);
   box-shadow: none;
@@ -1476,7 +1496,7 @@ strong, b, .cm-strong { font-weight: 640; }
   min-width: 18px;
   padding: 0 5px;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--ik-r-key, 5px);
   background: transparent;
   color: inherit;
   opacity: 0.75;
@@ -1689,9 +1709,9 @@ body.inkline-no-hand {
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header-container-inner {
   align-self: stretch;
   align-items: center;
-  gap: 2px;
+  gap: var(--size-2-1, 2px);
   min-width: 0;
-  margin: 0 6px;
+  margin: 0 var(--size-2-3, 6px);
   padding: 0;
   overflow-x: auto;
   overflow-y: hidden;
@@ -1724,7 +1744,7 @@ body.inkline-no-hand {
 }
 .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner {
   height: 100%;
-  gap: 6px;
+  gap: var(--size-2-3, 6px);
   padding: 0 5px 0 10px;
   border: 0;
   border-radius: inherit;
@@ -1789,7 +1809,7 @@ body .workspace .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-heade
 
 /* "+" and the tab list: quiet icon buttons */
 .workspace .mod-root .workspace-tab-header-new-tab,
-.workspace .mod-root .workspace-tab-header-tab-list { align-self: center; padding: 0; margin-inline: 2px; }
+.workspace .mod-root .workspace-tab-header-tab-list { align-self: center; padding: 0; margin-inline: var(--size-2-1, 2px); }
 .workspace .mod-root .workspace-tab-header-new-tab .clickable-icon,
 .workspace .mod-root .workspace-tab-header-tab-list .clickable-icon {
   --icon-size: 16px;
@@ -2142,7 +2162,7 @@ select.dropdown:hover, select.dropdown:focus, select.dropdown:focus-visible {
   place-items: center;
   min-width: 16px;
   height: 16px;
-  padding: 0 4px;
+  padding: 0 var(--size-4-1, 4px);
   border-radius: var(--ik-r-key);
   font: 500 11px/1 var(--ink-font-label);
   letter-spacing: 0;
@@ -2193,7 +2213,7 @@ select.dropdown:hover, select.dropdown:focus, select.dropdown:focus-visible {
   border: 0;
   border-radius: var(--ink-radius-standard);
   box-shadow: var(--ik-float);
-  padding: 6px;
+  padding: var(--size-2-3, 6px);
 }
 .menu-item { border-radius: var(--ink-radius-subtle); min-height: var(--ik-row-menu); font-size: var(--ik-t-ui); transition: background-color var(--ik-quick); }
 .menu-item:hover:not(.is-disabled) { background: var(--ik-fill); color: var(--ink-paper); }
@@ -2249,14 +2269,14 @@ body {
   border-left: 1px solid var(--ink-hairline-subtle);
   border-right: 1px solid var(--ink-hairline-subtle);
   border-bottom: 1px solid var(--ink-hairline-subtle);
-  padding: 12px 16px;
+  padding: var(--size-4-3, 12px) var(--size-4-4, 16px);
 }
 .vertical-tab-content .setting-item-heading:not(.setting-group *) {
   background: color-mix(in srgb, var(--ink-paper) 5.5%, transparent);
   border-top: 1px solid var(--ink-hairline-subtle);
   border-radius: var(--ink-radius-subtle) var(--ink-radius-subtle) 0 0;
   margin-top: 28px;
-  padding: 9px 16px;
+  padding: 9px var(--size-4-4, 16px);
 }
 .vertical-tab-content .setting-item-heading:not(.setting-group *):first-child { margin-top: 0; }
 /* section bottom: the last row before the next heading (or the pane end).
@@ -2282,7 +2302,7 @@ body {
    the card. The settings window (.mod-settings) keeps its own rules above. */
 .modal:not(.mod-settings) .setting-item:not(.setting-item-heading):not(.setting-group *) {
   margin: 0;
-  padding: 12px 16px;
+  padding: var(--size-4-3, 12px) var(--size-4-4, 16px);
   background: color-mix(in srgb, var(--ink-paper) 2.5%, transparent);
   border: 1px solid var(--ink-hairline-subtle);
   border-top: 0;
@@ -2291,7 +2311,7 @@ body {
 /* the run's top: the first row, or the first after something that is not a row */
 .modal:not(.mod-settings) .setting-item:not(.setting-item-heading):not(.setting-group *):first-child,
 .modal:not(.mod-settings) :not(.setting-item) + .setting-item:not(.setting-item-heading):not(.setting-group *) {
-  padding-top: 12px;
+  padding-top: var(--size-4-3, 12px);
   border-top: 1px solid var(--ink-hairline-subtle);
   border-top-left-radius: var(--ink-radius-subtle);
   border-top-right-radius: var(--ink-radius-subtle);
@@ -2299,12 +2319,12 @@ body {
 /* the run's bottom: the last row, or the last before something that is not a row */
 .modal:not(.mod-settings) .setting-item:not(.setting-item-heading):not(.setting-group *):last-child,
 .modal:not(.mod-settings) .setting-item:not(.setting-item-heading):not(.setting-group *):has(+ :not(.setting-item)) {
-  padding-bottom: 12px;
+  padding-bottom: var(--size-4-3, 12px);
   border-bottom-left-radius: var(--ink-radius-subtle);
   border-bottom-right-radius: var(--ink-radius-subtle);
 }
-.modal:not(.mod-settings) .modal-content > p.setting-item-description { margin: 0 0 12px; }
-.modal:not(.mod-settings) .modal-button-container { margin-top: 16px; }
+.modal:not(.mod-settings) .modal-content > p.setting-item-description { margin: 0 0 var(--size-4-3, 12px); }
+.modal:not(.mod-settings) .modal-button-container { margin-top: var(--size-4-4, 16px); }
 .vertical-tab-nav-item { border-radius: var(--ink-radius-subtle); color: var(--ink-paper-dim); position: relative; }
 .vertical-tab-nav-item.is-active { background: var(--ik-fill-2); color: var(--ink-paper); }
 .vertical-tab-header { background: var(--ink-deep); border-right: 1px solid var(--ink-hairline-subtle); }
@@ -2528,9 +2548,9 @@ li.is-collapsed .list-bullet::after,
 /* the header: one row you open and close anywhere on it (ICOR for Life - Interface forwards the click), the row
    corner and the quiet wash on hover so it reads as a control, no ring after a click; the ring is for the keyboard only */
 .metadata-properties-heading {
-  display: flex; align-items: center; gap: 6px;
+  display: flex; align-items: center; gap: var(--size-2-3, 6px);
   width: 100%; box-sizing: border-box;
-  margin: 0 0 2px; padding: 4px 8px 4px 4px;
+  margin: 0 0 var(--size-2-1, 2px); padding: var(--size-4-1, 4px) var(--size-4-2, 8px) var(--size-4-1, 4px) var(--size-4-1, 4px);
   border-radius: var(--ik-r-row);
   cursor: var(--cursor, pointer);
   transition: background-color var(--ik-quick), color var(--ik-quick);
@@ -2620,8 +2640,8 @@ body .metadata-container.metadata-container.is-collapsed > .metadata-properties-
   line-height: 1;
   white-space: nowrap;
   /* app default leaves the label touching the pill edge; give the text room */
-  padding-left: 8px;
-  padding-right: 8px;
+  padding-left: var(--size-4-2, 8px);
+  padding-right: var(--size-4-2, 8px);
   padding-top: 0;
   padding-bottom: 0;
   transition: background-color 120ms var(--ink-ease-draw), border-color 120ms var(--ink-ease-draw);
@@ -2654,7 +2674,7 @@ body .metadata-container.metadata-container.is-collapsed > .metadata-properties-
   bottom: 0;
   display: flex;
   align-items: center;
-  padding: 0 6px 0 12px;
+  padding: 0 var(--size-2-3, 6px) 0 var(--size-4-3, 12px);
   margin: 0;
   border-radius: 0 var(--ik-r-chip) var(--ik-r-chip) 0;
   background: linear-gradient(to right, transparent, var(--background-primary) 45%);
@@ -2675,7 +2695,7 @@ body .metadata-container.metadata-container.is-collapsed > .metadata-properties-
   font-family: var(--ink-font-body);
 }
 .metadata-input-longtext, .metadata-input-text { color: var(--ink-paper); }
-.metadata-input.mod-date, .metadata-input.mod-datetime, .metadata-input-number { font-family: var(--ink-font-label); font-size: 12px; }
+.metadata-input.mod-date, .metadata-input.mod-datetime, .metadata-input-number { font-family: var(--ink-font-label); font-size: var(--ik-t-meta, 12px); }
 
 /* outline, backlinks, graph controls */
 .outline .tree-item-inner { color: var(--ink-paper-dim); }
@@ -2928,7 +2948,7 @@ body { --font-mermaid: var(--ink-font-body); }
 .theme-dark .mermaid > svg { filter: none; }
 
 .mermaid {
-  margin: 8px 0;
+  margin: var(--size-4-2, 8px) 0;
   display: flex;
   justify-content: center; /* Tom 2026-08-28: diagrams center in the note */
 }
@@ -3232,12 +3252,12 @@ button:not(.clickable-icon):not(:where([data-ink-plugin], [data-ink-plugin] *)) 
   padding-inline: 18px;
   font-size: 17px;
 }
-.prompt-results { padding: 6px; }
+.prompt-results { padding: var(--size-2-3, 6px); }
 .prompt .suggestion-item {
   min-height: var(--ik-row);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--size-4-3, 12px);
   border-radius: var(--ik-r-row);
   font-size: var(--ik-t-ui);
   transition: background-color var(--ik-quick);
@@ -3250,9 +3270,9 @@ button:not(.clickable-icon):not(:where([data-ink-plugin], [data-ink-plugin] *)) 
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  gap: 12px;
+  gap: var(--size-4-3, 12px);
   min-height: 28px;
-  padding: 0 12px;
+  padding: 0 var(--size-4-3, 12px);
   font-size: 11px;
   line-height: 18px;
   color: var(--ik-text-3);
@@ -3273,7 +3293,7 @@ button:not(.clickable-icon):not(:where([data-ink-plugin], [data-ink-plugin] *)) 
 }
 .notice {
   min-height: 40px;
-  padding: 10px 16px;
+  padding: 10px var(--size-4-4, 16px);
   max-width: min(520px, calc(100vw - 32px));
 }
 /* On a phone Obsidian places the notices itself (top, full width, left 0,
@@ -3466,7 +3486,7 @@ body:not(.icor-rooms-off) .nav-folder-title:is([data-icor-kind="room"], :not([da
      (run-3 review #9): the tint is capped at 6%, so the edge and the icon
      carry the stage and the row stays calm. */
   background: linear-gradient(90deg, color-mix(in srgb, var(--room-tone) 6%, transparent), transparent 55%);
-  margin-bottom: 2px;
+  margin-bottom: var(--size-2-1, 2px);
 }
 body:not(.icor-rooms-off) .nav-folder-title:is([data-icor-kind="room"], :not([data-icor-kind])[data-path="00 Daily Notes"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="01 Daily Notes"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="02 My Life"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="03 My Life"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="03 Journal"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="02 Journal"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="04 Notes"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="05 Contacts"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="06 Sources"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="10 Files"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="11 Databases"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="07 Planner"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="08 Workbench"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="09 AI"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="01 Inbox"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="00 Inbox"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="02 Inner World"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="03 Outer World"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="04 Assets"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="05 Databases"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="06 Planner"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="00 Daily Scratchpad"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="02 Planner"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="04 Inner World"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="05 Assets"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="06 Outer World"]:not([data-path*="/"]), :not([data-icor-kind])[data-path="07 Databases"]:not([data-path*="/"])):hover{
   /* hover is the ordinary row wash; the stage tint under it stays at 6% */
@@ -3547,7 +3567,7 @@ body:not(.icor-rooms-off) .nav-folder-title:is([data-icor-kind="family"], :not([
   width: 14px;
   height: 14px;
   flex: 0 0 14px;
-  margin-right: 6px;
+  margin-right: var(--size-2-3, 6px);
   background-color: var(--room-tone);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
@@ -4056,8 +4076,8 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
 
 .backlink-pane .search-result-file-title,
 .embedded-backlinks .search-result-file-title {
-  padding-top: 6px;
-  padding-bottom: 4px;
+  padding-top: var(--size-2-3, 6px);
+  padding-bottom: var(--size-4-1, 4px);
 }
 .backlink-pane .tree-item-self.is-clickable > .tree-item-inner,
 .embedded-backlinks .tree-item-self.is-clickable > .tree-item-inner {
@@ -4077,7 +4097,7 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
 .backlink-pane .search-result-file-matches,
 .embedded-backlinks .search-result-file-matches {
   border-left: 0;
-  margin: 2px 0 10px 22px;
+  margin: var(--size-2-1, 2px) 0 10px 22px;
   padding: 0;
   /* Obsidian rounds this box (10px) and clips it, which cut the corners
      off the first and last card (Tom, 2026-11-29): the cards round
@@ -4090,8 +4110,8 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
 }
 .backlink-pane .search-result-file-match,
 .embedded-backlinks .search-result-file-match {
-  margin: 0 0 6px;
-  padding: 6px 8px 6px 14px;
+  margin: 0 0 var(--size-2-3, 6px);
+  padding: var(--size-2-3, 6px) var(--size-4-2, 8px) var(--size-2-3, 6px) 14px;
   border: 1px solid var(--ink-hairline-subtle);
   border-radius: 4px;
   background: var(--background-primary-alt);
@@ -4146,7 +4166,7 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
 .ink-pick {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--size-4-3, 12px);
   min-width: 0;
 }
 .ink-pick__thumb,
@@ -4154,7 +4174,7 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
   flex-shrink: 0;
   width: 48px;
   height: 48px;
-  border-radius: 6px;
+  border-radius: var(--ik-r-chip, 6px);
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -4173,7 +4193,7 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--size-2-1, 2px);
 }
 .ink-pick__name,
 .ink-pick__path {
@@ -4187,7 +4207,7 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
   flex-shrink: 0;
   white-space: nowrap; /* a badge is one line (2.3.4) */
   padding: 1px 7px;
-  border-radius: 5px;
+  border-radius: var(--ik-r-key, 5px);
   background: var(--ink-3);
   box-shadow: inset 0 0 0 1px var(--ink-hairline-subtle);
   color: var(--ink-paper-dim);
@@ -4201,7 +4221,7 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
    Generated by build.mjs. Edit the file under src/, never this one.
    --------------------------------------------------------------------- */
 /* ============================================================
-   THE PLUGIN KIT (2.1.0)
+   THE PLUGIN KIT (2.2.0)
 
    INKLINER's components for the ICOR for Life plugins: one way to
    draw a button, a key, a chip, a segmented control, a field, a row,
@@ -4237,7 +4257,7 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--size-4-2, 8px);
   height: var(--ik-btn-h);
   padding: 0 14px;
   border: 0;
@@ -4313,9 +4333,9 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
 .ik-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--size-2-3, 6px);
   height: 22px;
-  padding: 0 8px;
+  padding: 0 var(--size-4-2, 8px);
   border-radius: var(--ik-r-chip, 6px);
   font-family: var(--ik-font-body, var(--font-interface)), sans-serif;
   font-size: var(--ik-t-meta, 12px);
@@ -4332,20 +4352,51 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
 .ik-chip--bad { color: var(--ik-bad, var(--text-error)); background: color-mix(in srgb, var(--ik-bad, var(--text-error)) 14%, transparent); }
 .ik-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
 
-/* ---------- segmented control: the chosen one is lifted, never orange -- */
+/* ---------- segmented control (INKLINERL, plugin kit 2.2.0) -----------
+   One control for 2 to 4 views or filters (ICOR-70, Tom 5 Dec 2026: "tabs
+   like this are not properly INKLINERL designed yet"). Our own look, not a
+   reference product's (rule 21): a hairline track, the chosen segment a flat
+   soft fill (no raised shadow, rule 18), the words in the text colour, the
+   others in text-2. 32 px under a mouse, 44 px on touch (rule 11). Keys are
+   quiet: in the segment's tooltip and aria-keyshortcuts, never a digit glued
+   to its label (rule 10). Icon-only segments (.ik-seg--icons or
+   .ik-seg__opt--icon) are square, named by aria-label. The ICOR kit's
+   segmentedControl() draws the markup, with roving focus and arrow keys:
+     <div class="ik-seg" role="tablist|radiogroup" aria-label="…">
+       <button class="ik-seg__opt" role="tab" aria-selected="true" tabindex="0">
+         <span class="ik-seg__icon">svg</span><span class="ik-seg__label">Week</span>
+         <span class="ik-seg__count">12</span></button> … </div>
+   Older markup (aria-pressed, .is-sel, aria-current) draws the same. */
 .ik-seg.ik-seg {
-  display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 11px;
-  background: var(--ik-fill, var(--background-modifier-hover));
-}
-.ik-seg.ik-seg > button, .ik-seg.ik-seg > a, .ik-seg.ik-seg > [role="tab"] {
+  --ik-seg-h: 32px;
+  --ik-seg-pad: 2px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 12px;
+  flex: none;
+  gap: var(--ik-seg-pad);
+  height: var(--ik-seg-h);
+  padding: var(--ik-seg-pad);
+  border-radius: var(--ik-r-btn, 10px);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ik-border, var(--background-modifier-border));
+  max-width: 100%;
+}
+/* too many words for the width: it scrolls sideways, never up or down, and the
+   keyboard ring sits inside the segment so the track never clips it */
+.ik-seg.ik-seg.ik-seg--scroll { overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; }
+.ik-seg.ik-seg.ik-seg--scroll::-webkit-scrollbar { display: none; }
+.ik-seg.ik-seg.ik-seg--scroll > :focus-visible { outline-offset: -2px; }
+.ik-seg.ik-seg > button, .ik-seg.ik-seg > a, .ik-seg.ik-seg > [role="tab"], .ik-seg.ik-seg > [role="radio"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: var(--size-2-3, 6px);
+  height: calc(var(--ik-seg-h) - 2 * var(--ik-seg-pad));
+  min-width: calc(var(--ik-seg-h) - 2 * var(--ik-seg-pad));
+  margin: 0;
+  padding: 0 var(--size-4-3, 12px);
   border: 0;
   border-radius: var(--ik-r-row, 8px);
   font-family: var(--ik-font-body, var(--font-interface)), sans-serif;
@@ -4356,23 +4407,58 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
   background: transparent;
   box-shadow: none;
   white-space: nowrap;
+  text-decoration: none;
   cursor: var(--cursor, pointer);
   transition: background-color var(--ik-quick, 140ms ease), color var(--ik-quick, 140ms ease);
 }
-.ik-seg.ik-seg > :hover { color: var(--ik-text, var(--text-normal)); }
-.ik-seg.ik-seg > [aria-pressed="true"], .ik-seg.ik-seg > [aria-selected="true"], .ik-seg.ik-seg > [aria-current], .ik-seg.ik-seg > .is-sel {
+.ik-seg.ik-seg > :hover { color: var(--ik-text, var(--text-normal)); background: var(--ik-fill, var(--background-modifier-hover)); }
+.ik-seg.ik-seg > [aria-pressed="true"], .ik-seg.ik-seg > [aria-selected="true"], .ik-seg.ik-seg > [aria-checked="true"], .ik-seg.ik-seg > [aria-current]:not([aria-current="false"]), .ik-seg.ik-seg > .is-sel {
   color: var(--ik-text, var(--text-normal));
-  background: var(--ik-surface-3, var(--background-primary));
-  box-shadow: var(--ik-edge, 0 0 transparent), 0 1px 2px rgba(9, 10, 12, 0.2);
+  background: var(--ik-fill-2, var(--background-modifier-active-hover));
+  box-shadow: none;
 }
+.ik-seg.ik-seg > [aria-disabled="true"], .ik-seg.ik-seg > :disabled { opacity: 0.45; cursor: default; background: transparent; }
+.ik-seg__icon { display: inline-flex; flex: none; color: inherit; }
+.ik-seg__icon svg { width: var(--icon-s, 16px); height: var(--icon-s, 16px); stroke-width: var(--icon-s-stroke-width, 1.75px); }
+.ik-seg__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ik-seg__count { font-size: var(--ik-t-meta, 12px); font-weight: 400; font-variant-numeric: tabular-nums; color: var(--ik-text-3, var(--text-faint)); }
+.ik-seg.ik-seg > [aria-selected="true"] .ik-seg__count, .ik-seg.ik-seg > [aria-checked="true"] .ik-seg__count, .ik-seg.ik-seg > [aria-pressed="true"] .ik-seg__count { color: var(--ik-text-2, var(--text-muted)); }
+/* icon-only: a square segment; the name is its aria-label (Obsidian shows it on hover) */
+.ik-seg.ik-seg > .ik-seg__opt--icon, .ik-seg.ik-seg.ik-seg--icons > * { padding: 0; width: calc(var(--ik-seg-h) - 2 * var(--ik-seg-pad)); }
+.ik-seg__opt--icon .ik-seg__label, .ik-seg--icons .ik-seg__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* the small one, for a 28 px bar inside a panel head */
+.ik-seg.ik-seg.ik-seg--sm { --ik-seg-h: 28px; }
+.ik-seg.ik-seg.ik-seg--sm > * { padding: 0 var(--size-4-2, 8px); font-size: var(--ik-t-meta, 12px); border-radius: var(--ik-r-chip, 6px); }
+.ik-seg.ik-seg.ik-seg--sm.ik-seg--icons > *, .ik-seg.ik-seg.ik-seg--sm > .ik-seg__opt--icon { padding: 0; }
+/* a whole-width bar (a sidebar's head): the segments share the width */
+.ik-seg.ik-seg.ik-seg--fill { display: flex; width: 100%; }
+.ik-seg.ik-seg.ik-seg--fill > * { flex: 1 1 0; min-width: 0; }
+/* touch: 44 px, the segments 40 px (rule 11) */
+@media (pointer: coarse) {
+  .ik-seg.ik-seg, .ik-seg.ik-seg.ik-seg--sm { --ik-seg-h: var(--ik-touch, 44px); }
+}
+body.is-mobile .ik-seg.ik-seg, body.is-mobile .ik-seg.ik-seg.ik-seg--sm { --ik-seg-h: var(--ik-touch, 44px); }
+
+/* ---------- work states (INKLINERL §51, rules 21-22) -------------------
+   The glyphs are the ICOR kit's statusGlyph() (status-glyphs.js's seven):
+   the shape says the state, only done has a colour (green). A stage colour
+   never marks a state. */
+.ik-status { width: 14px; height: 14px; flex: none; color: var(--ik-state-open, var(--ik-text-2, var(--text-muted))); }
+.ik-status--captured { color: var(--ik-state-captured, var(--ik-text-2, var(--text-muted))); }
+.ik-status--started { color: var(--ik-state-started, var(--ik-text, var(--text-normal))); }
+.ik-status--done { color: var(--ik-state-done, var(--ik-positive, var(--color-green))); }
+.ik-status--logged { color: var(--ik-state-logged, var(--ik-text-3, var(--text-faint))); }
+.ik-status--paused, .ik-status--waiting { color: var(--ik-state-paused, var(--ik-text-3, var(--text-faint))); }
+.ik-status--dropped { color: var(--ik-state-dropped, var(--ik-text-3, var(--text-faint))); }
+.ik-overdue { color: var(--ik-state-overdue-text, var(--text-warning)); font-size: var(--ik-t-meta, 12px); }
 
 /* ---------- fields: a well; focus is a strong neutral edge ------------- */
 .ik-field.ik-field {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--size-4-2, 8px);
   height: 36px;
-  padding: 0 12px;
+  padding: 0 var(--size-4-3, 12px);
   border-radius: var(--ik-r-btn, 10px);
   background: var(--ik-fill, var(--background-modifier-form-field));
   box-shadow: inset 0 0 0 1px var(--ik-border, var(--background-modifier-border));
@@ -4400,7 +4486,7 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
 .ik-textarea.ik-textarea {
   width: 100%;
   min-height: 96px;
-  padding: 12px 14px;
+  padding: var(--size-4-3, 12px) 14px;
   border: 0;
   border-radius: var(--ik-r-btn, 10px);
   background: var(--ik-fill, var(--background-modifier-form-field));
@@ -4418,7 +4504,7 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
 .ik-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--size-4-3, 12px);
   min-height: var(--ik-row, 40px);
   padding: 0 10px;
   border-radius: var(--ik-r-row, 8px);
@@ -4430,15 +4516,15 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
   transition: background-color var(--ik-quick, 140ms ease);
 }
 .ik-row--tall { min-height: var(--ik-row-tall, 56px); }
-.ik-row--dense { min-height: 32px; gap: 8px; }
+.ik-row--dense { min-height: 32px; gap: var(--size-4-2, 8px); }
 .ik-row:is(a, button, [tabindex]):hover, .ik-row.is-clickable:hover { background: var(--ik-fill, var(--background-modifier-hover)); cursor: var(--cursor, pointer); }
 .ik-row.is-sel, .ik-row[aria-selected="true"], .ik-row[aria-current] { background: var(--ik-fill-2, var(--background-modifier-active-hover)); box-shadow: var(--ik-edge, 0 0 transparent); }
 .ik-row__icon { display: grid; place-items: center; width: 20px; height: 20px; flex: none; color: var(--ik-text-2, var(--icon-color)); }
 .ik-row__icon svg { width: 16px; height: 16px; stroke-width: 1.5; }
-.ik-row__main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.ik-row__main { display: flex; flex-direction: column; gap: var(--size-2-1, 2px); min-width: 0; flex: 1; }
 .ik-row__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ik-row__sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--ik-t-meta, 12px); color: var(--ik-text-2, var(--text-muted)); }
-.ik-row__end { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; font-size: var(--ik-t-meta, 12px); color: var(--ik-text-2, var(--text-muted)); font-variant-numeric: tabular-nums; }
+.ik-row__end { display: flex; align-items: center; gap: var(--size-4-2, 8px); flex: none; margin-left: auto; font-size: var(--ik-t-meta, 12px); color: var(--ik-text-2, var(--text-muted)); font-variant-numeric: tabular-nums; }
 
 /* ---------- surfaces: a card, a panel, a float ------------------------- */
 .ik-card {
@@ -4465,8 +4551,8 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  margin: 0 0 8px;
+  gap: var(--size-4-3, 12px);
+  margin: 0 0 var(--size-4-2, 8px);
   font-family: var(--ik-font-body, var(--font-interface)), sans-serif;
   font-size: var(--ik-t-section, 13px);
   font-weight: 600;
@@ -4484,22 +4570,22 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
 .ik-actionbar {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--size-4-3, 12px);
   min-height: var(--ik-bar, 44px);
-  padding: 0 10px 0 16px;
+  padding: 0 10px 0 var(--size-4-4, 16px);
   border-top: 1px solid var(--ik-border, var(--background-modifier-border));
   font-size: var(--ik-t-meta, 12px);
   color: var(--ik-text-2, var(--text-muted));
 }
-.ik-actionbar > .ik-actionbar__end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.ik-actionbar > .ik-actionbar__end { margin-left: auto; display: flex; align-items: center; gap: var(--size-4-2, 8px); }
 
 /* ---------- empty, loading, progress ----------------------------------- */
 .ik-empty {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 40px 20px;
+  gap: var(--size-2-3, 6px);
+  padding: 40px var(--size-4-5, 20px);
   text-align: center;
   color: var(--ik-text-2, var(--text-muted));
   font-family: var(--ik-font-body, var(--font-interface)), sans-serif;
@@ -4507,7 +4593,7 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
   font-weight: 400;
   line-height: 1.45;
 }
-.ik-empty__icon { color: var(--ik-text-3, var(--text-faint)); margin-bottom: 4px; }
+.ik-empty__icon { color: var(--ik-text-3, var(--text-faint)); margin-bottom: var(--size-4-1, 4px); }
 .ik-empty__icon svg { width: 20px; height: 20px; stroke-width: 1.5; }
 .ik-empty__title { font-weight: 600; color: var(--ik-text, var(--text-normal)); }
 .ik-empty .ik-btn.ik-btn { margin-top: 10px; }
@@ -4622,7 +4708,7 @@ body:not(.icor-hide-banner) .workspace-leaf-content[data-type="file-explorer"] .
   content: '';
   display: block;
   aspect-ratio: 4 / 1;
-  margin: 12px var(--icor-header-inset) 4px;
+  margin: var(--size-4-3, 12px) var(--icor-header-inset) var(--size-4-1, 4px);
   background: center / contain no-repeat var(--icor-banner);
 }
 
@@ -4638,7 +4724,7 @@ body:not(.icor-hide-banner) .workspace-leaf-content[data-type="file-explorer"] .
 body:not(.icor-hide-banner) a.micor-banner{
   display: block;
   aspect-ratio: 4 / 1;
-  margin: 12px var(--icor-header-inset) 4px;
+  margin: var(--size-4-3, 12px) var(--icor-header-inset) var(--size-4-1, 4px);
   background: center / contain no-repeat var(--icor-banner);
   border-radius: var(--ink-radius-subtle, 4px);
   cursor: pointer;
@@ -4920,16 +5006,8 @@ body {
   --bases-kanban-column-background: transparent;
   --bases-embed-border-color: var(--ik-border);
 }
-/* the work states (INKLINE tokens.css §51): only done has a colour */
-.theme-dark { --ik-state-done: var(--ik-positive, #5bb46f); }
-.theme-light { --ik-state-done: var(--ik-positive, #2f8a55); }
-.theme-dark,
-.theme-light {
-  --ik-state-open: var(--ik-text-2);
-  --ik-state-started: var(--ik-text);
-  --ik-state-paused: var(--ik-text-3);
-  --ik-state-dropped: var(--ik-text-3);
-}
+/* the work states (INKLINE tokens.css §51): only done has a colour. The
+   --ik-state-* tokens live in 10-theme.css since 2.6.0, for every view. */
 /* 44 px rows on touch: the scroller reads the same variable, so taps and scrolling stay right */
 @media (pointer: coarse) {
   body { --bases-table-row-height: var(--ik-touch, 44px); }
@@ -4938,12 +5016,12 @@ body.is-mobile { --bases-table-row-height: var(--ik-touch, 44px); }
 
 /* ---------- the toolbar: one row on the header height (rule 20) ---------- */
 .bases-header { height: var(--bases-header-height); border-color: var(--ik-border); }
-.bases-header .bases-toolbar { align-items: center; gap: 2px; }
+.bases-header .bases-toolbar { align-items: center; gap: var(--size-2-1, 2px); }
 /* app.css overlaps the items by 2 px each side (rule 19); the count and the views menu keep their auto end margin */
 .bases-header .bases-toolbar-item { margin-inline-start: 0; }
 .bases-header .bases-toolbar-item:not(.bases-toolbar-result-count, .bases-toolbar-views-menu) { margin-inline-end: 0; }
 .bases-header .bases-toolbar-item .text-icon-button {
-  height: 28px; padding: 0 8px; gap: 6px; border-radius: var(--ik-r-xs, 6px);
+  height: 28px; padding: 0 var(--size-4-2, 8px); gap: var(--size-2-3, 6px); border-radius: var(--ik-r-xs, 6px);
   color: var(--ik-text-2); font-size: var(--ik-t-ui);
 }
 .bases-header .bases-toolbar-item .text-icon-button:hover { background: var(--ik-fill); color: var(--ik-text); }
@@ -4956,7 +5034,7 @@ body.is-mobile { --bases-table-row-height: var(--ik-touch, 44px); }
 .bases-header .bases-toolbar-result-count .text-button-icon { display: none; }
 /* badges: a small count beside its icon */
 .bases-header .toolbar-badge {
-  align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px;
+  align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 var(--size-2-3, 6px);
   border-radius: var(--ik-r-xs, 6px); background: var(--ik-fill-2); color: var(--ik-text-2);
   font-size: var(--ik-t-meta); font-variant-numeric: tabular-nums;
 }
@@ -4966,7 +5044,7 @@ body.is-mobile { --bases-table-row-height: var(--ik-touch, 44px); }
   display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
 /* New keeps its word, in a ring: the one way in, never the marker */
-.bases-header .bases-toolbar-new-item-menu .text-icon-button { margin-inline-start: 6px; padding: 0 10px; color: var(--ik-text); box-shadow: inset 0 0 0 1px var(--ik-border-2); }
+.bases-header .bases-toolbar-new-item-menu .text-icon-button { margin-inline-start: var(--size-2-3, 6px); padding: 0 10px; color: var(--ik-text); box-shadow: inset 0 0 0 1px var(--ik-border-2); }
 .bases-header .bases-toolbar .bases-toolbar-new-item-menu .text-button-label { display: block; font-size: var(--ik-t-meta); font-weight: 500; }
 
 /* ---------- the table: one hairline per row, no grid -------------------- */
@@ -4984,8 +5062,8 @@ body.is-mobile { --bases-table-row-height: var(--ik-touch, 44px); }
 .bases-view .bases-tbody .bases-tr:hover { background: var(--bases-table-row-background-hover); }
 .bases-view .bases-td :is(input.metadata-input, .metadata-input-longtext) { font-variant-numeric: tabular-nums; }
 /* the edge: names, the head and the group words line up 20 px in, off the pane's edge */
-.bases-view .bases-tr > .bases-td:first-child .bases-table-cell { padding-inline-start: 20px; }
-.bases-view .bases-thead .bases-tr > .bases-td:first-child .bases-table-header { padding-inline-start: 12px; }   /* + its label's own 8 px */
+.bases-view .bases-tr > .bases-td:first-child .bases-table-cell { padding-inline-start: var(--size-4-5, 20px); }
+.bases-view .bases-thead .bases-tr > .bases-td:first-child .bases-table-header { padding-inline-start: var(--size-4-3, 12px); }   /* + its label's own 8 px */
 
 /* the name: in the text colour, never underlined; only its type icon carries the type's colour (Tom, 5 Dec 2026:
    "the icon with color is enough and the titles don't need to have the same color") */
@@ -5001,8 +5079,8 @@ body.is-mobile { --bases-table-row-height: var(--ik-touch, 44px); }
 
 /* chips: 22 px tall, 8 px sides (rule 15), filled; a hovered row fills them one step more, so they never vanish */
 /* the container fills its cell: shrink-to-fit with a % max-width on the pill cut short names by a pixel ("Heal…") */
-.bases-view .bases-td .multi-select-container { width: 100%; min-width: 0; gap: 4px; flex-wrap: nowrap; overflow: hidden; }
-.bases-view .bases-td .multi-select-pill { height: 22px; padding: 0 8px; border: 0; background: var(--ik-fill); color: var(--ik-text-2); font-size: var(--ik-t-meta); font-weight: 500; }
+.bases-view .bases-td .multi-select-container { width: 100%; min-width: 0; gap: var(--size-4-1, 4px); flex-wrap: nowrap; overflow: hidden; }
+.bases-view .bases-td .multi-select-pill { height: 22px; padding: 0 var(--size-4-2, 8px); border: 0; background: var(--ik-fill); color: var(--ik-text-2); font-size: var(--ik-t-meta); font-weight: 500; }
 .bases-view .bases-tr:hover .multi-select-pill,
 .bases-view .bases-tr:focus-within .multi-select-pill { background: var(--ik-fill-2); }
 .bases-view .bases-td .multi-select-pill .multi-select-pill-content,
@@ -5020,13 +5098,13 @@ body.is-mobile { --bases-table-row-height: var(--ik-touch, 44px); }
 .bases-view input[type="checkbox"]:checked { background-color: var(--ik-state-done); border-color: var(--ik-state-done); }
 
 /* ---------- group heads: the kit's group, a word and a count ------------ */
-.bases-view .bases-group-heading { gap: 8px; color: var(--ik-text); }
+.bases-view .bases-group-heading { gap: var(--size-4-2, 8px); color: var(--ik-text); }
 .bases-view .bases-group-heading .bases-group-row-count { color: var(--ik-text-3); font-size: var(--ik-t-ui); font-weight: 400; font-variant-numeric: tabular-nums; }
 .bases-view .bases-group-heading .collapse-icon .svg-icon { width: 12px; height: 12px; color: var(--ik-text-3); }
 /* a table's group head may be taller than a row: Obsidian measures it (selfHeight, childStart) before it places the
    rows, unlike the rows themselves. 36 px (44 on touch), 8 px above its rows (rule 14). */
 .bases-view .bases-table .bases-group-heading {
-  height: 36px; margin: 0 8px 8px; width: calc(100% - 16px); padding-inline: 12px; border-radius: var(--ik-r-xs, 6px);
+  height: 36px; margin: 0 var(--size-4-2, 8px) var(--size-4-2, 8px); width: calc(100% - 16px); padding-inline: var(--size-4-3, 12px); border-radius: var(--ik-r-xs, 6px);
   background: color-mix(in srgb, var(--ik-text) 4%, transparent); align-items: center; line-height: normal;
 }
 body.is-mobile .bases-view .bases-table .bases-group-heading { height: var(--ik-touch, 44px); }
@@ -5037,10 +5115,10 @@ body.is-mobile .bases-view .bases-table .bases-group-heading { height: var(--ik-
    measures on a hidden test card: so padding and gap go on .bases-cards-item
    and the layout follows; heights stay Obsidian's. A label is the property's
    name (quiet), a line its value; the title is the first line. */
-.bases-view .bases-cards-item { padding: 16px; gap: 10px; background: var(--bases-cards-background); border: 0; box-shadow: var(--bases-cards-shadow); }
+.bases-view .bases-cards-item { padding: var(--size-4-4, 16px); gap: 10px; background: var(--bases-cards-background); border: 0; box-shadow: var(--bases-cards-shadow); }
 .bases-view .bases-cards-item:hover { box-shadow: var(--bases-cards-shadow-hover); }
 .bases-view .bases-cards-item:focus-visible { box-shadow: inset 0 0 0 1.5px var(--ik-text-2); }
-.bases-view .bases-cards-property .bases-cards-label { padding: 0; margin-bottom: 4px; color: var(--ik-text-3); font-size: var(--ik-t-meta); }
+.bases-view .bases-cards-property .bases-cards-label { padding: 0; margin-bottom: var(--size-4-1, 4px); color: var(--ik-text-3); font-size: var(--ik-t-meta); }
 .bases-view .bases-cards-property .bases-cards-line { line-height: var(--bases-cards-line-height, 24px); padding: 0; color: var(--ik-text-2); font-size: var(--ik-t-meta); font-variant-numeric: tabular-nums; }
 .bases-view .bases-cards-property.mod-title .bases-cards-line { color: var(--ik-text); font-size: var(--ik-t-ui); font-weight: 500; }
 .bases-view .bases-cards-line :is(.internal-link, a) { color: inherit; text-decoration: none; }
@@ -5049,11 +5127,11 @@ body.is-mobile .bases-view .bases-table .bases-group-heading { height: var(--ik-
    test head (plain .bases-group-heading; a real one is .mod-collapsible). The test head is 44 px; a real head is
    drawn 28 px tall, 8 px down, so 8 px
    stay clear above and below it (rule 14) and Obsidian's measuring is unchanged. */
-.bases-view .bases-cards-container .bases-group-heading { display: flex; align-items: center; height: 44px; padding: 0; color: var(--ik-text); }
+.bases-view .bases-cards-container .bases-group-heading { display: flex; align-items: center; height: var(--ik-touch, 44px); padding: 0; color: var(--ik-text); }
 .bases-view .bases-cards-container .bases-group-heading.mod-collapsible { height: 28px; transform: translateY(8px); }
 
 /* the cards line up with the table: 20 px from the pane (Obsidian measures this padding before it places them) */
-.bases-view .bases-cards-container { padding-inline: 8px; }   /* + the view's own 12 px */
+.bases-view .bases-cards-container { padding-inline: var(--size-4-2, 8px); }   /* + the view's own 12 px */
 
 /* ---------- list: dense rows for a sidebar ------------------------------
    Obsidian places each item from its measured height, so a row may grow;
@@ -5061,17 +5139,17 @@ body.is-mobile .bases-view .bases-table .bases-group-heading { height: var(--ik-
    hover; the name in the text colour, the rest after a quiet dot. */
 .bases-view .bases-list-item {
   display: flex; align-items: center; min-height: var(--bases-table-row-height);
-  inset-inline: 8px; margin-inline-start: 0; padding: 0 12px; border-radius: var(--ik-r-xs, 6px);
+  inset-inline: 8px; margin-inline-start: 0; padding: 0 var(--size-4-3, 12px); border-radius: var(--ik-r-xs, 6px);
 }
 .bases-view .bases-list-item:hover { background: var(--ik-fill); }
 .bases-view .bases-list-item .list-bullet { display: none; }
-.bases-view .bases-list-item .list-number { width: auto; margin-inline-start: 0; padding-inline-end: 8px; color: var(--ik-text-3); }   /* a numbered list keeps its number, inside the row */
+.bases-view .bases-list-item .list-number { width: auto; margin-inline-start: 0; padding-inline-end: var(--size-4-2, 8px); color: var(--ik-text-3); }   /* a numbered list keeps its number, inside the row */
 .bases-view .bases-list-item .bases-list-item-properties:not(.nested) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bases-view .bases-list-item .bases-list-property { color: var(--ik-text-2); font-size: var(--ik-t-meta); font-variant-numeric: tabular-nums; }
 .bases-view .bases-list-item .bases-list-property:first-child { color: var(--ik-text); font-size: var(--ik-t-ui); }
 .bases-view .bases-list-item .internal-link { color: var(--ik-text); text-decoration: none; }
 .bases-view .bases-list-item .bases-list-separator { font-size: 0; }
-.bases-view .bases-list-item .bases-list-separator::before { content: "\00b7"; padding: 0 6px; color: var(--ik-text-3); font-size: var(--ik-t-meta); }
+.bases-view .bases-list-item .bases-list-separator::before { content: "\00b7"; padding: 0 var(--size-2-3, 6px); color: var(--ik-text-3); font-size: var(--ik-t-meta); }
 
 /* ---------- empty: Obsidian's sentence, quiet ------------------------- */
 .bases-view .bases-empty, .bases-view .bases-error { color: var(--ik-text-3); font-size: var(--ik-t-ui); }
@@ -5127,7 +5205,7 @@ body.is-mobile .bases-view .bases-table .bases-group-heading { height: var(--ik-
    with 4 px of air. Obsidian groups its file menu by verb already (open,
    action, copy, view, system, danger). */
 body:not(.is-mobile) .menu {
-  padding: 4px;
+  padding: var(--size-4-1, 4px);
   border-radius: var(--ik-r-md);
   background: var(--ik-float-bg);
   box-shadow: var(--ik-float-sm);
@@ -5136,7 +5214,7 @@ body:not(.is-mobile) .menu {
 .menu .menu-item {
   min-height: var(--ik-row-dense);
   gap: 10px;
-  padding: 0 8px;
+  padding: 0 var(--size-4-2, 8px);
   border-radius: var(--ik-r-xs);
   font-size: var(--ik-t-ui);
   color: var(--ik-text);
@@ -5156,14 +5234,14 @@ body:not(.is-mobile) .menu {
 .menu .menu-item .menu-item-icon.mod-submenu {
   --icon-size: 14px;
   margin-inline-start: auto;
-  padding-inline-start: 16px;
+  padding-inline-start: var(--size-4-4, 16px);
   color: var(--ik-text-3);
 }
-.menu .menu-separator { margin: 4px 6px; border-color: var(--ik-border); }
+.menu .menu-separator { margin: var(--size-4-1, 4px) var(--size-2-3, 6px); border-color: var(--ik-border); }
 /* a group label inside a menu (plugins use .is-label) */
 .menu .menu-item.is-label {
   min-height: 24px;
-  padding: 6px 8px 2px;
+  padding: var(--size-2-3, 6px) var(--size-4-2, 8px) var(--size-2-1, 2px);
   font-size: var(--ik-t-meta);
   font-weight: 500;
   color: var(--ik-text-3);
@@ -5183,7 +5261,7 @@ body:not(.is-mobile) .menu {
   min-width: 0;
   height: auto;
   margin-inline-start: auto;
-  padding: 0 0 0 16px;
+  padding: 0 0 0 var(--size-4-4, 16px);
   background: none;
   box-shadow: none;
   color: var(--ik-text-3);
@@ -5219,7 +5297,7 @@ body:not(.is-mobile) .menu {
   font-weight: 500;
   border-bottom-color: var(--ik-border);
 }
-.prompt .prompt-results { padding: 4px; }
+.prompt .prompt-results { padding: var(--size-4-1, 4px); }
 .prompt .suggestion-item,
 .prompt .suggestion-item.mod-complex {
   min-height: var(--ik-row-dense);
@@ -5235,7 +5313,7 @@ body:not(.is-mobile) .menu {
   display: flex;
   flex-direction: row;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--size-4-2, 8px);
   min-width: 0;
   overflow: hidden;
 }
@@ -5266,7 +5344,7 @@ body:not(.is-mobile) .menu {
 .prompt .suggestion-item .suggestion-title:has(> .suggestion-prefix) {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--size-4-2, 8px);
 }
 /* the plugin a command comes from is meta after its name ("New object
    Objects"), never "ICOR Objects: New object" (Obsidian 1.13 and later
@@ -5321,11 +5399,11 @@ body:not(.is-phone) .notice-container {
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 12px;
-  min-height: 44px;
+  gap: var(--size-4-1, 4px) var(--size-4-3, 12px);
+  min-height: var(--ik-touch, 44px);
   max-width: min(360px, calc(100vw - 32px));
-  margin-bottom: 8px;
-  padding: 12px 14px;
+  margin-bottom: var(--size-4-2, 8px);
+  padding: var(--size-4-3, 12px) 14px;
   border-radius: var(--ik-r-md);
   background: var(--ik-surface-2);
   color: var(--ik-text);
@@ -5336,7 +5414,7 @@ body:not(.is-phone) .notice-container {
 }
 .notice > .notice-message { flex: 1 1 auto; min-width: 0; }
 .notice progress { flex-basis: 100%; }
-.notice .notice-button-container { column-gap: 8px; }
+.notice .notice-button-container { column-gap: var(--size-4-2, 8px); }
 .notice .notice-cta,
 .notice a,
 .notice button:not(.clickable-icon) {
@@ -5361,7 +5439,7 @@ body.is-phone .notice-container {
 }
 body.is-phone .notice {
   min-height: var(--ik-touch);
-  padding: 12px 14px;
+  padding: var(--size-4-3, 12px) 14px;
   border: 0;
   box-shadow: var(--ik-float-sm);
   font-size: var(--ik-t-ui);
@@ -5416,7 +5494,7 @@ body.is-mobile:not(.is-phone) .notice { min-height: var(--ik-touch); }
 }
 .backlink-pane .search-result-file-matches,
 .embedded-backlinks .search-result-file-matches {
-  margin: 0 0 6px;
+  margin: 0 0 var(--size-2-3, 6px);
   padding: 0;
   border: 0;
   background: transparent;
@@ -5425,7 +5503,7 @@ body.is-mobile:not(.is-phone) .notice { min-height: var(--ik-touch); }
 .backlink-pane .search-result-file-match,
 .embedded-backlinks .search-result-file-match {
   margin: 0;
-  padding: 2px 10px 4px var(--ikl-mention-indent, 48px);
+  padding: var(--size-2-1, 2px) 10px var(--size-4-1, 4px) var(--ikl-mention-indent, 48px);
   border: 0;
   border-radius: var(--ik-r-xs);
   background: transparent;
@@ -5441,7 +5519,7 @@ body.is-mobile:not(.is-phone) .notice { min-height: var(--ik-touch); }
   color: var(--ik-text);
 }
 /* the last mention clears the status bar that floats over the note's foot */
-.embedded-backlinks { padding-bottom: 32px; }
+.embedded-backlinks { padding-bottom: var(--size-4-8, 32px); }
 .is-mobile .backlink-pane .search-result-file-title,
 .is-mobile .embedded-backlinks .search-result-file-title { min-height: var(--ik-touch); }
 
@@ -5533,11 +5611,11 @@ body .workspace .mod-root .workspace-tab-header[data-type=empty] .workspace-tab-
   padding-bottom: 0 !important;
 }
 .markdown-source-view.mod-cm6 .cm-sizer > .embedded-backlinks {
-  margin-top: 32px;
+  margin-top: var(--size-4-8, 32px);
 }
 /* reading view: the mentions sit in the sizer's footer, 48 px down */
 .markdown-preview-view .markdown-preview-sizer > .mod-footer > .embedded-backlinks {
-  margin-top: 32px;
+  margin-top: var(--size-4-8, 32px);
 }
 
 /* ---------- the section head --------------------------------------------- */
@@ -5546,19 +5624,19 @@ body .workspace .mod-root .workspace-tab-header[data-type=empty] .workspace-tab-
    between two notes, so a note and its sentences read as one group. */
 .embedded-backlinks .backlink-pane > .tree-item-self:first-child,
 .backlink-pane > .tree-item-self:first-child {
-  margin-bottom: 8px;
+  margin-bottom: var(--size-4-2, 8px);
 }
 .backlink-pane .search-result-file-matches,
 .embedded-backlinks .search-result-file-matches {
-  margin: 8px 0 0;
+  margin: var(--size-4-2, 8px) 0 0;
 }
 .backlink-pane .search-results-children > .tree-item.search-result + .tree-item.search-result,
 .embedded-backlinks .search-results-children > .tree-item.search-result + .tree-item.search-result {
-  margin-top: 12px;
+  margin-top: var(--size-4-3, 12px);
 }
 .backlink-pane .search-result-file-match + .search-result-file-match,
 .embedded-backlinks .search-result-file-match + .search-result-file-match {
-  margin-top: 8px;
+  margin-top: var(--size-4-2, 8px);
 }
 .embedded-backlinks .backlink-pane > .tree-item-self > .tree-item-inner {
   font-size: var(--ik-t-section);
@@ -5594,8 +5672,8 @@ body .workspace .mod-root .workspace-tab-header[data-type=empty] .workspace-tab-
    accessible name stays Obsidian's ("Unlinked mentions"). */
 .backlink-pane > .tree-item-self.is-collapsed:nth-child(3) {
   min-height: var(--ik-row-dense);
-  margin-top: 8px;
-  padding-left: 8px;
+  margin-top: var(--size-4-2, 8px);
+  padding-left: var(--size-4-2, 8px);
   border-radius: var(--ik-r-xs);
   color: var(--ik-text-2);
 }
@@ -5614,7 +5692,7 @@ body .workspace .mod-root .workspace-tab-header[data-type=empty] .workspace-tab-
   content: "";
   width: 13px;
   height: 13px;
-  margin-right: 8px;
+  margin-right: var(--size-4-2, 8px);
   background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
@@ -5682,7 +5760,7 @@ body .ico-day-pill:hover .ico-day-pill__text {
    (Tom, 5 Dec: too tight): 12 px, on the spacing scale. */
 .markdown-source-view .ico-type-badge-row,
 .markdown-reading-view .ico-type-badge-row {
-  margin-bottom: 12px;
+  margin-bottom: var(--size-4-3, 12px);
 }
 
 /* ---------- inline code: room inside the chip ---------------------------- */
@@ -5692,7 +5770,7 @@ body .ico-day-pill:hover .ico-day-pill__text {
    6 px corner, and each piece of a broken chip keeps its own padding. */
 .markdown-rendered code:not(pre code),
 .cm-s-obsidian .cm-inline-code:not(.cm-formatting) {
-  padding: 1px 6px;
+  padding: 1px var(--size-2-3, 6px);
   border-radius: var(--ik-r-xs);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -5706,8 +5784,8 @@ body .ico-day-pill:hover .ico-day-pill__text {
 .backlink-pane .search-result-file-title,
 .embedded-backlinks .search-result-file-title {
   align-items: flex-start;
-  padding-top: 6px;
-  padding-bottom: 6px;
+  padding-top: var(--size-2-3, 6px);
+  padding-bottom: var(--size-2-3, 6px);
 }
 .backlink-pane .search-result-file-title > .tree-item-inner,
 .embedded-backlinks .search-result-file-title > .tree-item-inner {
@@ -5723,13 +5801,13 @@ body .ico-day-pill:hover .ico-day-pill__text {
 }
 .is-mobile .backlink-pane .search-result-file-title,
 .is-mobile .embedded-backlinks .search-result-file-title {
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: var(--size-4-3, 12px);
+  padding-bottom: var(--size-4-3, 12px);
 }
 .menu .menu-item {
   align-items: flex-start;
-  padding-top: 6px;
-  padding-bottom: 6px;
+  padding-top: var(--size-2-3, 6px);
+  padding-bottom: var(--size-2-3, 6px);
 }
 .menu .menu-item .menu-item-title {
   line-height: 20px;
@@ -5742,11 +5820,11 @@ body .ico-day-pill:hover .ico-day-pill__text {
 /* a key on the right sits on the first line too (a 16 px cap in a 20 px line) */
 .menu .menu-item > kbd {
   align-self: flex-start;
-  margin-top: 2px;
+  margin-top: var(--size-2-1, 2px);
 }
 body.is-mobile .menu .menu-item {
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: var(--size-4-3, 12px);
+  padding-bottom: var(--size-4-3, 12px);
 }
 
 /* ---------- one header height across the window -------------------------- */
@@ -5775,7 +5853,7 @@ body.is-mobile .menu .menu-item {
 }
 /* its search field, when shown, sits under the buttons with 8 px below it */
 .workspace-split:not(.mod-root) .workspace-leaf-content .nav-header:has(> .search-input-container:not([style*="display: none"])) {
-  padding-bottom: 8px;
+  padding-bottom: var(--size-4-2, 8px);
 }
 
 /* ---------------------------------------------------------------------
@@ -5839,7 +5917,7 @@ body.inkline-gradient .markdown-rendered .internal-embed.file-embed{
   border: 1px solid var(--ink-glass-edge);
   border-radius: var(--ink-radius-glass);
   box-shadow: var(--ink-depth);
-  padding: 4px 14px;
+  padding: var(--size-4-1, 4px) 14px;
 }
 /* the properties block (2.3.5): open in a note, at most a card, with a card's 14 px corner (the glass radius made a
    capsule of the folded row) and room for the chevron inside it. Folded, the header row alone, never a box: the
@@ -5851,7 +5929,7 @@ body.inkline-gradient .markdown-preview-view .metadata-container{
   border: 1px solid var(--ink-glass-edge);
   border-radius: var(--ik-r-card);
   box-shadow: var(--ink-depth);
-  padding: 6px 8px 8px;
+  padding: var(--size-2-3, 6px) var(--size-4-2, 8px) var(--size-4-2, 8px);
 }
 body.inkline-gradient .markdown-source-view .metadata-container:focus-within,
 body.inkline-gradient .markdown-preview-view .metadata-container:focus-within{ box-shadow: var(--ink-depth); }
@@ -5894,7 +5972,7 @@ body.inkline-gradient .prompt{
 }
 body.inkline-gradient .menu,
 body.inkline-gradient .suggestion-container{
-  border-radius: 14px;
+  border-radius: var(--ik-r-card, 14px);
 }
 
 /* ---- the side menu: a hairline edge the light shines through ---- */

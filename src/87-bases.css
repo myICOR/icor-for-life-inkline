@@ -59,16 +59,8 @@ body {
   --bases-kanban-column-background: transparent;
   --bases-embed-border-color: var(--ik-border);
 }
-/* the work states (INKLINE tokens.css §51): only done has a colour */
-.theme-dark { --ik-state-done: var(--ik-positive, #5bb46f); }
-.theme-light { --ik-state-done: var(--ik-positive, #2f8a55); }
-.theme-dark,
-.theme-light {
-  --ik-state-open: var(--ik-text-2);
-  --ik-state-started: var(--ik-text);
-  --ik-state-paused: var(--ik-text-3);
-  --ik-state-dropped: var(--ik-text-3);
-}
+/* the work states (INKLINE tokens.css §51): only done has a colour. The
+   --ik-state-* tokens live in 10-theme.css since 2.6.0, for every view. */
 /* 44 px rows on touch: the scroller reads the same variable, so taps and scrolling stay right */
 @media (pointer: coarse) {
   body { --bases-table-row-height: var(--ik-touch, 44px); }
@@ -77,12 +69,12 @@ body.is-mobile { --bases-table-row-height: var(--ik-touch, 44px); }
 
 /* ---------- the toolbar: one row on the header height (rule 20) ---------- */
 .bases-header { height: var(--bases-header-height); border-color: var(--ik-border); }
-.bases-header .bases-toolbar { align-items: center; gap: 2px; }
+.bases-header .bases-toolbar { align-items: center; gap: var(--size-2-1, 2px); }
 /* app.css overlaps the items by 2 px each side (rule 19); the count and the views menu keep their auto end margin */
 .bases-header .bases-toolbar-item { margin-inline-start: 0; }
 .bases-header .bases-toolbar-item:not(.bases-toolbar-result-count, .bases-toolbar-views-menu) { margin-inline-end: 0; }
 .bases-header .bases-toolbar-item .text-icon-button {
-  height: 28px; padding: 0 8px; gap: 6px; border-radius: var(--ik-r-xs, 6px);
+  height: 28px; padding: 0 var(--size-4-2, 8px); gap: var(--size-2-3, 6px); border-radius: var(--ik-r-xs, 6px);
   color: var(--ik-text-2); font-size: var(--ik-t-ui);
 }
 .bases-header .bases-toolbar-item .text-icon-button:hover { background: var(--ik-fill); color: var(--ik-text); }
@@ -95,7 +87,7 @@ body.is-mobile { --bases-table-row-height: var(--ik-touch, 44px); }
 .bases-header .bases-toolbar-result-count .text-button-icon { display: none; }
 /* badges: a small count beside its icon */
 .bases-header .toolbar-badge {
-  align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px;
+  align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 var(--size-2-3, 6px);
   border-radius: var(--ik-r-xs, 6px); background: var(--ik-fill-2); color: var(--ik-text-2);
   font-size: var(--ik-t-meta); font-variant-numeric: tabular-nums;
 }
@@ -105,7 +97,7 @@ body.is-mobile { --bases-table-row-height: var(--ik-touch, 44px); }
   display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
 /* New keeps its word, in a ring: the one way in, never the marker */
-.bases-header .bases-toolbar-new-item-menu .text-icon-button { margin-inline-start: 6px; padding: 0 10px; color: var(--ik-text); box-shadow: inset 0 0 0 1px var(--ik-border-2); }
+.bases-header .bases-toolbar-new-item-menu .text-icon-button { margin-inline-start: var(--size-2-3, 6px); padding: 0 10px; color: var(--ik-text); box-shadow: inset 0 0 0 1px var(--ik-border-2); }
 .bases-header .bases-toolbar .bases-toolbar-new-item-menu .text-button-label { display: block; font-size: var(--ik-t-meta); font-weight: 500; }
 
 /* ---------- the table: one hairline per row, no grid -------------------- */
@@ -123,8 +115,8 @@ body.is-mobile { --bases-table-row-height: var(--ik-touch, 44px); }
 .bases-view .bases-tbody .bases-tr:hover { background: var(--bases-table-row-background-hover); }
 .bases-view .bases-td :is(input.metadata-input, .metadata-input-longtext) { font-variant-numeric: tabular-nums; }
 /* the edge: names, the head and the group words line up 20 px in, off the pane's edge */
-.bases-view .bases-tr > .bases-td:first-child .bases-table-cell { padding-inline-start: 20px; }
-.bases-view .bases-thead .bases-tr > .bases-td:first-child .bases-table-header { padding-inline-start: 12px; }   /* + its label's own 8 px */
+.bases-view .bases-tr > .bases-td:first-child .bases-table-cell { padding-inline-start: var(--size-4-5, 20px); }
+.bases-view .bases-thead .bases-tr > .bases-td:first-child .bases-table-header { padding-inline-start: var(--size-4-3, 12px); }   /* + its label's own 8 px */
 
 /* the name: in the text colour, never underlined; only its type icon carries the type's colour (Tom, 5 Dec 2026:
    "the icon with color is enough and the titles don't need to have the same color") */
@@ -140,8 +132,8 @@ body.is-mobile { --bases-table-row-height: var(--ik-touch, 44px); }
 
 /* chips: 22 px tall, 8 px sides (rule 15), filled; a hovered row fills them one step more, so they never vanish */
 /* the container fills its cell: shrink-to-fit with a % max-width on the pill cut short names by a pixel ("Heal…") */
-.bases-view .bases-td .multi-select-container { width: 100%; min-width: 0; gap: 4px; flex-wrap: nowrap; overflow: hidden; }
-.bases-view .bases-td .multi-select-pill { height: 22px; padding: 0 8px; border: 0; background: var(--ik-fill); color: var(--ik-text-2); font-size: var(--ik-t-meta); font-weight: 500; }
+.bases-view .bases-td .multi-select-container { width: 100%; min-width: 0; gap: var(--size-4-1, 4px); flex-wrap: nowrap; overflow: hidden; }
+.bases-view .bases-td .multi-select-pill { height: 22px; padding: 0 var(--size-4-2, 8px); border: 0; background: var(--ik-fill); color: var(--ik-text-2); font-size: var(--ik-t-meta); font-weight: 500; }
 .bases-view .bases-tr:hover .multi-select-pill,
 .bases-view .bases-tr:focus-within .multi-select-pill { background: var(--ik-fill-2); }
 .bases-view .bases-td .multi-select-pill .multi-select-pill-content,
@@ -159,13 +151,13 @@ body.is-mobile { --bases-table-row-height: var(--ik-touch, 44px); }
 .bases-view input[type="checkbox"]:checked { background-color: var(--ik-state-done); border-color: var(--ik-state-done); }
 
 /* ---------- group heads: the kit's group, a word and a count ------------ */
-.bases-view .bases-group-heading { gap: 8px; color: var(--ik-text); }
+.bases-view .bases-group-heading { gap: var(--size-4-2, 8px); color: var(--ik-text); }
 .bases-view .bases-group-heading .bases-group-row-count { color: var(--ik-text-3); font-size: var(--ik-t-ui); font-weight: 400; font-variant-numeric: tabular-nums; }
 .bases-view .bases-group-heading .collapse-icon .svg-icon { width: 12px; height: 12px; color: var(--ik-text-3); }
 /* a table's group head may be taller than a row: Obsidian measures it (selfHeight, childStart) before it places the
    rows, unlike the rows themselves. 36 px (44 on touch), 8 px above its rows (rule 14). */
 .bases-view .bases-table .bases-group-heading {
-  height: 36px; margin: 0 8px 8px; width: calc(100% - 16px); padding-inline: 12px; border-radius: var(--ik-r-xs, 6px);
+  height: 36px; margin: 0 var(--size-4-2, 8px) var(--size-4-2, 8px); width: calc(100% - 16px); padding-inline: var(--size-4-3, 12px); border-radius: var(--ik-r-xs, 6px);
   background: color-mix(in srgb, var(--ik-text) 4%, transparent); align-items: center; line-height: normal;
 }
 body.is-mobile .bases-view .bases-table .bases-group-heading { height: var(--ik-touch, 44px); }
@@ -176,10 +168,10 @@ body.is-mobile .bases-view .bases-table .bases-group-heading { height: var(--ik-
    measures on a hidden test card: so padding and gap go on .bases-cards-item
    and the layout follows; heights stay Obsidian's. A label is the property's
    name (quiet), a line its value; the title is the first line. */
-.bases-view .bases-cards-item { padding: 16px; gap: 10px; background: var(--bases-cards-background); border: 0; box-shadow: var(--bases-cards-shadow); }
+.bases-view .bases-cards-item { padding: var(--size-4-4, 16px); gap: 10px; background: var(--bases-cards-background); border: 0; box-shadow: var(--bases-cards-shadow); }
 .bases-view .bases-cards-item:hover { box-shadow: var(--bases-cards-shadow-hover); }
 .bases-view .bases-cards-item:focus-visible { box-shadow: inset 0 0 0 1.5px var(--ik-text-2); }
-.bases-view .bases-cards-property .bases-cards-label { padding: 0; margin-bottom: 4px; color: var(--ik-text-3); font-size: var(--ik-t-meta); }
+.bases-view .bases-cards-property .bases-cards-label { padding: 0; margin-bottom: var(--size-4-1, 4px); color: var(--ik-text-3); font-size: var(--ik-t-meta); }
 .bases-view .bases-cards-property .bases-cards-line { line-height: var(--bases-cards-line-height, 24px); padding: 0; color: var(--ik-text-2); font-size: var(--ik-t-meta); font-variant-numeric: tabular-nums; }
 .bases-view .bases-cards-property.mod-title .bases-cards-line { color: var(--ik-text); font-size: var(--ik-t-ui); font-weight: 500; }
 .bases-view .bases-cards-line :is(.internal-link, a) { color: inherit; text-decoration: none; }
@@ -188,11 +180,11 @@ body.is-mobile .bases-view .bases-table .bases-group-heading { height: var(--ik-
    test head (plain .bases-group-heading; a real one is .mod-collapsible). The test head is 44 px; a real head is
    drawn 28 px tall, 8 px down, so 8 px
    stay clear above and below it (rule 14) and Obsidian's measuring is unchanged. */
-.bases-view .bases-cards-container .bases-group-heading { display: flex; align-items: center; height: 44px; padding: 0; color: var(--ik-text); }
+.bases-view .bases-cards-container .bases-group-heading { display: flex; align-items: center; height: var(--ik-touch, 44px); padding: 0; color: var(--ik-text); }
 .bases-view .bases-cards-container .bases-group-heading.mod-collapsible { height: 28px; transform: translateY(8px); }
 
 /* the cards line up with the table: 20 px from the pane (Obsidian measures this padding before it places them) */
-.bases-view .bases-cards-container { padding-inline: 8px; }   /* + the view's own 12 px */
+.bases-view .bases-cards-container { padding-inline: var(--size-4-2, 8px); }   /* + the view's own 12 px */
 
 /* ---------- list: dense rows for a sidebar ------------------------------
    Obsidian places each item from its measured height, so a row may grow;
@@ -200,17 +192,17 @@ body.is-mobile .bases-view .bases-table .bases-group-heading { height: var(--ik-
    hover; the name in the text colour, the rest after a quiet dot. */
 .bases-view .bases-list-item {
   display: flex; align-items: center; min-height: var(--bases-table-row-height);
-  inset-inline: 8px; margin-inline-start: 0; padding: 0 12px; border-radius: var(--ik-r-xs, 6px);
+  inset-inline: 8px; margin-inline-start: 0; padding: 0 var(--size-4-3, 12px); border-radius: var(--ik-r-xs, 6px);
 }
 .bases-view .bases-list-item:hover { background: var(--ik-fill); }
 .bases-view .bases-list-item .list-bullet { display: none; }
-.bases-view .bases-list-item .list-number { width: auto; margin-inline-start: 0; padding-inline-end: 8px; color: var(--ik-text-3); }   /* a numbered list keeps its number, inside the row */
+.bases-view .bases-list-item .list-number { width: auto; margin-inline-start: 0; padding-inline-end: var(--size-4-2, 8px); color: var(--ik-text-3); }   /* a numbered list keeps its number, inside the row */
 .bases-view .bases-list-item .bases-list-item-properties:not(.nested) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bases-view .bases-list-item .bases-list-property { color: var(--ik-text-2); font-size: var(--ik-t-meta); font-variant-numeric: tabular-nums; }
 .bases-view .bases-list-item .bases-list-property:first-child { color: var(--ik-text); font-size: var(--ik-t-ui); }
 .bases-view .bases-list-item .internal-link { color: var(--ik-text); text-decoration: none; }
 .bases-view .bases-list-item .bases-list-separator { font-size: 0; }
-.bases-view .bases-list-item .bases-list-separator::before { content: "\00b7"; padding: 0 6px; color: var(--ik-text-3); font-size: var(--ik-t-meta); }
+.bases-view .bases-list-item .bases-list-separator::before { content: "\00b7"; padding: 0 var(--size-2-3, 6px); color: var(--ik-text-3); font-size: var(--ik-t-meta); }
 
 /* ---------- empty: Obsidian's sentence, quiet ------------------------- */
 .bases-view .bases-empty, .bases-view .bases-error { color: var(--ik-text-3); font-size: var(--ik-t-ui); }

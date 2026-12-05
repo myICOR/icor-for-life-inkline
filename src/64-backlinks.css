@@ -18,8 +18,8 @@
 
 .backlink-pane .search-result-file-title,
 .embedded-backlinks .search-result-file-title {
-  padding-top: 6px;
-  padding-bottom: 4px;
+  padding-top: var(--size-2-3, 6px);
+  padding-bottom: var(--size-4-1, 4px);
 }
 .backlink-pane .tree-item-self.is-clickable > .tree-item-inner,
 .embedded-backlinks .tree-item-self.is-clickable > .tree-item-inner {
@@ -39,7 +39,7 @@
 .backlink-pane .search-result-file-matches,
 .embedded-backlinks .search-result-file-matches {
   border-left: 0;
-  margin: 2px 0 10px 22px;
+  margin: var(--size-2-1, 2px) 0 10px 22px;
   padding: 0;
   /* Obsidian rounds this box (10px) and clips it, which cut the corners
      off the first and last card (Tom, 2026-11-29): the cards round
@@ -52,8 +52,8 @@
 }
 .backlink-pane .search-result-file-match,
 .embedded-backlinks .search-result-file-match {
-  margin: 0 0 6px;
-  padding: 6px 8px 6px 14px;
+  margin: 0 0 var(--size-2-3, 6px);
+  padding: var(--size-2-3, 6px) var(--size-4-2, 8px) var(--size-2-3, 6px) 14px;
   border: 1px solid var(--ink-hairline-subtle);
   border-radius: 4px;
   background: var(--background-primary-alt);

@@ -32,7 +32,7 @@ test('the kit ships as kit/ik-kit.css, byte for byte', () => {
 });
 
 test('every token the kit reads has a fallback, so it works without the theme', () => {
-  const bare = [...body.matchAll(/var\((--ik-[a-z0-9-]+)\)/g)].map((m) => m[1]).filter((t) => t !== '--ik-btn-h');   // the kit's own knob, set on .ik-btn
+  const bare = [...body.matchAll(/var\((--ik-[a-z0-9-]+)\)/g)].map((m) => m[1]).filter((t) => !['--ik-btn-h', '--ik-seg-h', '--ik-seg-pad'].includes(t));   // the kit's own knobs, set on .ik-btn and .ik-seg
   assert.deepEqual(bare, [], `read without a fallback: ${[...new Set(bare)].join(', ')}`);
 });
 
@@ -63,7 +63,7 @@ test('the marker marks the marker button and the keyboard ring, nothing else', (
 
 test('every token the kit reads is defined by the theme', () => {
   const read = new Set([...body.matchAll(/var\((--ik-[a-z0-9-]+)/g)].map((m) => m[1]));
-  const local = new Set(['--ik-btn-h']);              // the kit's own knob
+  const local = new Set(['--ik-btn-h', '--ik-seg-h', '--ik-seg-pad']);   // the kit's own knobs
   const missing = [...read].filter((t) => !local.has(t) && !new RegExp(`${t}\\s*:`).test(theme));
   assert.deepEqual(missing, [], `the theme does not define: ${missing.join(', ')}`);
 });
