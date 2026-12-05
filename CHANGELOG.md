@@ -8,6 +8,21 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [2.9.0] - 2026-12-05
+
+### The AI Expansion card: what the AI added stands apart (ICOR-78)
+
+Tom (5 Dec 2026): "I want the AI Expansion INKLINERL designed like a Card, so it stands out as a separate content vs my personal content." The design: `design - AI Expansion card.md` (ICOR-59's workbench). New file `src/93-aix.css`; ICOR Journal 1.13.0 and ICOR Objects 1.19.0 put the classes on. Only tokens; no marker; the file stays plain Markdown.
+
+- **One flat card** for a journal entry's `## AI Expansion` section, from its heading to the line before the next `#` or `##` heading (or the end): a 1 px ring in `--ik-border-2`, the surface fill, the 12 px corner (`--ik-r-md`), 16 px inside, 24 px above and 16 px under it. No shadow: it does not float.
+- **The label** replaces the heading: the AI glyph (INKLINE's `sparkle`, 13 px, in `--aix-glyph`: the Refine place light on ink, the paper Refine glyph on paper; the glyph only, never the ring, fill or words) and "AI expansion" in 12 px, 500, text-2. With the cursor on the heading line it shows raw (`## ` in text-3) in 12 px monospace on the same 16 px row, so nothing jumps. The cursor in the AI's text deepens the ring to text-3.
+- **`## Original Text` is not drawn**: the person's words come first, unmarked. In Live Preview it is a quiet raw line only while the cursor is on it.
+- **Live Preview on lines**: CodeMirror measures its lines, so the ring and fill are each line's `::before` and the space around the card is padding; the 17 px sides beat Obsidian's `margin-left: 0 !important`, so a list line keeps its own indent.
+- **Reading view** on the section's blocks, and a **`:has()` fallback** with ICOR Journal off: the heading and the blocks after it up to the next `#` or `##`, the label from the heading itself; Original Text hidden only when the entry has the card. Reading view shows no "Add property".
+- **The folded row** of an inline journal object in a daily note (`ik-aix--fold`): 40 px, the label, the first words in 13.5 px text-2 with an ellipsis, a 24 px fold button in text-3; 44 px under a coarse pointer. Open inside an object's body (`ik-aix--in`): 8 px above and under.
+- **The Journal view's line** (`icj-card__aix`): 20 px, the glyph, "AI expansion" in 500, the first words cut with an ellipsis. No card in a card.
+- The class contract: `ik-aix`, `ik-aix--first`, `ik-aix--last`, `ik-aix--blank`, `ik-aix--in`, `ik-aix--fold`, `ik-aix__label`, `ik-aix__ex`, `ik-aix__tg`, `ik-aix-hide`, `ik-aix-orig`, `ik-aix-gap`, `is-edit`, `--aix-glyph`. Without the theme the classes do nothing but each plugin's plain fallback.
+
 ## [2.8.0] - 2026-12-05
 
 ### Instant creation: a new note opens at once, no dialog first (ICOR-77)

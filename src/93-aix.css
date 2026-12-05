@@ -1,0 +1,384 @@
+/* ==========================================================================
+   93 · AI EXPANSION CARD (2.9.0): what the AI added stands apart
+
+   ICOR-78. Tom, 5 Dec 2026: "I want the AI Expansion INKLINERL designed
+   like a Card, so it stands out as a separate content vs my personal
+   content." The design: 08 Workbench/2026-12-04 Linear UI study and
+   INKLINER upgrade/design - AI Expansion card.md (mockups
+   ai-expansion-card-*).
+
+   A journal entry's `## AI Expansion` section, from its heading to the line
+   before the next # or ## heading (or the end), is one flat card: a 1 px
+   ring in border-2, the surface fill, the 12 px corner, 16 px inside, 24 px
+   above and 16 px under it. No shadow (it does not float). Its heading is a
+   quiet label: the AI glyph (Refine, the place colour, on the glyph only)
+   and "AI expansion" in 12 px, 500, text-2. The person's words above it are
+   not boxed; their `## Original Text` heading is not drawn.
+
+   The class contract, which ICOR Journal and ICOR Objects put on and this
+   file draws (without the theme the classes do nothing):
+     ik-aix           every line (Live Preview) or block (reading view) of
+                      the section
+     ik-aix--first    its heading line or block
+     ik-aix--last     its last line or block
+     ik-aix--blank    a blank line right under the heading (Live Preview):
+                      folded to nothing, so the text starts 8 px under the
+                      label
+     ik-aix--in       inside an inline object's ruled body: 8 px above and
+                      under instead of 24 / 16
+     ik-aix--fold     the folded row in a daily note (one element, a button)
+     ik-aix__label    the label: glyph, "AI expansion"; .is-raw while the
+                      cursor is on the heading line
+     ik-aix__ex       the first words, in the folded row
+     ik-aix__tg       the fold button (right chevron folded, down open)
+     ik-aix-hide      the `## Original Text` heading line (Live Preview) or
+                      block (reading view), not drawn; ik-aix-orig the same
+                      line while the cursor is on it (a quiet raw line)
+     ik-aix-gap       a blank line under that heading or right above the
+                      card (Live Preview): folded to nothing
+     is-edit          on every line of the section while the selection is
+                      in it: the ring deepens to text-3, nothing moves
+   --aix-glyph is the Refine glyph of the room (91-calm's table: the place
+   light on ink, #a9620a on paper).
+
+   Live Preview: CodeMirror measures its lines, so nothing here gives a line
+   a vertical margin. The ring and fill are each line's ::before; the 24 px
+   above and 16 px under are padding outside it. The 17 px sides (1 px ring,
+   16 px inside) are a horizontal margin, so a list line keeps the indent
+   Obsidian writes into its style.
+
+   Reading view: the same card on the section's blocks (ICOR Journal marks
+   them). Without ICOR Journal the :has() fallback at the end finds the
+   heading and the blocks after it on its own.
+   ========================================================================== */
+
+.theme-dark,
+.theme-light {
+  --aix-glyph: var(--ik-glyph-refine);
+  --aix-pad: 16px;
+  --aix-side: 17px;      /* the 1 px ring and 16 px inside */
+}
+
+/* ---------- the label ---------------------------------------------------- */
+.ik-aix__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 16px;
+  vertical-align: top;
+  color: var(--ik-text-2);
+  font-family: var(--ik-font-body);
+  font-size: var(--ik-t-meta);
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-indent: 0;
+  white-space: nowrap;
+}
+.ik-aix__label svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: var(--aix-glyph);
+  stroke-width: 1.75px;
+}
+.ik-aix__tg {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  margin: -4px 0 -4px auto;
+  border-radius: var(--ik-r-xs);
+  color: var(--ik-text-3);
+  cursor: pointer;
+}
+.ik-aix__tg svg {
+  width: 14px;
+  height: 14px;
+}
+.ik-aix__tg:hover {
+  color: var(--ik-text-2);
+  background: var(--ik-fill);
+}
+
+/* ---------- Live Preview: the card on lines ------------------------------ */
+.cm-line.ik-aix {
+  position: relative;
+  z-index: 0;
+  margin-inline: var(--aix-side);
+}
+/* Obsidian pins every editor line's side margins at 0 with !important; the card's lines need theirs */
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.ik-aix {
+  margin-inline: var(--aix-side) !important;
+}
+.cm-line.ik-aix::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--aix-side));
+  border: 1px solid var(--ik-border-2);
+  border-block-width: 0;
+  background: var(--ik-surface);
+  pointer-events: none;
+}
+.cm-line.ik-aix.is-edit::before {
+  border-color: var(--ik-text-3);
+}
+/* the heading line: 24 px above the ring, 16 px inside it, the 16 px label row, 8 px to the text */
+.markdown-source-view.mod-cm6 .cm-line.ik-aix--first,
+.cm-line.ik-aix--first {
+  padding-top: calc(24px + 1px + var(--aix-pad));
+  padding-bottom: 8px;
+  font-size: var(--ik-t-meta);
+  line-height: 16px;
+}
+.cm-line.ik-aix--first::before {
+  top: 24px;
+  border-top-width: 1px;
+  border-radius: var(--ik-r-md) var(--ik-r-md) 0 0;
+}
+/* the last line: 16 px inside the ring, 16 px under it */
+.markdown-source-view.mod-cm6 .cm-line.ik-aix--last,
+.cm-line.ik-aix--last {
+  padding-bottom: calc(var(--aix-pad) + 1px + 16px);
+}
+.cm-line.ik-aix--last::before {
+  bottom: 16px;
+  border-bottom-width: 1px;
+  border-radius: 0 0 var(--ik-r-md) var(--ik-r-md);
+}
+.cm-line.ik-aix--first.ik-aix--last::before {
+  border-radius: var(--ik-r-md);
+}
+/* inside an inline object's body: 8 px above and under */
+.markdown-source-view.mod-cm6 .cm-line.ik-aix--in.ik-aix--first,
+.cm-line.ik-aix--in.ik-aix--first {
+  padding-top: calc(8px + 1px + var(--aix-pad));
+}
+.cm-line.ik-aix--in.ik-aix--first::before { top: 8px; }
+.markdown-source-view.mod-cm6 .cm-line.ik-aix--in.ik-aix--last,
+.cm-line.ik-aix--in.ik-aix--last {
+  padding-bottom: calc(var(--aix-pad) + 1px + 8px);
+}
+.cm-line.ik-aix--in.ik-aix--last::before { bottom: 8px; }
+/* an open card's label row ends in the fold button */
+.cm-line.ik-aix--in .ik-aix__label {
+  display: flex;
+  width: 100%;
+}
+/* the raw heading while the cursor is on its line: the same 16 px row, monospace, `## ` in text-3, so nothing jumps */
+.markdown-source-view.mod-cm6 .cm-line.ik-aix--first.HyperMD-header,
+.markdown-source-view.mod-cm6 .cm-line.ik-aix--first .cm-header {
+  font-family: var(--ik-font-code);
+  font-size: var(--ik-t-meta);
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--ik-text-2);
+}
+.markdown-source-view.mod-cm6 .cm-line.ik-aix--first .cm-formatting-header {
+  color: var(--ik-text-3);
+}
+/* blank lines right under the heading fold away, so the text starts 8 px under the label */
+.markdown-source-view.mod-cm6 .cm-line.ik-aix--blank,
+.cm-line.ik-aix--blank {
+  height: 0;
+  padding-block: 0;
+  font-size: 0;
+  line-height: 0;
+  overflow: hidden;
+}
+.cm-line.ik-aix--first.ik-aix--last .ik-aix__label { margin: 0; }
+/* Obsidian's fold arrow and the heading's hover affordances stay out of the label row */
+.cm-line.ik-aix--first .cm-fold-indicator { display: none; }
+
+/* ---------- Original Text: not drawn -------------------------------------- */
+/* the line keeps its place in the text (CodeMirror needs it), at no height; the cursor on it shows it raw, a quiet
+   12 px line in text-3. The blank lines under it and right above the card fold away too (ik-aix-gap), so the
+   person's words start where the properties end and the card sits 24 px under them */
+.markdown-source-view.mod-cm6 .cm-line.ik-aix-orig,
+.markdown-source-view.mod-cm6 .cm-line.ik-aix-orig .cm-header,
+.markdown-source-view.mod-cm6 .cm-line.ik-aix-orig .cm-formatting-header {
+  color: var(--ik-text-3);
+  font-family: var(--ik-font-code);
+  font-size: var(--ik-t-meta);
+  font-weight: 400;
+  line-height: 16px;
+}
+.markdown-source-view.mod-cm6 .cm-line.ik-aix-gap,
+.cm-line.ik-aix-gap,
+.markdown-source-view.mod-cm6 .cm-line.ik-aix-hide,
+.cm-line.ik-aix-hide {
+  height: 0;
+  padding-block: 0;
+  font-size: 0;
+  line-height: 0;
+  overflow: hidden;
+}
+.markdown-rendered .ik-aix-hide { display: none; }
+
+/* ---------- reading view: the card on blocks ------------------------------ */
+/* reading view has nothing to edit: no "Add property" under a note's facts */
+.markdown-reading-view .metadata-add-button { display: none; }
+.markdown-rendered .ik-aix {
+  display: flow-root;
+  margin: 0;
+  padding: 0 var(--aix-pad);
+  border: 1px solid var(--ik-border-2);
+  border-block-width: 0;
+  background: var(--ik-surface);
+}
+.markdown-rendered .ik-aix--first {
+  margin-top: 24px;
+  padding-top: var(--aix-pad);
+  border-top-width: 1px;
+  border-radius: var(--ik-r-md) var(--ik-r-md) 0 0;
+}
+.markdown-rendered .ik-aix--last {
+  margin-bottom: 16px;
+  padding-bottom: var(--aix-pad);
+  border-bottom-width: 1px;
+  border-radius: 0 0 var(--ik-r-md) var(--ik-r-md);
+}
+.markdown-rendered .ik-aix--first.ik-aix--last { border-radius: var(--ik-r-md); }
+.markdown-rendered .ik-aix--first > h2 { display: none; }
+.markdown-rendered .ik-aix--first > .ik-aix__label {
+  display: flex;
+  margin: 0 0 8px;
+}
+.markdown-rendered .ik-aix--first.ik-aix--last > .ik-aix__label { margin-bottom: 0; }
+.markdown-rendered .ik-aix > :first-child:not(.ik-aix__label),
+.markdown-rendered .el-h2:has(> h2[data-heading="AI Expansion" i]) ~ [class^="el-"] > :first-child { margin-top: 0; }
+.markdown-rendered .ik-aix--last > :last-child { margin-bottom: 0; }
+
+/* ---------- the folded row (an inline journal object in a daily note) ---- */
+.ik-aix-slot { padding: 8px 0; }
+.ik-aix.ik-aix--fold {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 40px;
+  margin: 0;
+  padding: 0 12px 0 var(--aix-pad);
+  border: 1px solid var(--ik-border-2);
+  border-radius: var(--ik-r-md);
+  background: var(--ik-surface);
+  cursor: pointer;
+  font-size: var(--ik-t-ui);
+  line-height: 20px;
+}
+.ik-aix--fold .ik-aix__label { flex: none; }
+.ik-aix--fold .ik-aix__ex {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ik-text-2);
+  font-size: var(--ik-t-ui);
+  line-height: 20px;
+}
+.ik-aix--fold .ik-aix__tg { margin: 0; }
+.ik-aix--fold:hover .ik-aix__tg {
+  color: var(--ik-text-2);
+  background: var(--ik-fill);
+}
+.ik-aix--fold:focus-visible {
+  outline: 1.5px solid var(--ik-focus);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .ik-aix.ik-aix--fold { height: auto; min-height: var(--ik-touch, 44px); }
+  .ik-aix__tg { width: var(--ik-touch, 44px); height: var(--ik-touch, 44px); margin-block: -10px; }
+}
+
+/* ---------- the Journal view's card list: one quiet line, no card in a card */
+/* the card's body is a flex column with an 8 px gap, so the line takes no margin of its own */
+.icj-card__aix {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  margin: 0;
+  color: var(--ik-text-2);
+  font-size: var(--ik-t-meta);
+  line-height: 20px;
+}
+.icj-card__aix svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: var(--aix-glyph);
+  stroke-width: 1.75px;
+}
+.icj-card__aix-k { flex: none; font-weight: 500; }
+.icj-card__aix-ex {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- reading view without ICOR Journal: the :has() fallback -------- */
+/* the heading block, the blocks after it up to the next # or ## block, the last of them; only where Journal has not
+   marked the section already. The label is the heading itself: the glyph a mask in --aix-glyph, the words its own
+   ("AI expansion", sentence case, in place of the heading's text). */
+.markdown-rendered .el-h2:not(.ik-aix):has(> h2[data-heading="AI Expansion" i]),
+.markdown-rendered .el-h2:has(> h2[data-heading="AI Expansion" i]) ~ [class^="el-"]:not(.ik-aix, .el-h1, .el-h2):not(.el-h2:has(> h2[data-heading="AI Expansion" i]) ~ :is(.el-h1, .el-h2) ~ *) {
+  display: flow-root;
+  margin: 0;
+  padding: 0 var(--aix-pad);
+  border: 1px solid var(--ik-border-2);
+  border-block-width: 0;
+  background: var(--ik-surface);
+}
+.markdown-rendered .el-h2:not(.ik-aix):has(> h2[data-heading="AI Expansion" i]) {
+  margin-top: 24px;
+  padding-top: var(--aix-pad);
+  border-top-width: 1px;
+  border-radius: var(--ik-r-md) var(--ik-r-md) 0 0;
+}
+.markdown-rendered .el-h2:not(.ik-aix):has(> h2[data-heading="AI Expansion" i]):not(:has(+ [class^="el-"]:not(.el-h1, .el-h2))),
+.markdown-rendered .el-h2:has(> h2[data-heading="AI Expansion" i]) ~ [class^="el-"]:not(.ik-aix, .el-h1, .el-h2):not(.el-h2:has(> h2[data-heading="AI Expansion" i]) ~ :is(.el-h1, .el-h2) ~ *):not(:has(+ [class^="el-"]:not(.el-h1, .el-h2))) {
+  margin-bottom: 16px;
+  padding-bottom: var(--aix-pad);
+  border-bottom-width: 1px;
+  border-radius: 0 0 var(--ik-r-md) var(--ik-r-md);
+}
+.markdown-rendered .el-h2:not(.ik-aix):has(> h2[data-heading="AI Expansion" i]):not(:has(+ [class^="el-"]:not(.el-h1, .el-h2))) {
+  border-radius: var(--ik-r-md);
+}
+.markdown-rendered .el-h2:not(.ik-aix) > h2[data-heading="AI Expansion" i] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 16px;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  font-size: 0;
+  line-height: 16px;
+}
+.markdown-rendered .el-h2:not(.ik-aix) > h2[data-heading="AI Expansion" i]::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  flex: none;
+  background-color: var(--aix-glyph);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.markdown-rendered .el-h2:not(.ik-aix) > h2[data-heading="AI Expansion" i]::after {
+  content: "AI expansion";
+  color: var(--ik-text-2);
+  font-family: var(--ik-font-body);
+  font-size: var(--ik-t-meta);
+  font-weight: 500;
+}
+.markdown-rendered .el-h2:not(.ik-aix) > h2[data-heading="AI Expansion" i] > * { display: none; }
+/* the person's words come first, unmarked: their heading is not drawn when the entry has the card */
+.markdown-rendered:has(> .markdown-preview-sizer > .el-h2 > h2[data-heading="AI Expansion" i]) .el-h2:has(> h2[data-heading="Original Text" i]) {
+  display: none;
+}
