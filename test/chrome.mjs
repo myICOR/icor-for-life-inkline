@@ -13,12 +13,28 @@
    mode moved to chrome-headless-shell) and the old mode in older builds; both
    lay out and dump the same DOM. */
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { tmpdir } from 'node:os';
+import { tmpdir, homedir } from 'node:os';
 
-export const CHROME = process.env.CHROME_BIN
-  || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+/* Chrome for Testing only (Playwright's or Puppeteer's download), never the person's own Chrome: a headless run of
+   /Applications/Google Chrome.app shares its process and can block the real one (Tom, 5 Dec 2026). CHROME_BIN
+   overrides; with neither, the tests stop and say so. */
+function chromeForTesting() {
+  const roots = [join(homedir(), 'Library/Caches/ms-playwright'), join(homedir(), '.cache/puppeteer/chrome')];
+  for (const root of roots) {
+    if (!existsSync(root)) continue;
+    for (const d of readdirSync(root).sort().reverse()) {
+      for (const sub of ['chrome-mac-arm64', 'chrome-mac-x64', 'chrome-mac']) {
+        const bin = join(root, d, sub, 'Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing');
+        if (existsSync(bin)) return bin;
+      }
+    }
+  }
+  throw new Error('No Chrome for Testing found (npx playwright install chromium), and CHROME_BIN is not set. The tests never start the real Google Chrome.');
+}
+export const CHROME = process.env.CHROME_BIN || chromeForTesting();
+if (/\/Applications\/Google Chrome\.app\//.test(CHROME)) throw new Error('CHROME_BIN points at the real Google Chrome; use Chrome for Testing.');
 
 /* A run that has not finished in this time is stuck, not slow. */
 const TIMEOUT_MS = Number(process.env.CHROME_TIMEOUT_MS) || 90_000;

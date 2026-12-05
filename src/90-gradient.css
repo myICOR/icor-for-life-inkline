@@ -90,12 +90,7 @@ body {
   border-bottom: 1px solid var(--ink-hairline);
   padding-bottom: 0.4em;
 }
-.view-content .bases-cards-item {
-  background: var(--ink-glass);
-  border: 1px solid var(--ink-glass-edge);
-  border-radius: var(--ink-radius-glass);
-  box-shadow: var(--ink-depth);
-}
+/* .bases-cards-item: flat since 2.5.0 (src/87-bases.css; INKLINERL rule 18, in-flow cards carry no shadow) */
 .markdown-rendered pre,
 .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin-bg {
   box-shadow: var(--ink-depth);

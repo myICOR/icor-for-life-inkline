@@ -8,6 +8,27 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [2.5.0] - 2026-12-05
+
+Bases in the INKLINERL look (ICOR-69, from the research "INKLINERL for Bases"; Tom, 5 Dec 2026: Bases are in the main navigation now, so they read like the rest of the app). New file `src/87-bases.css`, on Obsidian 1.15's own Bases variables first and its class names only where no variable exists. No new colour, no marker; done is the one state with a colour (`--ik-state-done`, the INKLINE green). The values (a status as glyph and word, dates in words, names without a type suffix, "13 goals · 2 overdue") are ICOR Objects' part, not this file's.
+
+### Changed
+- **Rows are 32 px, 44 px on touch**, set only through `--bases-table-row-height`, the number Obsidian's scroller reads to place every row, so scrolling, keys and taps stay right. No height is ever set on a row or cell. An open base takes the new height the next time it draws (reopen it, or switch views).
+- **One hairline per row, no grid.** No column lines; app.css's line above every row (which stacked into a bright double over the head, above each group and under the last row) is gone. One line under the head.
+- **Quiet heads**: 12 px in text-3, no type icons; the sort arrow small.
+- **The toolbar sits on the header height** (rule 20) with its menus as icons, their words kept for screen readers (clipped, not removed: Obsidian gives the buttons no other name). The views menu, the count (a quiet line without its icon) and New (in a ring, with its word) keep theirs. The items no longer overlap by 2 px.
+- **Names and chip words are in the text colour**; only the type's icon carries its colour (Tom, 5 Dec 2026: "the icon with color is enough and the titles don't need to have the same color"), in tables, cards and lists. Names are never underlined (only on hover or keyboard focus, faintly) and a long name ends in an ellipsis instead of being cut mid-letter. Names, the head and the group words line up 20 px in.
+- **Chips are 22 px with 8 px sides, filled**, one step fuller on a hovered row, so a hover never hides them; a short name ("Health") is no longer cut by a pixel.
+- **A date's link and calendar icons show only on a hovered or focused row** with a mouse (on touch they stay). A ticked checkbox is the done green.
+- **Group heads**: the value without "Status:", in a faint band, 36 px (44 on touch) and 8 px above their rows; Obsidian measures a table's group head before it places the rows, so this is safe.
+- **Cards are flat**: a ring, no shadow (rule 18; the gradient look's glass and depth on cards are gone), 16 px inside, the property's name quiet over its value, the title in the text colour. A cards group head keeps 8 px clear above and below.
+- **The list view** has dense rows without bullets (a numbered list keeps its number, inside the row), filled on hover, the name in the text colour and the rest after a quiet dot.
+- **The sticky head and summary row stay opaque** (the pane's ground), so rows scrolling under them never show through. Cards line up with the table, 20 px from the pane.
+
+### Tests
+- `test/bases.test.mjs` renders all of this on Obsidian's own DOM behind every app.css on the machine, in both rooms and on touch.
+- **The tests run only Chrome for Testing** (Playwright's or Puppeteer's download, or `CHROME_BIN`), never `/Applications/Google Chrome.app`: a headless run of the real Chrome shares its process and can block the person's own (5 Dec 2026). With none installed they stop and say so.
+
 ## [2.4.2] - 2026-12-05
 
 ### Fixed
