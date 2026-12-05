@@ -13,7 +13,7 @@ GitHub; this file starts with 1.6.1.
 ### Flow qualification fixes (5 Dec 2026)
 
 - **Paper text-3 reads on a selected row**: `#5e5a52` (was `#635f57`). The date beside Today in the navigation, on its selected fill, was 4.4:1 in light mode; it is 4.7:1 now, 6.2:1 on the page, and still a step lighter than text-2 (X1-02).
-- **The daily note's week strip never wraps mid-week**: the seven days and the arrows stay on one line, and a column too narrow for them scrolls sideways (no bar shown) instead of putting "Sun 6" on its own line (X2). The strip is ICOR Objects'; this only overrides its wrapping.
+- **The daily note's week strip never wraps mid-week** (X2): the seven days keep one line. Where the days and the arrows do not fit side by side, the arrows and Today move under the days as one group, and in a phone-narrow column the days show their numbers only (each day still says its whole date to a screen reader). Nothing is hidden or scrolled away. The strip is ICOR Objects'; this only overrides its layout.
 
 ## [2.10.0] - 2026-12-05
 

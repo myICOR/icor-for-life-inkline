@@ -411,9 +411,15 @@ body .workspace .mod-root .workspace-tab-header[data-type=empty] .workspace-tab-
 }
 
 /* 2.10.1 (flow qualification X2, 5 Dec 2026): the daily note's week strip (ICOR Objects' .ico-day-strip) never wraps in the
-   middle of the week. The seven days and the arrows stay on one line; a column too narrow for them scrolls sideways
-   (no bar shown) instead of putting "Sun 6" on a line of its own. */
-.ico-day-head .ico-day-strip { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
-.ico-day-head .ico-day-strip::-webkit-scrollbar { display: none; }
+   middle of the week, and its arrows and Today stay in sight. The seven days keep one line; where the days and the
+   arrows do not fit side by side, the arrows and Today move under the days as one group; in a phone-narrow column the
+   days show their numbers only (each day's button still says its whole date to a screen reader). */
+.ico-day-head { container-type: inline-size; container-name: ico-day-head; }
 .ico-day-head .ico-day-strip > *, .ico-day-head .ico-day-strip__group > * { flex: none; }
 .ico-day-head .ico-day-strip__day, .ico-day-head .ico-day-strip__day > * { white-space: nowrap; }
+@container ico-day-head (max-width: 640px) {
+  .ico-day-head .ico-day-strip__group { flex-basis: 100%; justify-content: flex-start; margin-left: 0; }
+}
+@container ico-day-head (max-width: 440px) {
+  .ico-day-head .ico-day-strip__wd { display: none; }
+}
