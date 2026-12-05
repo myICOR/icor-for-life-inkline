@@ -4439,7 +4439,7 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
 }
 body.is-mobile .ik-seg.ik-seg, body.is-mobile .ik-seg.ik-seg.ik-seg--sm { --ik-seg-h: var(--ik-touch, 44px); }
 
-/* ---------- work states (INKLINERL §51, rules 21-22) -------------------
+/* ---------- work states (INKLINERL, rules 21-22) ----------------------
    The glyphs are the ICOR kit's statusGlyph() (status-glyphs.js's seven):
    the shape says the state, only done has a colour (green). A stage colour
    never marks a state. */
