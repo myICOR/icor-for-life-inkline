@@ -195,6 +195,27 @@
 /* Obsidian's fold arrow and the heading's hover affordances stay out of the label row */
 .cm-line.ik-aix--first .cm-fold-indicator { display: none; }
 
+/* the room around the card is real lines where the note has them: the blank line right above the card is the 24 px
+   gap (8 px inside a box) and the blank line under the label the 8 px gap (ik-aix-gap--space, ik-aix--space), so
+   the card's first line starts at its ring; without such a blank line the padding above does the same */
+.markdown-source-view.mod-cm6 .cm-line.ik-aix-gap.ik-aix-gap--space,
+.cm-line.ik-aix-gap.ik-aix-gap--space { height: 24px; }
+.markdown-source-view.mod-cm6 .cm-line.ik-aix-gap.ik-aix-gap--space:has(+ .ik-aix--in, + .ik-aix-slot),
+.cm-line.ik-aix-gap.ik-aix-gap--space:has(+ .ik-aix--in, + .ik-aix-slot) { height: 8px; }
+.markdown-source-view.mod-cm6 .cm-line.ik-aix-gap--space + .cm-line.ik-aix--first,
+.cm-line.ik-aix-gap--space + .cm-line.ik-aix--first { padding-top: calc(1px + var(--aix-pad)); }
+.cm-line.ik-aix-gap--space + .cm-line.ik-aix--first::before,
+.cm-line.ik-aix-gap--space + .cm-line.ik-aix--in.ik-aix--first::before { top: 0; }
+.cm-line.ik-aix-gap--space + .ik-aix-slot { padding-top: 0; }
+.cm-line.ik-aix-gap--space + .cm-line.ik-aix--in.ik-aix--first .ik-aix__tg { top: calc(1px + var(--aix-pad) - 4px); }
+.markdown-source-view.mod-cm6 .cm-line.ik-aix--blank.ik-aix--space,
+.cm-line.ik-aix--blank.ik-aix--space { height: 8px; }
+/* a blank line inside the card has nothing to hide, and its ring (the ::before, 17 px out) must not be clipped */
+.markdown-source-view.mod-cm6 .cm-line.ik-aix--blank,
+.cm-line.ik-aix--blank { overflow: visible; }
+.markdown-source-view.mod-cm6 .cm-line.ik-aix--first:has(+ .ik-aix--space),
+.cm-line.ik-aix--first:has(+ .ik-aix--space) { padding-bottom: 0; }
+
 /* ---------- Original Text: not drawn -------------------------------------- */
 /* the line keeps its place in the text (CodeMirror needs it), at no height; the cursor on it shows it raw, a quiet
    12 px line in text-3. The blank lines under it and right above the card fold away too (ik-aix-gap), so the
@@ -223,36 +244,52 @@
 /* ---------- reading view: the card on blocks ------------------------------ */
 /* reading view has nothing to edit: no "Add property" under a note's facts */
 .markdown-reading-view .metadata-add-button { display: none; }
+/* the section's blocks keep real room between them (8 px under the label, 10 px between paragraphs); the ring and the
+   fill are each block's ::before, reaching up over that room, so the card reads as one box */
 .markdown-rendered .ik-aix {
+  position: relative;
+  z-index: 0;
   display: flow-root;
-  margin: 0;
-  padding: 0 var(--aix-pad);
+  margin: 10px 0 0;
+  padding: 0 var(--aix-side);
+  border: 0;               /* a plugin's plain fallback rings the block itself; here the ::before does */
+  background: none;
+}
+.markdown-rendered .ik-aix > * { margin-block: 0; }
+.markdown-rendered .ik-aix::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -10px 0 0;
   border: 1px solid var(--ik-border-2);
   border-block-width: 0;
   background: var(--ik-surface);
+  pointer-events: none;
 }
+.markdown-rendered .ik-aix--first + .ik-aix { margin-top: 8px; }
+.markdown-rendered .ik-aix--first + .ik-aix::before { top: -8px; }
 .markdown-rendered .ik-aix--first {
   margin-top: 24px;
-  padding-top: var(--aix-pad);
+  padding-top: calc(1px + var(--aix-pad));
+}
+.markdown-rendered .ik-aix--first::before {
+  top: 0;
   border-top-width: 1px;
   border-radius: var(--ik-r-md) var(--ik-r-md) 0 0;
 }
 .markdown-rendered .ik-aix--last {
   margin-bottom: 16px;
-  padding-bottom: var(--aix-pad);
+  padding-bottom: calc(1px + var(--aix-pad));
+}
+.markdown-rendered .ik-aix--last::before {
   border-bottom-width: 1px;
   border-radius: 0 0 var(--ik-r-md) var(--ik-r-md);
 }
-.markdown-rendered .ik-aix--first.ik-aix--last { border-radius: var(--ik-r-md); }
+.markdown-rendered .ik-aix--first.ik-aix--last::before { border-radius: var(--ik-r-md); }
 .markdown-rendered .ik-aix--first > h2 { display: none; }
-.markdown-rendered .ik-aix--first > .ik-aix__label {
-  display: flex;
-  margin: 0 0 8px;
-}
-.markdown-rendered .ik-aix--first.ik-aix--last > .ik-aix__label { margin-bottom: 0; }
-.markdown-rendered .ik-aix > :first-child:not(.ik-aix__label),
-.markdown-rendered .el-h2:has(> h2[data-heading="AI Expansion" i]) ~ [class^="el-"] > :first-child { margin-top: 0; }
-.markdown-rendered .ik-aix--last > :last-child { margin-bottom: 0; }
+.markdown-rendered .ik-aix--first > .ik-aix__label { display: flex; }
+.markdown-rendered .ik-aix ul,
+.markdown-rendered .ik-aix ol { margin-block: 0; }
 
 /* ---------- the folded row (an inline journal object in a daily note) ---- */
 .ik-aix-slot { padding: 8px 0; }
@@ -381,6 +418,7 @@
   font-weight: 500;
 }
 .markdown-rendered .el-h2:not(.ik-aix) > h2[data-heading="AI Expansion" i] > * { display: none; }
+.markdown-rendered .el-h2:has(> h2[data-heading="AI Expansion" i]) ~ [class^="el-"]:not(.ik-aix) > :first-child { margin-top: 0; }
 /* the person's words come first, unmarked: their heading is not drawn when the entry has the card */
 .markdown-rendered:has(> .markdown-preview-sizer > .el-h2 > h2[data-heading="AI Expansion" i]) .el-h2:has(> h2[data-heading="Original Text" i]) {
   display: none;

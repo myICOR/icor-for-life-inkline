@@ -25,9 +25,10 @@ test('a flat card: a 1 px ring in border-2, the surface fill, the 12 px corner t
   const lp = rule('.cm-line.ik-aix::before {');
   assert.match(lp, /border: 1px solid var\(--ik-border-2\)/);
   assert.match(lp, /background: var\(--ik-surface\)/);
-  const rd = rule('.markdown-rendered .ik-aix {');
-  assert.match(rd, /padding: 0 var\(--aix-pad\)/);
+  const rd = rule('.markdown-rendered .ik-aix::before {');
   assert.match(rd, /border: 1px solid var\(--ik-border-2\)/);
+  assert.match(rd, /background: var\(--ik-surface\)/);
+  assert.match(rule('.markdown-rendered .ik-aix {'), /padding: 0 var\(--aix-side\)/);
   assert.match(css, /--aix-pad: 16px/);
   assert.match(css, /border-radius: var\(--ik-r-md\)/);
   assert.doesNotMatch(css, /box-shadow/, 'the card does not float');
@@ -38,6 +39,12 @@ test('24 px above the card and 16 px under it; 8 px inside an inline object', ()
   assert.match(rule('.cm-line.ik-aix--last {'), /padding-bottom: calc\(var\(--aix-pad\) \+ 1px \+ 16px\)/);
   assert.match(rule('.markdown-rendered .ik-aix--first {'), /margin-top: 24px/);
   assert.match(rule('.markdown-rendered .ik-aix--last {'), /margin-bottom: 16px/);
+  // reading view: real room between the blocks (8 px under the label, 10 px between paragraphs), bridged by the ring
+  assert.match(rule('.markdown-rendered .ik-aix--first + .ik-aix {'), /margin-top: 8px/);
+  assert.match(rule('.markdown-rendered .ik-aix--first + .ik-aix::before {'), /top: -8px/);
+  // Live Preview: the blank line above the card is the 24 px room (8 px in a box), the one under the label 8 px
+  assert.match(rule('.cm-line.ik-aix-gap.ik-aix-gap--space { height'), /^ 24px; $|24px/);
+  assert.match(css, /\.cm-line\.ik-aix--blank\.ik-aix--space \{ height: 8px; \}/);
   assert.match(rule('.cm-line.ik-aix--in.ik-aix--first {'), /padding-top: calc\(8px \+ 1px \+ var\(--aix-pad\)\)/);
 });
 
