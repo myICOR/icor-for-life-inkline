@@ -408,7 +408,7 @@ body {
   --ink-input: #fffdf7;
   --ink-paper: #090a0c;        /* INKLINER: text is ink (was #171a20) */
   --ink-paper-dim: #57534a;    /* text-2: 6.9:1 on the page, 5.9:1 on a row's fill (2.10.0; was #625e54, 4.3:1 on a fill) */
-  --ink-paper-faint: #615d54;  /* 6.2:1 on the page, 5.2:1 on a row's fill (2.10.0; was #6f6b61, 3.9:1 on a fill) */
+  --ink-paper-faint: #66625a;  /* 5.6:1 on the page, 4.6:1 on a row's fill (2.10.0; was #6f6b61, 3.9:1 on a fill); a step lighter than text-2 */
   --ink-heading-secondary: #2e2c26;
   --ink-marker: #d43f16;
   --ink-marker-up: #8f2e10;

@@ -221,7 +221,7 @@
    what overflows these widgets, so a ::before reaching out would be cut; a shadow is drawn outside the box and never
    over it). A table and a callout get the card's fill inside; an embed keeps its own frame and tint. A table widget
    pads itself 16 px (for its scroll), so it moves in 1 px and only the 1 px ring is beside it. */
-.markdown-source-view.mod-cm6 .cm-content > .cm-line.ik-aix--first ~ :not(.cm-line):has(~ .cm-line.ik-aix) {
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.ik-aix--first ~ :is(.cm-embed-block, .cm-table-widget, .cm-callout, .internal-embed):has(~ .cm-line.ik-aix) {
   --aix-ring: var(--ik-border-2);
   margin-inline: var(--aix-side) !important;
   box-shadow: calc(-1 * var(--aix-pad)) 0 0 0 var(--ik-surface), var(--aix-pad) 0 0 0 var(--ik-surface), calc(-1 * var(--aix-side)) 0 0 0 var(--aix-ring), var(--aix-side) 0 0 0 var(--aix-ring);
@@ -252,7 +252,7 @@
   background: var(--ink-glass);
   pointer-events: none;
 }
-.markdown-source-view.mod-cm6 .cm-content > .cm-line.ik-aix--first.is-edit ~ :not(.cm-line):has(~ .cm-line.ik-aix) {
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.ik-aix--first.is-edit ~ :is(.cm-embed-block, .cm-table-widget, .cm-callout, .internal-embed):has(~ .cm-line.ik-aix) {
   --aix-ring: var(--ik-text-3);
 }
 
@@ -308,6 +308,13 @@
 }
 .markdown-rendered .ik-aix--first + .ik-aix { margin-top: 8px; }
 .markdown-rendered .ik-aix--first + .ik-aix::before { top: -8px; }
+/* 2.10.0: the room between the card's blocks lives inside each block (padding, the ::before from its top), not above
+   it: a table's block scrolls sideways and clipped a ::before reaching 10 px up, so a strip of page broke the card
+   between a paragraph and a table */
+.markdown-rendered .ik-aix:not(.ik-aix--first) { margin-top: 0; padding-top: 10px; }
+.markdown-rendered .ik-aix:not(.ik-aix--first)::before { top: 0; }
+.markdown-rendered .ik-aix--first + .ik-aix.ik-aix { margin-top: 0; padding-top: 8px; }
+.markdown-rendered .ik-aix--first + .ik-aix.ik-aix::before { top: 0; }
 .markdown-rendered .ik-aix--first {
   margin-top: 24px;
   padding-top: calc(1px + var(--aix-pad));
