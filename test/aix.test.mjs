@@ -53,7 +53,7 @@ test('the label: 16 px row, 12 px 500 text-2, a 13 px glyph in the Refine place 
   assert.match(l, /font-size: var\(--ik-t-meta\)/);
   assert.match(l, /font-weight: 500/);
   assert.match(l, /color: var\(--ik-text-2\)/);
-  const g = rule('.ik-aix__label svg {');
+  const g = rule('.ik-aix__label .ik-aix__glyph {');
   assert.match(g, /width: 13px/);
   assert.match(g, /color: var\(--aix-glyph\)/);
   assert.match(rule('.markdown-source-view.mod-cm6 .cm-line.ik-aix--first.HyperMD-header,'), /line-height: 16px/);

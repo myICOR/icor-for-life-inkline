@@ -75,7 +75,7 @@
   text-indent: 0;
   white-space: nowrap;
 }
-.ik-aix__label svg {
+.ik-aix__label .ik-aix__glyph {
   width: 13px;
   height: 13px;
   flex: none;
@@ -162,10 +162,13 @@
   padding-bottom: calc(var(--aix-pad) + 1px + 8px);
 }
 .cm-line.ik-aix--in.ik-aix--last::before { bottom: 8px; }
-/* an open card's label row ends in the fold button */
-.cm-line.ik-aix--in .ik-aix__label {
-  display: flex;
-  width: 100%;
+/* an open card's label row ends in the fold button: placed on the line's right end, so the label stays inline and
+   CodeMirror's cursor buffers beside it never wrap onto rows of their own */
+.cm-line.ik-aix--in.ik-aix--first .ik-aix__tg {
+  position: absolute;
+  top: calc(8px + 1px + var(--aix-pad) - 4px);
+  right: -4px;
+  margin: 0;
 }
 /* the raw heading while the cursor is on its line: the same 16 px row, monospace, `## ` in text-3, so nothing jumps */
 .markdown-source-view.mod-cm6 .cm-line.ik-aix--first.HyperMD-header,
