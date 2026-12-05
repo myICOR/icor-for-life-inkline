@@ -146,8 +146,12 @@ body:not(.icor-props-folding) .metadata-container > .metadata-properties-heading
 body:not(.icor-props-folding) .metadata-container.is-collapsed > .metadata-content {
   display: block;
 }
+/* 2.10.0 (final INKLINERL pass, rule 14): 4 px between the facts' rows, so two rows never touch (reading view too,
+   where Obsidian draws them flush); the hover wash of one row never meets the next */
 body:not(.icor-props-folding) .metadata-container .metadata-properties {
-  gap: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-1, 4px);
 }
 body:not(.icor-props-folding) .metadata-container .metadata-property {
   align-items: center;
@@ -274,4 +278,25 @@ body:not(.icor-props-folding) .metadata-container .multi-select-pill:not(.ico-ty
   box-shadow: none;
   background: var(--ik-fill);
   color: var(--ik-text-2);
+}
+
+/* ---------- callouts and embeds in the flow (2.10.0, final INKLINERL pass) ---------- */
+/* rule 18: a callout and an embed sit in the text, they do not float: no outer shadow (the glass and its edge stay).
+   As strong as the gradient's own rule (body.inkline-gradient …), and later. */
+body .markdown-rendered .callout.callout,
+body .markdown-source-view.mod-cm6 .callout.callout,
+body .markdown-rendered .markdown-embed.markdown-embed,
+body .markdown-source-view.mod-cm6 .markdown-embed.markdown-embed,
+body .markdown-rendered .internal-embed.file-embed.file-embed {
+  box-shadow: none;
+}
+/* rule 15: a callout is a card now (the glass and its edge), so its words keep 12 px from the edge, 16 px at the
+   sides; rule 14: 8 px between its title and its words */
+body .markdown-rendered .callout.callout,
+body .markdown-source-view.mod-cm6 .callout.callout {
+  padding: var(--size-4-3, 12px) var(--size-4-4, 16px);
+}
+body .callout > .callout-title + .callout-content {
+  margin-top: var(--size-4-2, 8px);
+  padding-top: 0;
 }

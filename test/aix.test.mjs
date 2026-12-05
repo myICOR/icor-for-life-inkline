@@ -31,7 +31,14 @@ test('a flat card: a 1 px ring in border-2, the surface fill, the 12 px corner t
   assert.match(rule('.markdown-rendered .ik-aix {'), /padding: 0 var\(--aix-side\)/);
   assert.match(css, /--aix-pad: 16px/);
   assert.match(css, /border-radius: var\(--ik-r-md\)/);
-  assert.doesNotMatch(css, /box-shadow/, 'the card does not float');
+  // the card does not float: the only shadows are the side strips beside a table, callout or embed in Live Preview
+  // (2.10.0), drawn with no blur and no spread (ring and fill beside the block, never under it)
+  for (const m of css.matchAll(/box-shadow:([^;]+);/g)) {
+    for (const part of m[1].split(/,(?![^(]*\))/)) {
+      const nums = part.replace(/var\([^)]*\)\)?|calc\([^)]*\)/g, (x) => (/^calc/.test(x) ? '1px' : '')).match(/-?[\d.]+px/g) || [];
+      assert.ok(!nums[2] || parseFloat(nums[2]) === 0, `the card does not float: ${part.trim()}`);
+    }
+  }
 });
 
 test('24 px above the card and 16 px under it; 8 px inside an inline object', () => {

@@ -299,7 +299,7 @@ body {
   --ink-input: #111113;
   --ink-paper: #f6f3ec;
   --ink-paper-dim: #a9a497;   /* INKLINER text-2 (8:1); was #c9c4b8 */
-  --ink-paper-faint: #8e897d;
+  --ink-paper-faint: #949084;  /* text-3: 4.9:1 on a row's fill (2.10.0; was #8e897d, 4.48:1 there) */
   --ink-heading-secondary: #ddd8cc;
   --ink-marker: #ff5a2d;
   --ink-marker-up: #ff7248;
@@ -407,8 +407,8 @@ body {
   --ink-deep: #f1ede2;
   --ink-input: #fffdf7;
   --ink-paper: #090a0c;        /* INKLINER: text is ink (was #171a20) */
-  --ink-paper-dim: #625e54;    /* text-2 (was #4d4a42) */
-  --ink-paper-faint: #6f6b61;  /* 4.8:1 on the page (was #5a574e) */
+  --ink-paper-dim: #57534a;    /* text-2: 6.9:1 on the page, 5.9:1 on a row's fill (2.10.0; was #625e54, 4.3:1 on a fill) */
+  --ink-paper-faint: #615d54;  /* 6.2:1 on the page, 5.2:1 on a row's fill (2.10.0; was #6f6b61, 3.9:1 on a fill) */
   --ink-heading-secondary: #2e2c26;
   --ink-marker: #d43f16;
   --ink-marker-up: #8f2e10;

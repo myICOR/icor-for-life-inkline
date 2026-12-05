@@ -432,7 +432,7 @@ body {
   --ink-input: #111113;
   --ink-paper: #f6f3ec;
   --ink-paper-dim: #a9a497;   /* INKLINER text-2 (8:1); was #c9c4b8 */
-  --ink-paper-faint: #8e897d;
+  --ink-paper-faint: #949084;  /* text-3: 4.9:1 on a row's fill (2.10.0; was #8e897d, 4.48:1 there) */
   --ink-heading-secondary: #ddd8cc;
   --ink-marker: #ff5a2d;
   --ink-marker-up: #ff7248;
@@ -540,8 +540,8 @@ body {
   --ink-deep: #f1ede2;
   --ink-input: #fffdf7;
   --ink-paper: #090a0c;        /* INKLINER: text is ink (was #171a20) */
-  --ink-paper-dim: #625e54;    /* text-2 (was #4d4a42) */
-  --ink-paper-faint: #6f6b61;  /* 4.8:1 on the page (was #5a574e) */
+  --ink-paper-dim: #57534a;    /* text-2: 6.9:1 on the page, 5.9:1 on a row's fill (2.10.0; was #625e54, 4.3:1 on a fill) */
+  --ink-paper-faint: #615d54;  /* 6.2:1 on the page, 5.2:1 on a row's fill (2.10.0; was #6f6b61, 3.9:1 on a fill) */
   --ink-heading-secondary: #2e2c26;
   --ink-marker: #d43f16;
   --ink-marker-up: #8f2e10;
@@ -6140,8 +6140,12 @@ body:not(.icor-props-folding) .metadata-container > .metadata-properties-heading
 body:not(.icor-props-folding) .metadata-container.is-collapsed > .metadata-content {
   display: block;
 }
+/* 2.10.0 (final INKLINERL pass, rule 14): 4 px between the facts' rows, so two rows never touch (reading view too,
+   where Obsidian draws them flush); the hover wash of one row never meets the next */
 body:not(.icor-props-folding) .metadata-container .metadata-properties {
-  gap: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-1, 4px);
 }
 body:not(.icor-props-folding) .metadata-container .metadata-property {
   align-items: center;
@@ -6268,6 +6272,27 @@ body:not(.icor-props-folding) .metadata-container .multi-select-pill:not(.ico-ty
   box-shadow: none;
   background: var(--ik-fill);
   color: var(--ik-text-2);
+}
+
+/* ---------- callouts and embeds in the flow (2.10.0, final INKLINERL pass) ---------- */
+/* rule 18: a callout and an embed sit in the text, they do not float: no outer shadow (the glass and its edge stay).
+   As strong as the gradient's own rule (body.inkline-gradient …), and later. */
+body .markdown-rendered .callout.callout,
+body .markdown-source-view.mod-cm6 .callout.callout,
+body .markdown-rendered .markdown-embed.markdown-embed,
+body .markdown-source-view.mod-cm6 .markdown-embed.markdown-embed,
+body .markdown-rendered .internal-embed.file-embed.file-embed {
+  box-shadow: none;
+}
+/* rule 15: a callout is a card now (the glass and its edge), so its words keep 12 px from the edge, 16 px at the
+   sides; rule 14: 8 px between its title and its words */
+body .markdown-rendered .callout.callout,
+body .markdown-source-view.mod-cm6 .callout.callout {
+  padding: var(--size-4-3, 12px) var(--size-4-4, 16px);
+}
+body .callout > .callout-title + .callout-content {
+  margin-top: var(--size-4-2, 8px);
+  padding-top: 0;
 }
 
 /* ---------------------------------------------------------------------
@@ -6587,6 +6612,48 @@ body:not(.icor-props-folding) .ik-fresh .metadata-container:not(:focus-within) .
 .cm-line.ik-aix--blank.ik-aix--space { height: 8px; }
 .markdown-source-view.mod-cm6 .cm-line.ik-aix--first:has(+ .ik-aix--space),
 .cm-line.ik-aix--first:has(+ .ik-aix--space) { padding-bottom: 0; }
+
+/* ---------- Live Preview: a table, a callout or an embed inside the card (2.10.0) ----------
+   Obsidian draws these as block widgets between the lines, not as lines, so they wore no ring and the card broke
+   around them. A block that comes after the card's heading line and before another of its lines is inside: it gets
+   the same 17 px sides, and the card's two side strips (16 px fill, 1 px ring) as outer box-shadows (Obsidian clips
+   what overflows these widgets, so a ::before reaching out would be cut; a shadow is drawn outside the box and never
+   over it). A table and a callout get the card's fill inside; an embed keeps its own frame and tint. A table widget
+   pads itself 16 px (for its scroll), so it moves in 1 px and only the 1 px ring is beside it. */
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.ik-aix--first ~ :not(.cm-line):has(~ .cm-line.ik-aix) {
+  --aix-ring: var(--ik-border-2);
+  margin-inline: var(--aix-side) !important;
+  box-shadow: calc(-1 * var(--aix-pad)) 0 0 0 var(--ik-surface), var(--aix-pad) 0 0 0 var(--ik-surface), calc(-1 * var(--aix-side)) 0 0 0 var(--aix-ring), var(--aix-side) 0 0 0 var(--aix-ring);
+}
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.ik-aix--first ~ :is(.cm-table-widget, .cm-callout):has(~ .cm-line.ik-aix) {
+  background-color: var(--ik-surface);
+}
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.ik-aix--first ~ .cm-table-widget:has(~ .cm-line.ik-aix) {
+  margin-inline: calc(var(--aix-side) - 16px) !important;
+  box-shadow: -1px 0 0 0 var(--aix-ring), 1px 0 0 0 var(--aix-ring);
+}
+/* an embed's own frame is rounded, and a shadow follows the corner: its box goes square in the card's fill and its
+   frame (the glass, its edge and corner) is drawn again inside it as a ::before, so the side strips stay straight */
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.ik-aix--first ~ .markdown-embed:not(.cm-embed-block):has(~ .cm-line.ik-aix) {
+  position: relative;
+  z-index: 0;
+  border-color: transparent;
+  border-radius: 0;
+  background: var(--ik-surface);
+}
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.ik-aix--first ~ .markdown-embed:not(.cm-embed-block):has(~ .cm-line.ik-aix)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid var(--ink-glass-edge);
+  border-radius: var(--ink-radius-glass);
+  background: var(--ink-glass);
+  pointer-events: none;
+}
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.ik-aix--first.is-edit ~ :not(.cm-line):has(~ .cm-line.ik-aix) {
+  --aix-ring: var(--ik-text-3);
+}
 
 /* ---------- Original Text: not drawn -------------------------------------- */
 /* the line keeps its place in the text (CodeMirror needs it), at no height; the cursor on it shows it raw, a quiet

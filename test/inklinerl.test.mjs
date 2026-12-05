@@ -39,7 +39,7 @@ const themeCss = readFileSync(process.env.THEME_CSS || resolve(repo, 'theme.css'
 const dir = mkdtempSync(join(tmpdir(), 'inkline-inklinerl-'));
 
 const TEXT = { 'theme-dark': [246, 243, 236], 'theme-light': [9, 10, 12] };
-const DIM = { 'theme-dark': [169, 164, 151], 'theme-light': [98, 94, 84] };
+const DIM = { 'theme-dark': [169, 164, 151], 'theme-light': [87, 83, 74] };  // 2.10.0: paper text-2 darker (5.9:1 on a row's fill)
 const icon = '<svg class="svg-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16v16H4z"></path></svg>';
 const item = (title, extra = '', cls = '') => `<div class="menu-item tappable ${cls}"><div class="menu-item-icon">${icon}</div><div class="menu-item-title">${title}</div>${extra}</div>`;
 

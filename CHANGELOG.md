@@ -8,6 +8,15 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [2.10.0] - 2026-12-05
+
+### The final INKLINERL pass (5 Dec 2026)
+
+- **The AI Expansion card no longer breaks** around a table, a callout or an embed inside it in Live Preview: those blocks get the card's sides, ring and fill (an embed keeps its own frame inside the card).
+- **Property rows have room**: 4 px between the facts' rows, in reading view too (they touched).
+- **Callouts and embeds do not float**: no outer shadow on them in the text (rule 18); a callout keeps 12 px inside and 8 px between its title and its words.
+- **Contrast**: paper text-2 `#57534a` and text-3 `#615d54` (they fell under 4.5:1 on a row's fill), ink text-3 `#949084`.
+
 ## [2.9.0] - 2026-12-05
 
 ### The AI Expansion card: what the AI added stands apart (ICOR-78)

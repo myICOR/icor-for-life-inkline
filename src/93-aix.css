@@ -214,6 +214,48 @@
 .markdown-source-view.mod-cm6 .cm-line.ik-aix--first:has(+ .ik-aix--space),
 .cm-line.ik-aix--first:has(+ .ik-aix--space) { padding-bottom: 0; }
 
+/* ---------- Live Preview: a table, a callout or an embed inside the card (2.10.0) ----------
+   Obsidian draws these as block widgets between the lines, not as lines, so they wore no ring and the card broke
+   around them. A block that comes after the card's heading line and before another of its lines is inside: it gets
+   the same 17 px sides, and the card's two side strips (16 px fill, 1 px ring) as outer box-shadows (Obsidian clips
+   what overflows these widgets, so a ::before reaching out would be cut; a shadow is drawn outside the box and never
+   over it). A table and a callout get the card's fill inside; an embed keeps its own frame and tint. A table widget
+   pads itself 16 px (for its scroll), so it moves in 1 px and only the 1 px ring is beside it. */
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.ik-aix--first ~ :not(.cm-line):has(~ .cm-line.ik-aix) {
+  --aix-ring: var(--ik-border-2);
+  margin-inline: var(--aix-side) !important;
+  box-shadow: calc(-1 * var(--aix-pad)) 0 0 0 var(--ik-surface), var(--aix-pad) 0 0 0 var(--ik-surface), calc(-1 * var(--aix-side)) 0 0 0 var(--aix-ring), var(--aix-side) 0 0 0 var(--aix-ring);
+}
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.ik-aix--first ~ :is(.cm-table-widget, .cm-callout):has(~ .cm-line.ik-aix) {
+  background-color: var(--ik-surface);
+}
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.ik-aix--first ~ .cm-table-widget:has(~ .cm-line.ik-aix) {
+  margin-inline: calc(var(--aix-side) - 16px) !important;
+  box-shadow: -1px 0 0 0 var(--aix-ring), 1px 0 0 0 var(--aix-ring);
+}
+/* an embed's own frame is rounded, and a shadow follows the corner: its box goes square in the card's fill and its
+   frame (the glass, its edge and corner) is drawn again inside it as a ::before, so the side strips stay straight */
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.ik-aix--first ~ .markdown-embed:not(.cm-embed-block):has(~ .cm-line.ik-aix) {
+  position: relative;
+  z-index: 0;
+  border-color: transparent;
+  border-radius: 0;
+  background: var(--ik-surface);
+}
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.ik-aix--first ~ .markdown-embed:not(.cm-embed-block):has(~ .cm-line.ik-aix)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid var(--ink-glass-edge);
+  border-radius: var(--ink-radius-glass);
+  background: var(--ink-glass);
+  pointer-events: none;
+}
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.ik-aix--first.is-edit ~ :not(.cm-line):has(~ .cm-line.ik-aix) {
+  --aix-ring: var(--ik-text-3);
+}
+
 /* ---------- Original Text: not drawn -------------------------------------- */
 /* the line keeps its place in the text (CodeMirror needs it), at no height; the cursor on it shows it raw, a quiet
    12 px line in text-3. The blank lines under it and right above the card fold away too (ik-aix-gap), so the
