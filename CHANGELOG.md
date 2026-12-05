@@ -15,7 +15,7 @@ GitHub; this file starts with 1.6.1.
 - **The AI Expansion card no longer breaks** around a table, a callout or an embed inside it in Live Preview: those blocks get the card's sides, ring and fill (an embed keeps its own frame inside the card).
 - **Property rows have room**: 4 px between the facts' rows, in reading view too (they touched).
 - **Callouts and embeds do not float**: no outer shadow on them in the text (rule 18); a callout keeps 12 px inside and 8 px between its title and its words.
-- **Contrast**: paper text-2 `#57534a` and text-3 `#615d54` (they fell under 4.5:1 on a row's fill), ink text-3 `#949084`.
+- **Contrast**: paper text-2 `#57534a` and text-3 `#635f57` (they fell under 4.5:1 on a row's fill), ink text-3 `#949084`.
 
 ## [2.9.0] - 2026-12-05
 
