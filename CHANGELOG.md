@@ -8,6 +8,19 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [2.8.0] - 2026-12-05
+
+### Instant creation: a new note opens at once, no dialog first (ICOR-77)
+
+Tom (5 Dec 2026): "creating new notes or journal entries and probably also other content should never show an upfront panel like those. it blocks quick capture start. it should instantly open an empty note and in the sidebar and below title the properties to fill in if needed". The design: `design - Instant creation.md` (ICOR-59's workbench). The plugins make the note and put the cursor in its title (ICOR kit 1.9.0, `fresh.ts`); the theme dresses what they draw (`src/92-instant.css`), and each plugin bundles a plain fallback.
+
+- **The temporary title** ("Untitled note") is text-2 on a 14 % text-colour selection, so the first key replaces it.
+- **The fresh note's key hints**: one quiet line at the foot of the text column, "↵ start writing · ⇥ properties · esc discard", only while nothing is written.
+- **A closed list on a fresh note** (note type, journal kind, project status) reads as quiet words in one row, the chosen one on `--ik-fill-2`.
+- **An empty field** reads as an invitation in text-2 ("+ Add a project").
+- **The nudge row** ("Connect it to a project, Key Element or topic"): a 13 px link glyph in text-3, 12 px words in text-2, a hover fill on its own width, no colour, no box.
+- 44 px targets under a coarse pointer. Only tokens; no marker on a fresh note.
+
 ## [2.7.0] - 2026-12-05
 
 ### Calm notes: the person's words carry the page (ICOR-75)
