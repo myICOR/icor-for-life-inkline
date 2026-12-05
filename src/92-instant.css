@@ -85,3 +85,9 @@ body .ik-nudge .ik-nudge__g {
     min-height: var(--ik-touch, 44px);
   }
 }
+
+/* a fresh note's required and quick rows show even when empty (91's calm
+   fold hides empty rows until the block has the focus); the rest folds */
+body:not(.icor-props-folding) .ik-fresh .metadata-container:not(:focus-within) .metadata-property.ico-prop-quick:is(.ico-prop-empty, :has(> .metadata-property-value > .metadata-input-longtext:empty), :has(> .metadata-property-value > .multi-select-container:not(:has(.multi-select-pill)))) {
+  display: flex;
+}
