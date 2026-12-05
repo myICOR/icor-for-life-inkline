@@ -182,14 +182,15 @@
 .markdown-source-view.mod-cm6 .cm-line.ik-aix--first .cm-formatting-header {
   color: var(--ik-text-3);
 }
-/* blank lines right under the heading fold away, so the text starts 8 px under the label */
+/* blank lines right under the heading fold away, so the text starts 8 px under the label; nothing in them to clip,
+   and their ring (the ::before, 17 px out) must show */
 .markdown-source-view.mod-cm6 .cm-line.ik-aix--blank,
 .cm-line.ik-aix--blank {
   height: 0;
   padding-block: 0;
   font-size: 0;
   line-height: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 .cm-line.ik-aix--first.ik-aix--last .ik-aix__label { margin: 0; }
 /* Obsidian's fold arrow and the heading's hover affordances stay out of the label row */
@@ -210,9 +211,6 @@
 .cm-line.ik-aix-gap--space + .cm-line.ik-aix--in.ik-aix--first .ik-aix__tg { top: calc(1px + var(--aix-pad) - 4px); }
 .markdown-source-view.mod-cm6 .cm-line.ik-aix--blank.ik-aix--space,
 .cm-line.ik-aix--blank.ik-aix--space { height: 8px; }
-/* a blank line inside the card has nothing to hide, and its ring (the ::before, 17 px out) must not be clipped */
-.markdown-source-view.mod-cm6 .cm-line.ik-aix--blank,
-.cm-line.ik-aix--blank { overflow: visible; }
 .markdown-source-view.mod-cm6 .cm-line.ik-aix--first:has(+ .ik-aix--space),
 .cm-line.ik-aix--first:has(+ .ik-aix--space) { padding-bottom: 0; }
 
