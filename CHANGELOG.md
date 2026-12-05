@@ -8,6 +8,11 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [2.4.2] - 2026-12-05
+
+### Fixed
+- **The ribbon switch works on Obsidian 1.12**, which calls the left ribbon `mod-primary` (it was `mod-left`); the rule names both.
+
 ## [2.4.1] - 2026-12-05
 
 Notes and their mentions, closer (ICOR-63, the INKLINERL audit of notes and backlinks; Tom, 5 Dec 2026). New file `src/89-notes.css`. CSS on Obsidian's own classes only: ICOR Objects styles its own mentions block itself. No new colour, and none of it uses the marker.

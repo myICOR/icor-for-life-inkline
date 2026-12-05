@@ -21,7 +21,9 @@
    `!important` and no toggle can outrank it, so a leftover copy makes the new
    switch look broken. */
 
-.workspace-ribbon.mod-left {
+/* 2.4.2: Obsidian 1.12 calls the left ribbon `mod-primary` (it was `mod-left`); both, so the switch works on either. */
+.workspace-ribbon.mod-left,
+.workspace-ribbon.mod-primary {
   /* No !important, unlike the snippet it replaced: with the guard merged in
      this weighs (0,3,0), and the host shows the ribbon at (0,1,0) and hides
      it at (0,2,0). The snippet needed the force; the theme does not. */
