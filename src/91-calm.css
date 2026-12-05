@@ -1,0 +1,277 @@
+/* ==========================================================================
+   91 · CALM NOTES (2.7.0): the person's words carry the page
+
+   ICOR-75. Tom, 5 Dec 2026, on the Demo vault's daily note: "love your
+   progress in UI clarity. can you come up with an improvement for the looks
+   of our notes and daily notes too? it looks very cluttered right now and
+   maybe if you give it the INKLINERL treatment too, it can be calmed down?"
+   The design: 08 Workbench/2026-12-04 Linear UI study and INKLINER upgrade/
+   design - Calm notes.md (mockups notes-calm-*).
+
+   The theme's part, on Obsidian's own classes (and the ico- hooks ICOR
+   Objects exposes, so each falls back to Obsidian's look when Objects is
+   off):
+   - one title size for every note: Obsidian's inline title 22 px, 600, a
+     28 px line (a daily note's "Friday, 4 December 2026" is the same size);
+   - the body 15 px on a 26 px line, H2 17 px 600 with 24 px above and 8 px
+     below, bullet markers in text-3;
+   - checkboxes: open a 16 px square ring in text-3 (4 px corner), done a
+     green check with the words in text-2, no strike-through. Done is green
+     and only done is green;
+   - the properties block reads like a note's facts, not a form: no
+     "Properties" heading, no row borders, no box; 28 px rows, the label in
+     12 px text-2 in a 112 px column, the value 13.5 px; empty fields fold
+     away until the block has the focus (ICOR Objects marks them
+     ico-prop-empty; a text or list with nothing in it is caught here too);
+   - Obsidian's own linked mentions (when Objects' block is off) on the same
+     sizes: 40 px under the note, a 1 px rule, 13.5 / 12 px;
+   - the editor's foot 32 px instead of 100;
+   - glyph colours on Paper: a stage's light all but vanishes on paper
+     (#52F49A is 1.3:1), so --ik-glyph-<stage> is the light in Ink and a
+     deeper value on Paper (3:1 or more), used only for type glyphs.
+   Only tokens; no marker on a note.
+   ========================================================================== */
+
+/* ---------- glyph colours per stage, one table --------------------------- */
+.theme-dark {
+  --ik-glyph-input: var(--ik-glow-input);
+  --ik-glyph-control: var(--ik-glow-control);
+  --ik-glyph-output: var(--ik-glow-output);
+  --ik-glyph-refine: var(--ik-glow-refine);
+  --ik-glyph-teams: var(--ik-glow-teams);
+}
+.theme-light {
+  --ik-glyph-input: #3d5be0;    /* 5.0:1 on paper */
+  --ik-glyph-control: #1b8a50;  /* 4.0:1 */
+  --ik-glyph-output: #b832ba;   /* 4.5:1 */
+  --ik-glyph-refine: #a9620a;   /* 4.3:1 */
+  --ik-glyph-teams: #6a45d6;    /* 5.5:1 */
+}
+
+/* ---------- the note's text ---------------------------------------------- */
+/* on the rooms themselves: 10-theme sets these on .theme-dark/.theme-light,
+   which a plain body rule would lose to */
+body.theme-dark,
+body.theme-light {
+  --ink-content-body: 15px;
+  --ink-content-lh: 1.7333;     /* 26 px at 15 px */
+  --h2-size: 17px;
+  --h2-line-height: 24px;
+  --h2-weight: 600;
+  --inline-title-size: 22px;
+  --inline-title-line-height: 28px;
+  --inline-title-weight: 600;
+  --inline-title-margin-bottom: 16px;
+  --list-marker-color: var(--ik-text-3);
+  --ink-list-bullet: var(--ik-text-3);
+}
+.inline-title {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding-bottom: 0;
+}
+.markdown-rendered h2,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.markdown-rendered h2 {
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+
+/* ---------- checkboxes: an open square, a green check -------------------- */
+.markdown-rendered,
+.markdown-source-view {
+  --checkbox-size: 16px;
+  --checkbox-radius: 4px;
+  --checkbox-border-color: var(--ik-text-3);
+  --checkbox-border-color-hover: var(--ik-text-2);
+  --checkbox-color: transparent;
+  --checkbox-color-hover: transparent;
+  --checkbox-marker-color: var(--ik-state-done);
+  --checklist-done-color: var(--ik-text-2);
+  --checklist-done-decoration: none;
+}
+.markdown-rendered input[type=checkbox].task-list-item-checkbox,
+.markdown-source-view input[type=checkbox].task-list-item-checkbox {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--ik-text-3);
+  border-radius: 4px;
+  background-color: transparent;
+}
+.markdown-rendered input[type=checkbox].task-list-item-checkbox:checked,
+.markdown-source-view input[type=checkbox].task-list-item-checkbox:checked {
+  border-color: transparent;
+  background-color: transparent;
+}
+.markdown-rendered input[type=checkbox].task-list-item-checkbox:checked::after,
+.markdown-source-view input[type=checkbox].task-list-item-checkbox:checked::after {
+  background-color: var(--ik-state-done);
+  -webkit-mask-size: 14px;
+}
+.markdown-rendered .task-list-item.is-checked,
+.markdown-source-view .HyperMD-task-line[data-task]:not([data-task=" "]) {
+  color: var(--ik-text-2);
+  text-decoration: none;
+}
+.markdown-rendered .task-list-item.is-checked > :not(ul):not(ol),
+.markdown-source-view .HyperMD-task-line[data-task]:not([data-task=" "]) > * {
+  text-decoration: none;
+}
+
+/* ---------- the properties block: a note's facts, not a form ------------- */
+/* ICOR Interface's "fold the properties" option keeps its one header row
+   (body.icor-props-folding): a person who asked for a fold gets one. */
+body:not(.icor-props-folding) .metadata-container,
+body:not(.icor-props-folding) .metadata-container.is-collapsed,
+body:not(.icor-props-folding) :is(.markdown-source-view, .markdown-preview-view) .metadata-container.metadata-container,
+body:not(.icor-props-folding) :is(.markdown-source-view, .markdown-preview-view) .metadata-container.metadata-container:focus-within {
+  --metadata-label-width: 112px;
+  --metadata-property-padding: 0;
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body:not(.icor-props-folding) .metadata-container > .metadata-properties-heading {
+  display: none;
+}
+body:not(.icor-props-folding) .metadata-container.is-collapsed > .metadata-content {
+  display: block;
+}
+body:not(.icor-props-folding) .metadata-container .metadata-properties {
+  gap: 0;
+}
+body:not(.icor-props-folding) .metadata-container .metadata-property {
+  align-items: center;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ik-r-xs, 6px);
+  background: transparent;
+  box-shadow: none;
+  transition: background-color var(--ik-quick);
+}
+body:not(.icor-props-folding) .metadata-container .metadata-property:hover {
+  background: var(--ik-fill);
+}
+body:not(.icor-props-folding) .metadata-container .metadata-property > .metadata-property-key {
+  flex: 0 0 var(--metadata-label-width);
+  width: var(--metadata-label-width);
+  min-height: 28px;
+  border: 0;
+}
+body:not(.icor-props-folding) .metadata-container .metadata-property > .metadata-property-key .metadata-property-icon {
+  display: none;
+}
+body:not(.icor-props-folding) .metadata-container .metadata-property > .metadata-property-key :is(.metadata-property-key-input, .ico-prop-label) {
+  padding-inline: 0;
+  color: var(--ik-text-2);
+  font-size: var(--ik-t-meta, 12px);
+}
+body:not(.icor-props-folding) .metadata-container .metadata-property > .metadata-property-value {
+  min-height: 28px;
+  border: 0;
+  color: var(--ik-text);
+  font-size: var(--ik-t-ui, 13.5px);
+}
+body:not(.icor-props-folding) .metadata-container .metadata-property > .metadata-property-value :is(.metadata-input-longtext, .metadata-input-text, .multi-select-container) {
+  padding-inline: 0;
+  font-size: var(--ik-t-ui, 13.5px);
+}
+/* empty fields fold into the one "Add property" row until the block has the focus */
+body:not(.icor-props-folding) .metadata-container:not(:focus-within) .metadata-property:is(.ico-prop-empty, :has(> .metadata-property-value > .metadata-input-longtext:empty), :has(> .metadata-property-value > .multi-select-container:not(:has(.multi-select-pill)))) {
+  display: none;
+}
+body:not(.icor-props-folding) .metadata-container .metadata-add-button {
+  min-height: 28px;
+  margin: 0;
+  padding: 0;
+  gap: var(--size-4-2, 8px);
+  color: var(--ik-text-2);
+  font-size: var(--ik-t-meta, 12px);
+}
+body:not(.icor-props-folding) .metadata-container .metadata-add-button:hover {
+  color: var(--ik-text);
+  background: transparent;
+}
+body:not(.icor-props-folding) .metadata-container .metadata-add-button svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- the type chip and the title ---------------------------------- */
+/* ICOR Objects' type chip sits right at the top of the note (Obsidian's own
+   32 px file margin is the room under the header row) and 12 px over the
+   title; the title 16 px over the properties. */
+.markdown-source-view .ico-type-badge-row,
+.markdown-reading-view .ico-type-badge-row {
+  margin-top: 0;
+  margin-bottom: var(--size-4-3, 12px);
+}
+
+/* ---------- the gap under the note --------------------------------------- */
+/* the note's own editor only: an editor inside it (an inline object's box) keeps its own padding */
+.markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller > .cm-sizer:not(:has(> .embedded-backlinks, > .ico-mn)) > .cm-contentContainer > .cm-content {
+  padding-bottom: 32px !important;
+}
+.markdown-source-view.mod-cm6 .cm-sizer > .embedded-backlinks,
+.markdown-preview-view .markdown-preview-sizer > .mod-footer > .embedded-backlinks {
+  margin-top: 40px;
+  padding-top: var(--size-4-2, 8px);
+  border-top: 1px solid var(--ik-border);
+}
+.embedded-backlinks .backlink-pane > .tree-item-self > .tree-item-inner {
+  font-size: var(--ik-t-ui, 13.5px);
+  font-weight: 600;
+}
+
+/* ---------- a day: no colour --------------------------------------------- */
+body .ico-day-pill.is-unwritten {
+  color: var(--ik-text);
+}
+
+/* a link value starts on the value column, like a text one (Obsidian pads its link 8 px) */
+body:not(.icor-props-folding) .metadata-container .metadata-property-value > .metadata-link {
+  padding-inline: 0;
+}
+
+/* the labels start on the text column, as the title above them does (an earlier -4 px nudge lined up a hover wash) */
+body:not(.icor-props-folding) .metadata-container.metadata-container {
+  transform: none;
+}
+/* in editing view a heading's room comes from the blank lines a person writes around it; extra padding doubled it */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* a task's note, indented under its words, reads in text-2 (reading view: the
+   paragraph inside the task's item; editing view: the indented line right
+   under a task, also after one blank line) */
+.markdown-rendered .task-list-item > p,
+.markdown-rendered .task-list-item > :is(ul, ol) > li:not(.task-list-item),
+.markdown-source-view.mod-cm6 .HyperMD-task-line + .HyperMD-list-line-nobullet,
+.markdown-source-view.mod-cm6 .HyperMD-task-line + .cm-line:not(.HyperMD-list-line) + .HyperMD-list-line-nobullet {
+  color: var(--ik-text-2);
+}
+
+/* a link's [[ ]] while it is being edited: text-3 */
+.markdown-source-view.mod-cm6 .cm-formatting-link {
+  color: var(--ik-text-3);
+}
+
+/* tags in the properties: words on the faint fill, no border at rest */
+body:not(.icor-props-folding) .metadata-container .multi-select-pill:not(.ico-typed-pill) {
+  border: 0;
+  box-shadow: none;
+  background: var(--ik-fill);
+  color: var(--ik-text-2);
+}

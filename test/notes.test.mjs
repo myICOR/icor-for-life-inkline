@@ -106,9 +106,9 @@ for (const host of [null, ...hostBuilds()]) {
     const label = `[${room === 'theme-dark' ? 'ink' : 'paper'}, ${host ? `behind app.css ${host.version}` : 'theme alone'}]`;
     const r = render(room, host);
 
-    test(`the mentions start 32 px under the last line, not 100 px; a box inside the note keeps its own padding ${label}`, () => {
+    test(`the mentions start 40 px under the last line, not 100 px (2.7.0, ICOR-75); a box inside the note keeps its own padding ${label}`, () => {
       assert.equal(r.contentPad, '0px', `the editor still pads its foot ${r.contentPad}`);
-      assert.ok(Math.abs(r.gap - 32) < 1, `the mentions start ${r.gap} px under the last line`);
+      assert.ok(Math.abs(r.gap - 40) < 1, `the mentions start ${r.gap} px under the last line`);
       assert.equal(r.nestedPad, '5px', 'a nested editor (an inline object box) lost its own padding');
     });
 

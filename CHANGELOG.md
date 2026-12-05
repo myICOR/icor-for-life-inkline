@@ -8,6 +8,25 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [2.7.0] - 2026-12-05
+
+### Calm notes: the person's words carry the page (ICOR-75)
+
+Tom, 5 Dec 2026: "it looks very cluttered right now and maybe if you give it the INKLINERL treatment too, it can be calmed down?" New file `src/91-calm.css`, the theme's part of the design `design - Calm notes.md`; ICOR Objects 1.17.0 (inline objects, the link look, days in words, the mentions block) and ICOR Journal 1.11.0 (the day head) do theirs. Only tokens; no marker on a note.
+
+### Changed
+- **One title size for every note**: Obsidian's inline title 22 px, 600, a 28 px line (was 28 px), 16 px over the properties. A daily note's "Friday, 4 December 2026" is the same size.
+- **The body on a 26 px rhythm** (1.7333 of the note's font size; 15 px gives 26), H2 17 px 600 on a 24 px line, 24 px above and 8 px below in reading view; bullet markers in text-3.
+- **Checkboxes**: open is a 16 px square ring in text-3 with a 4 px corner; done is a green check (`--ik-state-done`) with the words in text-2 and no strike-through. Done is green and only done is green.
+- **The properties block reads like a note's facts, not a form**: no "Properties" heading, no row borders, no box (the Gradient look's card too); 28 px rows, the label in 12 px text-2 in a 112 px column, the value 13.5 px, a faint wash on hover. Empty fields fold away until the block has the focus (ICOR Objects marks them `ico-prop-empty`; an empty text or list is caught here too), leaving one "Add property" row in text-2. ICOR Interface's "On top, folded" option keeps its one header row; without it the block is always open (the heading that folded it is gone).
+- **Obsidian's own linked mentions** (when Objects' block is off): 40 px under the note behind one rule, the head 13.5 px.
+- **The editor's foot is 32 px** instead of 100 on a note without mentions.
+- **A day that has no note yet** keeps the text colour (its dashed underline says it).
+- **A task's indented note** reads in text-2; a link's `[[ ]]` while it is edited is text-3; tags in the properties are words on the faint fill, no border.
+
+### Added
+- **Glyph colours per stage, one table**: `--ik-glyph-input`, `-control`, `-output`, `-refine`, `-teams`: the place light in Ink, a deeper value on Paper (#3D5BE0, #1B8A50, #B832BA, #A9620A, #6A45D6, each 4:1 to 5.5:1 on paper), used only for type glyphs.
+
 ## [2.6.0] - 2026-12-05
 
 ### One segmented control, the work states for every view, common tokens (ICOR-70)
