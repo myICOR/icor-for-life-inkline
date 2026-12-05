@@ -5578,6 +5578,7 @@ body .workspace .mod-root .workspace-tab-header[data-type=empty] .workspace-tab-
 .ico-day-head .ico-day-strip > *, .ico-day-head .ico-day-strip__group > * { flex: none; }
 .ico-day-head .ico-day-strip__day, .ico-day-head .ico-day-strip__day > * { white-space: nowrap; }
 @container ico-day-head (max-width: 640px) {
+  .ico-day-head .ico-day-strip { row-gap: var(--size-4-2, 8px); }
   .ico-day-head .ico-day-strip__group { flex-basis: 100%; justify-content: flex-start; margin-left: 0; }
 }
 @container ico-day-head (max-width: 440px) {
