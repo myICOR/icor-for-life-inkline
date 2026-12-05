@@ -4362,7 +4362,7 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
    to its label (rule 10). Icon-only segments (.ik-seg--icons or
    .ik-seg__opt--icon) are square, named by aria-label. The ICOR kit's
    segmentedControl() draws the markup, with roving focus and arrow keys:
-     <div class="ik-seg" role="tablist|radiogroup" aria-label="…">
+     <div class="ik-seg" role="tablist|radiogroup" aria-labelledby="(a hidden label inside)">
        <button class="ik-seg__opt" role="tab" aria-selected="true" tabindex="0">
          <span class="ik-seg__icon">svg</span><span class="ik-seg__label">Week</span>
          <span class="ik-seg__count">12</span></button> … </div>
@@ -4433,8 +4433,8 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
 /* a whole-width bar (a sidebar's head): the segments share the width */
 .ik-seg.ik-seg.ik-seg--fill { display: flex; width: 100%; }
 .ik-seg.ik-seg.ik-seg--fill > * { flex: 1 1 0; min-width: 0; }
-/* touch: 44 px, the segments 40 px (rule 11) */
-@media (pointer: coarse) {
+/* touch: 44 px, the segments 40 px (rule 11); any-pointer, so a touchscreen laptop qualifies too */
+@media (any-pointer: coarse) {
   .ik-seg.ik-seg, .ik-seg.ik-seg.ik-seg--sm { --ik-seg-h: var(--ik-touch, 44px); }
 }
 body.is-mobile .ik-seg.ik-seg, body.is-mobile .ik-seg.ik-seg.ik-seg--sm { --ik-seg-h: var(--ik-touch, 44px); }
