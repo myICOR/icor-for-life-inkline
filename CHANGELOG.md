@@ -283,7 +283,7 @@ Run-3 design review (INKLINER): the marker is never a ring, a fill or a frame.
   an input concept, and therefore it would be blue." `_System/schema.json` says the same (`palette`, and a `color` per
   type); with ICOR for Life - Interface 1.2.0 the schema decides, these rules are the fallback without it.
 - `--ik-place-teams`, the teams shade for small text: #BBA6FF on ink, #5B3AC0 on paper, beside the four stages'.
-- The folder order of 2026-12-02 (decision: "move inbox top, then daily notes then journal"): `00 Inbox`, `01 Daily Notes`,
+- The folder order of 2026-12-02 (feedback: "move inbox top, then daily notes then journal"): `00 Inbox`, `01 Daily Notes`,
   `02 Journal` (Input) and `03 My Life` (Control, with Goals, Projects and Habits in their type colours) have their
   colours, icons and labels. The earlier 3.0 names (00 Daily Notes, 01 Inbox, 02 My Life, 03 Journal) keep theirs, so a
   vault that has not moved yet looks the same.
@@ -309,7 +309,7 @@ Run-3 design review (INKLINER): the marker is never a ring, a fill or a frame.
 
 ## 2.2.0 (2026-11-30)
 
-- The dark room is INKLINER's ink by default (decision: "reconsider the styling/color of the surfaces"). The page is #090a0c,
+- The dark room is INKLINER's ink by default (feedback: "reconsider the styling/color of the surfaces"). The page is #090a0c,
   the sidebars a step up (#0d0e11), cards and wells paper mixed into ink at 3.2 / 6 / 9 % (#111113, #171819), menus and
   the command bar on #15161a. Depth comes from light on a near-black ground, not from grey boxes.
   Graphite, 1.15.0's grey, stays under Style Settings -> Dark room.
@@ -479,7 +479,7 @@ be seen. The audit behind it is in the vault's `08 Workbench/2026-11-30 INKLINER
   branch (`data-icor-branch`) on every folder it colours; without it, the stage folders set it by full name (2.4).
 - Fixed: dated folders under a stage folder ("08 Workbench/2026-11-28 ...") showed grey. The `/20` test that kept date
   trees and AI Chat sessions plain also caught them; it is gone, and date folders and sessions are in their stage too.
-- The ICOR for Life banner is centred (decision: "seems offset to the right"). The banner's box was centred, but the artwork
+- The ICOR for Life banner is centred (feedback: "seems offset to the right"). The banner's box was centred, but the artwork
   inside the 640x160 image was not: 92px of transparent margin on the left and 67px on the right (dark), 133px and 117px
   (light). Both images are shifted left inside the same canvas, nothing cropped, and re-encoded at the same size.
 

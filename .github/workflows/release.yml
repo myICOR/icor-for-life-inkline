@@ -2,7 +2,7 @@ name: Release
 
 # A release is a bare version tag (1.6.1, never v1.6.1: the Obsidian
 # directory reads the tag as the version). A plain push to main never cuts
-# a release; it only ever lands code. decisions r7k and t5m, 2026-09-07,
+# a release; it only ever lands code. Decisions r7k and t5m, 2026-09-07,
 # after Interface 0.6.3 shipped from a push before Flint's review-before-ship
 # read.
 #
