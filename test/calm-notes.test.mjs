@@ -1,4 +1,4 @@
-/* CALM NOTES (2.7.0, ICOR-75): the person's words carry the page. Tom, 5 Dec 2026: "it looks very cluttered right
+/* CALM NOTES (2.7.0, ICOR-75): the person's words carry the page. 5 Dec 2026: "it looks very cluttered right
  * now and maybe if you give it the INKLINERL treatment too, it can be calmed down?" The design: 08 Workbench/
  * 2026-12-04 Linear UI study and INKLINER upgrade/design - Calm notes.md. Read from src/91-calm.css and the built
  * theme.css. */

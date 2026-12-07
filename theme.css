@@ -418,7 +418,7 @@ body {
 /* ---------- 1a. the ink room (dark) ------------------------------------- */
 
 .theme-dark {
-  /* the ink room is INKLINER's ink (2.2.0, Tom: "reconsider the styling/color
+  /* the ink room is INKLINER's ink (2.2.0: "reconsider the styling/color
      of the surfaces"): the page #090a0c, never #000; the sidebars a step up
      (#0d0e11); cards, wells and raised things as paper mixed into ink at
      3.2 / 6 / 9 % (#111113, #171819, #1e1f20); menus, the command bar and
@@ -1474,7 +1474,7 @@ strong, b, .cm-strong { font-weight: 640; }
   letter-spacing: 0;
   text-transform: none;
   /* the label's own width and height, up to the cap. Obsidian writes a fixed width and height inline on each tooltip,
-     measured before this padding, so a short label broke onto two lines and spilled out of its box (Tom, 2026-11-29);
+     measured before this padding, so a short label broke onto two lines and spilled out of its box (2026-11-29);
      only !important outweighs an inline style. Its centring is a transform, so a wider box stays centred. A label
      that does wrap reads from the left, not centred line by line. */
   width: max-content !important;
@@ -1658,7 +1658,7 @@ body.inkline-no-hand {
  * Until 1.8.0 this file drew `.micor-tree-slot` - the class myICOR Connect put
  * on `.nav-buttons-container` - as a branded launcher row: centred, a 24px
  * grid, its own gap and margin, every suite launcher ranked before the host's
- * controls. The launchers now live in Obsidian's left ribbon (Tom, 2026-11-23),
+ * controls. The launchers now live in Obsidian's left ribbon (2026-11-23),
  * so the row holds only Obsidian's own buttons (new note, new folder, sort,
  * auto-reveal, collapse) and the theme no longer styles it at all: it renders
  * exactly as app.css draws it, under the banner, above the tree. The scaffold's
@@ -1683,7 +1683,7 @@ body.inkline-no-hand {
   color: var(--ink-paper-faint);
 }
 
-/* TABS: A CALM STRIP, THE INKLINER WAY (2.3.6, Tom 3 Dec 2026: "fix tab design using INKLINER Raycast design").
+/* TABS: A CALM STRIP, THE INKLINER WAY (2.3.6, 3 Dec 2026: "fix tab design using INKLINER Raycast design").
    The strip read as a row of squeezed capsules: the active tab a pill with a ring (box-shadow on the inner box,
    2.0.0's lit edge) taller than the strip, a vertical bar between every tab (app.css draws it on the inner box's
    ::after), a big always-on X, and fifteen tabs squeezed to "P..", because app.css lets a root tab shrink to 0 and
@@ -1895,7 +1895,7 @@ button:not(.clickable-icon):not(:where([data-ink-plugin], [data-ink-plugin] *)) 
   font-weight: 500;
 }
 button:not(.clickable-icon):not(:where([data-ink-plugin], [data-ink-plugin] *)):hover { background: var(--ink-overlay); color: var(--ink-paper); border-color: var(--ink-hairline-emphasis); }
-/* the primary button is calm (2.3.0, INKLINER for the plugins, Tom 2026-12-02:
+/* the primary button is calm (2.3.0, INKLINER for the plugins, 2026-12-02:
    "removing the prominent accent color buttons like 'add task' which are
    distracting"): a quiet surface one step above the panel, paper text, a
    1 px hairline and the lit top edge, radius 10. What makes it primary is
@@ -1921,7 +1921,7 @@ button.mod-warning, .mod-warning { background: var(--ink-destructive); color: va
    The search line of a prompt (quick switcher, command palette, every picker) is
    excluded too: it is the prompt's own top line, a hairline under it that turns
    to the pen on focus (.prompt-input below). As a well its ring ran round all
-   four sides and the prompt's rounded corners cut it off (Tom, 2026-11-29). */
+   four sides and the prompt's rounded corners cut it off (2026-11-29). */
 :is(input[type="text"], input[type="search"], input[type="email"], input[type="password"],
 input[type="number"], input[type="date"], input[type="datetime-local"], input[type="time"],
 textarea, select, .dropdown):not(.metadata-container *):not(.prompt-input):not(.multi-select-input):not(.metadata-property-key-input):not(.metadata-input-text):not(:where([data-ink-plugin], [data-ink-plugin] *)) {
@@ -2537,7 +2537,7 @@ li.is-collapsed .list-bullet::after,
 .cm-strikethrough, .markdown-rendered del { color: var(--ink-paper-faint); text-decoration-color: var(--ink-paper-faint); }
 
 /* properties (frontmatter): mono labels, quiet divider, neutral focus */
-/* THE PROPERTIES BLOCK IS A PLAIN SECTION (2.3.5, Tom 3 Dec 2026, on a hover preview: "the properties collapse is
+/* THE PROPERTIES BLOCK IS A PLAIN SECTION (2.3.5, 3 Dec 2026, on a hover preview: "the properties collapse is
    broken UI"). The way Raycast shows metadata in a detail view: one small header, labelled rows divided by hairlines,
    folded to one quiet line. Open, a hairline under the rows; folded, the header row alone: no box, no pill, no line.
    app.css hangs the chevron 22 px left of the header (position: absolute) and draws a box with a 2 px focus ring on
@@ -2622,7 +2622,7 @@ body .metadata-container.metadata-container.is-collapsed > .metadata-properties-
 .metadata-property:focus-within .metadata-property-key-input { color: var(--ink-paper); }
 .metadata-add-button { color: var(--ink-paper-faint); }
 .metadata-add-button:hover { color: var(--ink-paper); }
-/* a pill is a chip, not a capsule (2.3.4, Tom 3 Dec 2026: "the badges shouldn't look like this with two lines"):
+/* a pill is a chip, not a capsule (2.3.4, 3 Dec 2026: "the badges shouldn't look like this with two lines"):
    a chip's 6 px corner, one line always, about one text line tall. A name too long for the row ends in "…"
    (ICOR Objects puts the whole name in a tooltip); several pills wrap as whole chips, never inside one.
    app.css gives the label word-break: break-word and no nowrap, which is what broke a name onto two lines. */
@@ -2656,12 +2656,12 @@ body .metadata-container.metadata-container.is-collapsed > .metadata-properties-
   overflow-wrap: normal;
 }
 .multi-select-pill:hover { border-color: var(--ink-hairline-emphasis); color: var(--ink-paper); }
-/* the remove button only on hover, over the end of the pill (Tom 2026-11-29): the pill keeps
+/* the remove button only on hover, over the end of the pill (2026-11-29): the pill keeps
    its width, the label fades under the button, nothing shifts */
 .multi-select-pill { position: relative; }
 /* Obsidian draws a hovered pill's border at --pill-border-width, and sets it to 0 for pills in properties
    (.metadata-property-value .multi-select-pill); the pill's own border here is 1px, so a hover took 2px off it, the
-   row reflowed and the pointer flickered at the pill's edge (Tom, 2026-11-29). The same weight, later: 1px. */
+   row reflowed and the pointer flickered at the pill's edge (2026-11-29). The same weight, later: 1px. */
 .multi-select-pill,
 .metadata-property-value .multi-select-pill,
 .multi-select-container .multi-select-pill {
@@ -2904,7 +2904,7 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { border-color: var(--ik
 /* An open drawer on a phone covers five sixths of the screen; Obsidian slides
    the note aside and leaves a strip of it showing at the edge. Under the
    scrim alone that strip read as a broken screen: the note's floating header
-   buttons and a canvas's controls stood beside the Bots tab or a chat (Tom's
+   buttons and a canvas's controls stood beside the Bots tab or a chat (an
    iPhone, 1 Dec 2026). Shaded almost solid in the drawer's own ground, it
    reads as the edge you tap to close. A colour, not opacity: Obsidian drives
    the backdrop's opacity while the drawer is dragged. */
@@ -2933,7 +2933,7 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { border-color: var(--ik
       Font-size overrides are legal only DOWNWARD (measured at 16px,
       rendered smaller: text shrinks inside a box that already fits). */
 
-/* the body voice, set where mermaid MEASURES (Tom 2026-08-29: INKLINE
+/* the body voice, set where mermaid MEASURES (2026-08-29: INKLINE
    faces, not the computer voice). Mono survives only in the cluster
    kicker, where the 16px->11px downshift leaves slack for its width. */
 body { --font-mermaid: var(--ink-font-body); }
@@ -2950,7 +2950,7 @@ body { --font-mermaid: var(--ink-font-body); }
 .mermaid {
   margin: var(--size-4-2, 8px) 0;
   display: flex;
-  justify-content: center; /* Tom 2026-08-28: diagrams center in the note */
+  justify-content: center; /* 2026-08-28: diagrams center in the note */
 }
 .mermaid svg {
   font-size: 13px !important;
@@ -2970,7 +2970,7 @@ body { --font-mermaid: var(--ink-font-body); }
 }
 .mermaid .node rect {
   rx: var(--ink-radius-subtle); ry: var(--ink-radius-subtle);
-  /* radius_subtle: the button/input rung (Tom 2026-08-29: friendlier
+  /* radius_subtle: the button/input rung (2026-08-29: friendlier
      corners, the INKLINE vibe). */
 }
 /* DIAMONDS STAY SHARP -- a settled ruling, do not re-derive (2026-08-29).
@@ -2980,7 +2980,7 @@ body { --font-mermaid: var(--ink-font-body); }
    arrowheads; a compensating center-origin scale shrinks RELATIVELY, so
    no fixed pair can cancel the growth across mermaid's 100-250px diamond
    widths -- the apex wanders off the edge endpoint mermaid computed
-   (Tom's screenshots, twice). Sharp diamonds with exact arrows beat
+   (the screenshots, twice). Sharp diamonds with exact arrows beat
    round diamonds with wandering arrows. Rounding lives only where the
    renderer gives it natively (rx on rects, actors, clusters, notes). */
 .mermaid .nodeLabel,
@@ -3023,7 +3023,7 @@ body { --font-mermaid: var(--ink-font-body); }
   /* the mask must be wider than the word: a spread shadow in the room's
      ink extends the masking box 5px past the glyphs on every side, so
      the edge line breaks around the label with visible air instead of
-     touching it (Tom 2026-08-29). A shadow, not padding: painted after
+     touching it (2026-08-29). A shadow, not padding: painted after
      layout, it never disturbs the box mermaid already measured (the
      foreignObject above unclips so the halo can paint). :not(:empty)
      guards the zero-size label groups unlabeled edges leave at origin. */
@@ -3040,7 +3040,7 @@ body { --font-mermaid: var(--ink-font-body); }
 }
 .mermaid .cluster-label {
   /* mermaid seats the kicker only 8px under the cluster's top edge --
-     too tight against the dashed boundary (Tom 2026-08-29). The
+     too tight against the dashed boundary (2026-08-29). The
      individual `translate` property COMPOSES with the g's transform
      attribute (a bare `transform` would REPLACE it and fling the label
      to the origin), so this nudges the label down post-layout. */
@@ -3059,7 +3059,7 @@ body { --font-mermaid: var(--ink-font-body); }
 
 /* the one accent: a node classed :::start or :::mark wears the marker.
    Semantic class names only; the theme owns the color. Marker TEXT on a
-   transparent fill (Tom 2026-08-28): legible in both rooms, and the pen
+   transparent fill (2026-08-28): legible in both rooms, and the pen
    reads as having circled the node rather than flooded it. */
 .mermaid .node.start rect, .mermaid .node.mark rect,
 .mermaid .node.start circle, .mermaid .node.mark circle,
@@ -3098,7 +3098,7 @@ body { --font-mermaid: var(--ink-font-body); }
   stroke-width: 1.5px !important;
 }
 .mermaid .messageText {
-  /* the dim voice is the FLOOR here (Tom 2026-08-28): at this size the
+  /* the dim voice is the FLOOR here (2026-08-28): at this size the
      faint voice stops reading on ink */
   fill: var(--ink-paper-dim) !important;
   stroke: none !important;
@@ -3299,7 +3299,7 @@ button:not(.clickable-icon):not(:where([data-ink-plugin], [data-ink-plugin] *)) 
 /* On a phone Obsidian places the notices itself (top, full width, left 0,
    above the navbar). The centring shift above assumes left: 50%, so there it
    pushed half of every notice off the left edge and cut its first words off
-   (Tom's iPhone, 1 Dec 2026). Obsidian's own phone placement stays. */
+   (the iPhone, 1 Dec 2026). Obsidian's own phone placement stays. */
 .is-phone .notice-container { transform: none; }
 
 /* ---------- rows: hover is one step, selected two ---------------------- */
@@ -3398,7 +3398,7 @@ body { --search-clear-button-color: color-mix(in srgb, var(--ink-paper) 70%, tra
    HOW THE DEFAULTS KEY, AND WHY (the ICOR stages, 1.8.0)
    -------------------------------------------------------------
    ICOR for Life groups its top folders by ICOR stage (the ICOR stages
-   contract, Tom 2026-11-23), flat at the root, no stage parent folders:
+   contract, 2026-11-23), flat at the root, no stage parent folders:
 
      Input    00 Daily Notes, 01 Inbox, 03 Journal     #5271FC
      Control  02 My Life, 04 Notes,
@@ -3407,7 +3407,7 @@ body { --search-clear-button-color: color-mix(in srgb, var(--ink-paper) 70%, tra
      Output   07 Planner, 08 Workbench                 #FD63FF
      Refine   09 AI                                    #f8a73e
 
-   03 Journal moved from Control to Input on 2026-12-02 (Tom: "Inside the
+   03 Journal moved from Control to Input on 2026-12-02 (decision: "Inside the
    courses, I thought it's an input concept, and therefore it would be
    blue"), and a type's own folder wears its type's colour (2.2b): Goals
    and Projects #8863F3 (teams), Habits #FD63FF (output).
@@ -3439,7 +3439,7 @@ body { --search-clear-button-color: color-mix(in srgb, var(--ink-paper) 70%, tra
    stage each became, so a vault that has not moved yet keeps a colour.
    "06 AI Team" and "03 WiP" are in no stage and render plain.
 
-   NO EXCLUSIONS (1.11.0, Tom 2026-11-28). Until 1.10.0 a
+   NO EXCLUSIONS (1.11.0, 2026-11-28). Until 1.10.0 a
    `[data-path*="/20"]` test kept date-nested trees (/2026/08) and the
    ICOR AI Chat plugin's session folders (`2026-08-30_1312_<slug>_<id>`)
    plain. The same substring caught every dated Workbench folder
@@ -3581,7 +3581,7 @@ body:not(.icor-rooms-off) .nav-folder-title:is([data-icor-kind="family"], :not([
 
 
 /* --- 1.3 the BRANCH: what is inside a coloured folder (1.11.0) ----
-   Tom, 2026-11-28: the content of a coloured folder takes that folder's
+   2026-11-28: the content of a coloured folder takes that folder's
    colour. Everything below a stage folder, at any depth, reads in the
    stage's colour: subfolders (date folders and AI Chat sessions
    included, since 1.11.0; until then they stayed plain) and every file.
@@ -3838,7 +3838,7 @@ body:not(.icor-rooms-off) .nav-folder-title:is(:not([data-icor-kind])[data-path^
 }
 
 /* --- 2.2b a type's own folder wears its type's colour (2.3.0) -----
-   Tom, 2026-12-02: goals and projects in the ICOR for Teams purple
+   2026-12-02: goals and projects in the ICOR for Teams purple
    (--ik-glow-teams), habits in Output pink "as it is tasks to do". The
    folder a type lives in (`folder` in _System/schema.json, whose `color`
    names a key of `palette`) wears that colour, and so does everything in
@@ -3988,7 +3988,7 @@ body:not(.icor-rooms-off) .nav-file-title[data-path="LICENSE.md"]:hover{
 
 
 /* ============================================================
-   THE RIBBON IN ICOR COLOURS (1.12.0, Tom 2026-11-29)
+   THE RIBBON IN ICOR COLOURS (1.12.0, 2026-11-29)
 
    The left ribbon holds two kinds of button: the ICOR for Life apps
    (each one opens a room or a tool of its own) and Obsidian's own
@@ -4057,7 +4057,7 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
    Generated by build.mjs. Edit the file under src/, never this one.
    --------------------------------------------------------------------- */
 /* ============================================================
-   BACKLINKS AS CARDS (1.13.0, Tom 2026-11-29)
+   BACKLINKS AS CARDS (1.13.0, 2026-11-29)
 
    Every mention of a note is shown where it was written: one group
    per source note, and under it each block that mentions this note
@@ -4100,7 +4100,7 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
   margin: var(--size-2-1, 2px) 0 10px 22px;
   padding: 0;
   /* Obsidian rounds this box (10px) and clips it, which cut the corners
-     off the first and last card (Tom, 2026-11-29): the cards round
+     off the first and last card (2026-11-29): the cards round
      themselves */
   border-radius: 0;
   overflow: visible;
@@ -4141,7 +4141,7 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
    Generated by build.mjs. Edit the file under src/, never this one.
    --------------------------------------------------------------------- */
 /* ============================================================
-   THE PICKER ROW (1.14.5, Tom 2026-11-29)
+   THE PICKER ROW (1.14.5, 2026-11-29)
 
    One way for every picker in the suite to show what it offers,
    instead of a bare path: a thumbnail (a picture) or an icon (any
@@ -4353,7 +4353,7 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
 .ik-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
 
 /* ---------- segmented control (INKLINERL, plugin kit 2.2.0) -----------
-   One control for 2 to 4 views or filters (ICOR-70, Tom 5 Dec 2026: "tabs
+   One control for 2 to 4 views or filters (ICOR-70, 5 Dec 2026: "tabs
    like this are not properly INKLINERL designed yet"). Our own look, not a
    reference product's (rule 21): a hairline track, the chosen segment a flat
    soft fill (no raised shadow, rule 18), the words in the text colour, the
@@ -4645,7 +4645,7 @@ body.is-mobile .ik-seg.ik-seg, body.is-mobile .ik-seg.ik-seg.ik-seg--sm { --ik-s
    the real sidebar ground, with the alpha key intact. Same picture, 72KB
    less theme.
 
-   CENTRED (1.11.0, Tom 2026-11-28: "seems offset to the right"). The box
+   CENTRED (1.11.0, 2026-11-28: "seems offset to the right"). The box
    was centred, but the artwork inside the image was not: 92px of
    transparent margin on the left and 67px on the right (dark), 133px and
    117px (light). Both are shifted left inside the same 640x160 canvas, to
@@ -4891,7 +4891,7 @@ body:not(.is-mobile).icor-scaffold-chrome .workspace-split.mod-left-split .works
  * Kept: collapse all, permanent under the same ruling.
  *
  * The suite launchers (Focus, the AI Team robot, Connect's) left this
- * row for Obsidian's left ribbon (Tom, 2026-11-23). Since 1.9.0 the theme
+ * row for Obsidian's left ribbon (2026-11-23). Since 1.9.0 the theme
  * does not style the row: what remains is Obsidian's own, drawn as app.css
  * draws it. NOTE for the scaffold: with the launchers in the ribbon, the
  * ribbon is their only visible route, so `icor-hide-ribbon` (src/80-ribbon.css)
@@ -4923,7 +4923,7 @@ body:not(.is-mobile).icor-scaffold-chrome .workspace-split.mod-left-split .works
  * prevent. An arm that matches nothing costs nothing and keeps a member on
  * an older Obsidian covered, so do not "clean up" the two that look dead.
  * ------------------------------------------------------------------ */
-/* The sort arm below is Tom's dated exception, 2026-08-30 ("sorting not needed"): one control under one toggle, its price written above, and it licenses no other only-route hide anywhere in the suite (Iris ruling, 2026-09-17). */
+/* The sort arm below is a dated exception, 2026-08-30 ("sorting not needed"): one control under one toggle, its price written above, and it licenses no other only-route hide anywhere in the suite (Iris ruling, 2026-09-17). */
 body.icor-scaffold-chrome .nav-buttons-container .clickable-icon[aria-label="New folder"],
 body.icor-scaffold-chrome .nav-buttons-container .clickable-icon:has(svg.lucide-folder-plus),
 body.icor-scaffold-chrome .nav-buttons-container .clickable-icon[aria-label="New note"],
@@ -5065,7 +5065,7 @@ body.is-mobile { --bases-table-row-height: var(--ik-touch, 44px); }
 .bases-view .bases-tr > .bases-td:first-child .bases-table-cell { padding-inline-start: var(--size-4-5, 20px); }
 .bases-view .bases-thead .bases-tr > .bases-td:first-child .bases-table-header { padding-inline-start: var(--size-4-3, 12px); }   /* + its label's own 8 px */
 
-/* the name: in the text colour, never underlined; only its type icon carries the type's colour (Tom, 5 Dec 2026:
+/* the name: in the text colour, never underlined; only its type icon carries the type's colour (5 Dec 2026:
    "the icon with color is enough and the titles don't need to have the same color") */
 .bases-view .bases-td[data-property="file.name"] .internal-link { color: var(--ik-text); font-weight: 450; text-decoration: none; }
 .bases-view .bases-td[data-property="file.name"] .internal-link:is(:hover, :focus-visible) {
@@ -5765,14 +5765,14 @@ body .ico-day-pill:hover .ico-day-pill__text {
 
 /* ---------- one divider above the mentions ------------------------------- */
 /* The note's block drew two hairlines 14 px apart: its own top rule and the
-   rule under its (empty) button row (Tom, 5 Dec, on a source note). One. */
+   rule under its (empty) button row (5 Dec, on a source note). One. */
 .embedded-backlinks > .nav-header {
   border-bottom: 0;
 }
 
 /* ---------- the type chip above the title -------------------------------- */
 /* ICOR Objects' type chip ("Source", "Person") sat 4 px over the title
-   (Tom, 5 Dec: too tight): 12 px, on the spacing scale. */
+   (5 Dec: too tight): 12 px, on the spacing scale. */
 .markdown-source-view .ico-type-badge-row,
 .markdown-reading-view .ico-type-badge-row {
   margin-bottom: var(--size-4-3, 12px);
@@ -5843,7 +5843,7 @@ body.is-mobile .menu .menu-item {
 }
 
 /* ---------- one header height across the window -------------------------- */
-/* Tom, 5 Dec: header rows "pixel perfect with sidebar headers". Every header
+/* 5 Dec: header rows "pixel perfect with sidebar headers". Every header
    row is Obsidian's --header-height, so their bottom hairlines make one line
    across the left sidebar, the note and the right sidebar. The note's view
    header was squeezed to 38.6 px by its column (it could shrink); a sidebar
@@ -5886,7 +5886,7 @@ body.is-mobile .menu .menu-item {
    layer on top, as myICOR wears it since November 2026:
 
    - No aura: a light across the top of the editor did not work in
-     Obsidian (Tom, 2026-11-20), so the brand layer here is depth only.
+     Obsidian (2026-11-20), so the brand layer here is depth only.
    - Depth and glass. Cards (callouts, embeds, the properties panel
      open in a note, Bases cards) are a faint fill with a lit 1px top
      edge and a long soft shadow; dialogs, menus and the command
@@ -6010,7 +6010,7 @@ body.inkline-gradient .prompt button.mod-cta{
 /* ==========================================================================
    91 · CALM NOTES (2.7.0): the person's words carry the page
 
-   ICOR-75. Tom, 5 Dec 2026, on the Demo vault's daily note: "love your
+   ICOR-75. 5 Dec 2026, on the Demo vault's daily note: "love your
    progress in UI clarity. can you come up with an improvement for the looks
    of our notes and daily notes too? it looks very cluttered right now and
    maybe if you give it the INKLINERL treatment too, it can be calmed down?"
@@ -6317,7 +6317,7 @@ body .callout > .callout-title + .callout-content {
 /* ==========================================================================
    92 · INSTANT CREATION (2.8.0): a new note opens at once, no dialog first
 
-   ICOR-77. Tom, 5 Dec 2026: "creating new notes or journal entries and
+   ICOR-77. 5 Dec 2026: "creating new notes or journal entries and
    probably also other content should never show an upfront panel like
    those. it blocks quick capture start. it should instantly open an empty
    note and in the sidebar and below title the properties to fill in if
@@ -6415,7 +6415,7 @@ body:not(.icor-props-folding) .ik-fresh .metadata-container:not(:focus-within) .
 /* ==========================================================================
    93 · AI EXPANSION CARD (2.9.0): what the AI added stands apart
 
-   ICOR-78. Tom, 5 Dec 2026: "I want the AI Expansion INKLINERL designed
+   ICOR-78. 5 Dec 2026: "I want the AI Expansion INKLINERL designed
    like a Card, so it stands out as a separate content vs my personal
    content." The design: 08 Workbench/2026-12-04 Linear UI study and
    INKLINER upgrade/design - AI Expansion card.md (mockups

@@ -38,7 +38,7 @@ for (const room of ['ink', 'paper']) {
 }
 
 /* ---------------------------------------------------------------------------
-   THE ICOR STAGES (1.8.0, the ICOR stages contract, Tom 2026-11-23). Each top
+   THE ICOR STAGES (1.8.0, the ICOR stages contract, 2026-11-23). Each top
    folder wears its stage's colour: INKLINE's stage colour in the ink room, the
    same hue darkened to 4.5:1 on paper in the paper room (the rule ICOR for
    Life - Interface uses on the schema's colours).
@@ -85,7 +85,7 @@ test('a folder inside a stage folder takes the stage colour, a named one keeps i
     assert.notEqual(now[room].n02journal.before.mask, now[room].floor.before.mask, 'Journal lost its own glyph');
     assert.equal(now[room].wfloor04.textColor, rgb(STAGE.control[room]), `a Notes subfolder is not Control in the ${room} room`);
     assert.equal(now[room].wfloor09.textColor, rgb(STAGE.refine[room]), `an AI subfolder is not Refine in the ${room} room`);
-    /* 1.11.0 (Tom, 2026-11-28): date folders and AI Chat sessions are in their stage too; until 1.10.0 they stayed plain */
+    /* 1.11.0 (2026-11-28): date folders and AI Chat sessions are in their stage too; until 1.10.0 they stayed plain */
     assert.equal(now[room].wdate03.textColor, rgb(STAGE.input[room]), `a Journal date folder is not Input in the ${room} room`);
     assert.equal(now[room].date2.textColor, rgb(STAGE.input[room]), `a Daily Notes month folder is not Input in the ${room} room`);
     assert.equal(now[room].session.textColor, rgb(STAGE.control[room]), `an AI Chat session folder is not in its stage in the ${room} room`);
@@ -93,7 +93,7 @@ test('a folder inside a stage folder takes the stage colour, a named one keeps i
 });
 
 /* ---------------------------------------------------------------------------
-   COLOURS PER TYPE (2.3.0, Tom 2026-12-02). 03 Journal is Input, and a type's
+   COLOURS PER TYPE (2.3.0, 2026-12-02). 03 Journal is Input, and a type's
    own folder wears its type's colour: Goals and Projects the ICOR for Teams
    purple, Habits Output pink; Key Elements and Topics stay Control, like
    02 My Life. What is inside a type's folder takes its colour too.

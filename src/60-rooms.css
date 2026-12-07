@@ -40,7 +40,7 @@
    HOW THE DEFAULTS KEY, AND WHY (the ICOR stages, 1.8.0)
    -------------------------------------------------------------
    ICOR for Life groups its top folders by ICOR stage (the ICOR stages
-   contract, Tom 2026-11-23), flat at the root, no stage parent folders:
+   contract, 2026-11-23), flat at the root, no stage parent folders:
 
      Input    00 Daily Notes, 01 Inbox, 03 Journal     #5271FC
      Control  02 My Life, 04 Notes,
@@ -49,7 +49,7 @@
      Output   07 Planner, 08 Workbench                 #FD63FF
      Refine   09 AI                                    #f8a73e
 
-   03 Journal moved from Control to Input on 2026-12-02 (Tom: "Inside the
+   03 Journal moved from Control to Input on 2026-12-02 (decision: "Inside the
    courses, I thought it's an input concept, and therefore it would be
    blue"), and a type's own folder wears its type's colour (2.2b): Goals
    and Projects #8863F3 (teams), Habits #FD63FF (output).
@@ -81,7 +81,7 @@
    stage each became, so a vault that has not moved yet keeps a colour.
    "06 AI Team" and "03 WiP" are in no stage and render plain.
 
-   NO EXCLUSIONS (1.11.0, Tom 2026-11-28). Until 1.10.0 a
+   NO EXCLUSIONS (1.11.0, 2026-11-28). Until 1.10.0 a
    `[data-path*="/20"]` test kept date-nested trees (/2026/08) and the
    ICOR AI Chat plugin's session folders (`2026-08-30_1312_<slug>_<id>`)
    plain. The same substring caught every dated Workbench folder
@@ -223,7 +223,7 @@
 
 
 /* --- 1.3 the BRANCH: what is inside a coloured folder (1.11.0) ----
-   Tom, 2026-11-28: the content of a coloured folder takes that folder's
+   2026-11-28: the content of a coloured folder takes that folder's
    colour. Everything below a stage folder, at any depth, reads in the
    stage's colour: subfolders (date folders and AI Chat sessions
    included, since 1.11.0; until then they stayed plain) and every file.
@@ -480,7 +480,7 @@
 }
 
 /* --- 2.2b a type's own folder wears its type's colour (2.3.0) -----
-   Tom, 2026-12-02: goals and projects in the ICOR for Teams purple
+   2026-12-02: goals and projects in the ICOR for Teams purple
    (--ik-glow-teams), habits in Output pink "as it is tasks to do". The
    folder a type lives in (`folder` in _System/schema.json, whose `color`
    names a key of `palette`) wears that colour, and so does everything in

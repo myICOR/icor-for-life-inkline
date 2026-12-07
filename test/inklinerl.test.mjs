@@ -1,6 +1,6 @@
 /* THE INKLINERL GATE: the dense app layer (2.4.0, src/88-inklinerl.css).
  *
- * Tom, 4 Dec 2026, after the Linear study mockups: "update all the plugins
+ * 4 Dec 2026, after the Linear study mockups: "update all the plugins
  * and theme ... with this final design". inkline-design DESIGN.md §51. This
  * gate renders Obsidian's own DOM for each surface (read off the app,
  * 1.15.1), in both rooms, with the theme alone and behind every app.css this

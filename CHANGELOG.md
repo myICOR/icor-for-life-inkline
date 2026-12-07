@@ -28,7 +28,7 @@ GitHub; this file starts with 1.6.1.
 
 ### The AI Expansion card: what the AI added stands apart (ICOR-78)
 
-Tom (5 Dec 2026): "I want the AI Expansion INKLINERL designed like a Card, so it stands out as a separate content vs my personal content." The design: `design - AI Expansion card.md` (ICOR-59's workbench). New file `src/93-aix.css`; ICOR Journal 1.13.0 and ICOR Objects 1.19.0 put the classes on. Only tokens; no marker; the file stays plain Markdown.
+Feedback (5 Dec 2026): "I want the AI Expansion INKLINERL designed like a Card, so it stands out as a separate content vs my personal content." The design: `design - AI Expansion card.md` (ICOR-59's workbench). New file `src/93-aix.css`; ICOR Journal 1.13.0 and ICOR Objects 1.19.0 put the classes on. Only tokens; no marker; the file stays plain Markdown.
 
 - **One flat card** for a journal entry's `## AI Expansion` section, from its heading to the line before the next `#` or `##` heading (or the end): a 1 px ring in `--ik-border-2`, the surface fill, the 12 px corner (`--ik-r-md`), 16 px inside, 24 px above and 16 px under it. No shadow: it does not float.
 - **The label** replaces the heading: the AI glyph (INKLINE's `sparkle`, 13 px, in `--aix-glyph`: the Refine place light on ink, the paper Refine glyph on paper; the glyph only, never the ring, fill or words) and "AI expansion" in 12 px, 500, text-2. With the cursor on the heading line it shows raw (`## ` in text-3) in 12 px monospace on the same 16 px row, so nothing jumps. The cursor in the AI's text deepens the ring to text-3.
@@ -43,7 +43,7 @@ Tom (5 Dec 2026): "I want the AI Expansion INKLINERL designed like a Card, so it
 
 ### Instant creation: a new note opens at once, no dialog first (ICOR-77)
 
-Tom (5 Dec 2026): "creating new notes or journal entries and probably also other content should never show an upfront panel like those. it blocks quick capture start. it should instantly open an empty note and in the sidebar and below title the properties to fill in if needed". The design: `design - Instant creation.md` (ICOR-59's workbench). The plugins make the note and put the cursor in its title (ICOR kit 1.9.0, `fresh.ts`); the theme dresses what they draw (`src/92-instant.css`), and each plugin bundles a plain fallback.
+Feedback (5 Dec 2026): "creating new notes or journal entries and probably also other content should never show an upfront panel like those. it blocks quick capture start. it should instantly open an empty note and in the sidebar and below title the properties to fill in if needed". The design: `design - Instant creation.md` (ICOR-59's workbench). The plugins make the note and put the cursor in its title (ICOR kit 1.9.0, `fresh.ts`); the theme dresses what they draw (`src/92-instant.css`), and each plugin bundles a plain fallback.
 
 - **The temporary title** ("Untitled note") is text-2 on a 14 % text-colour selection, so the first key replaces it.
 - **The fresh note's key hints**: one quiet line at the foot of the text column, "↵ start writing · ⇥ properties · esc discard", only while nothing is written.
@@ -56,7 +56,7 @@ Tom (5 Dec 2026): "creating new notes or journal entries and probably also other
 
 ### Calm notes: the person's words carry the page (ICOR-75)
 
-Tom, 5 Dec 2026: "it looks very cluttered right now and maybe if you give it the INKLINERL treatment too, it can be calmed down?" New file `src/91-calm.css`, the theme's part of the design `design - Calm notes.md`; ICOR Objects 1.17.0 (inline objects, the link look, days in words, the mentions block) and ICOR Journal 1.11.0 (the day head) do theirs. Only tokens; no marker on a note.
+5 Dec 2026: "it looks very cluttered right now and maybe if you give it the INKLINERL treatment too, it can be calmed down?" New file `src/91-calm.css`, the theme's part of the design `design - Calm notes.md`; ICOR Objects 1.17.0 (inline objects, the link look, days in words, the mentions block) and ICOR Journal 1.11.0 (the day head) do theirs. Only tokens; no marker on a note.
 
 ### Changed
 - **One title size for every note**: Obsidian's inline title 22 px, 600, a 28 px line (was 28 px), 16 px over the properties. A daily note's "Friday, 4 December 2026" is the same size.
@@ -81,14 +81,14 @@ Tom, 5 Dec 2026: "it looks very cluttered right now and maybe if you give it the
 
 ## [2.5.0] - 2026-12-05
 
-Bases in the INKLINERL look (ICOR-69, from the research "INKLINERL for Bases"; Tom, 5 Dec 2026: Bases are in the main navigation now, so they read like the rest of the app). New file `src/87-bases.css`, on Obsidian 1.15's own Bases variables first and its class names only where no variable exists. No new colour, no marker; done is the one state with a colour (`--ik-state-done`, the INKLINE green). The values (a status as glyph and word, dates in words, names without a type suffix, "13 goals · 2 overdue") are ICOR Objects' part, not this file's.
+Bases in the INKLINERL look (ICOR-69, from the research "INKLINERL for Bases"; 5 Dec 2026: Bases are in the main navigation now, so they read like the rest of the app). New file `src/87-bases.css`, on Obsidian 1.15's own Bases variables first and its class names only where no variable exists. No new colour, no marker; done is the one state with a colour (`--ik-state-done`, the INKLINE green). The values (a status as glyph and word, dates in words, names without a type suffix, "13 goals · 2 overdue") are ICOR Objects' part, not this file's.
 
 ### Changed
 - **Rows are 32 px, 44 px on touch**, set only through `--bases-table-row-height`, the number Obsidian's scroller reads to place every row, so scrolling, keys and taps stay right. No height is ever set on a row or cell. An open base takes the new height the next time it draws (reopen it, or switch views).
 - **One hairline per row, no grid.** No column lines; app.css's line above every row (which stacked into a bright double over the head, above each group and under the last row) is gone. One line under the head.
 - **Quiet heads**: 12 px in text-3, no type icons; the sort arrow small.
 - **The toolbar sits on the header height** (rule 20) with its menus as icons, their words kept for screen readers (clipped, not removed: Obsidian gives the buttons no other name). The views menu, the count (a quiet line without its icon) and New (in a ring, with its word) keep theirs. The items no longer overlap by 2 px.
-- **Names and chip words are in the text colour**; only the type's icon carries its colour (Tom, 5 Dec 2026: "the icon with color is enough and the titles don't need to have the same color"), in tables, cards and lists. Names are never underlined (only on hover or keyboard focus, faintly) and a long name ends in an ellipsis instead of being cut mid-letter. Names, the head and the group words line up 20 px in.
+- **Names and chip words are in the text colour**; only the type's icon carries its colour (5 Dec 2026: "the icon with color is enough and the titles don't need to have the same color"), in tables, cards and lists. Names are never underlined (only on hover or keyboard focus, faintly) and a long name ends in an ellipsis instead of being cut mid-letter. Names, the head and the group words line up 20 px in.
 - **Chips are 22 px with 8 px sides, filled**, one step fuller on a hovered row, so a hover never hides them; a short name ("Health") is no longer cut by a pixel.
 - **A date's link and calendar icons show only on a hovered or focused row** with a mouse (on touch they stay). A ticked checkbox is the done green.
 - **Group heads**: the value without "Status:", in a faint band, 36 px (44 on touch) and 8 px above their rows; Obsidian measures a table's group head before it places the rows, so this is safe.
@@ -107,7 +107,7 @@ Bases in the INKLINERL look (ICOR-69, from the research "INKLINERL for Bases"; T
 
 ## [2.4.1] - 2026-12-05
 
-Notes and their mentions, closer (ICOR-63, the INKLINERL audit of notes and backlinks; Tom, 5 Dec 2026). New file `src/89-notes.css`. CSS on Obsidian's own classes only: ICOR Objects styles its own mentions block itself. No new colour, and none of it uses the marker.
+Notes and their mentions, closer (ICOR-63, the INKLINERL audit of notes and backlinks; 5 Dec 2026). New file `src/89-notes.css`. CSS on Obsidian's own classes only: ICOR Objects styles its own mentions block itself. No new colour, and none of it uses the marker.
 
 ### Changed
 - **The mentions start 32 px under the last line.** Obsidian pads the editor 100 px at its foot and, on a short note, grows the editor to fill the window, so Linked mentions began 140 to 340 px down (half the window on an empty person). With the mentions in the document the note ends where its words end and the mentions follow 32 px later; without them, Obsidian's padding stays. Reading view the same.
@@ -115,10 +115,10 @@ Notes and their mentions, closer (ICOR-63, the INKLINERL audit of notes and back
 - **Unlinked mentions is one quiet line until asked**: "Look for unlinked mentions" with a glass, in text-2. Opened, it is the section it was. When nothing links to the note, its own block keeps only that line: no "Linked mentions 0" over "No backlinks found." (the side pane keeps its head with 0, without the empty sentence).
 - **Mention rows have room**: "Linked mentions" in the section size with its count in text-2; 8 px under the head, between a note's row and its sentences and between two sentences, 12 px between two notes. A note's own count ("1") shows on hover only. The name in a sentence is in the text colour, the sentence around it in text-2.
 - **Date chips** (ICOR Objects' days in a note) read in the text colour with a hairline under them, dashed when the day has no note yet; the line is a text decoration, so a chip no longer makes its line taller (27.9 px in a 26.9 px line).
-- **The type chip above the title** ("Source", "Person") has 12 px under it instead of 4 (Tom, 5 Dec: too tight).
+- **The type chip above the title** ("Source", "Person") has 12 px under it instead of 4 (5 Dec: too tight).
 - **Inline code has room**: 6 px each side and the 6 px corner (was 2 by 4 px with an 8 px corner), and a code chip that breaks over two lines keeps its padding on both pieces.
 - **Icons sit on the first line** (INKLINERL rule 17): a note name that wraps in the backlinks pane, and a menu item that wraps, keep their icon on the first line instead of the middle of the block; a one-line row stays 32 px (44 px on touch).
-- **One header height across the window** (Tom, 5 Dec: "pixel perfect with sidebar headers"). The note's view header is Obsidian's `--header-height` (its column squeezed it to 38.6 px), and a sidebar pane's header row (backlinks, outline, bookmarks) is at least that tall with its buttons in the middle (it was 41 px), so the hairlines under the tab strips and under the headers run as two straight lines across the left sidebar, the note and the right sidebar (measured: every one at 40 and 80 px, both rooms). A shown search field grows the pane's header below that line.
+- **One header height across the window** (5 Dec: "pixel perfect with sidebar headers"). The note's view header is Obsidian's `--header-height` (its column squeezed it to 38.6 px), and a sidebar pane's header row (backlinks, outline, bookmarks) is at least that tall with its buttons in the middle (it was 41 px), so the hairlines under the tab strips and under the headers run as two straight lines across the left sidebar, the note and the right sidebar (measured: every one at 40 and 80 px, both rooms). A shown search field grows the pane's header below that line.
 - **The note title has 22 px under it** (0.8em; it was 1.4em, 39 px, over the first line).
 - **The plugin kit's `.ik-panel` is flat** (INKLINERL rule 18: a soft shadow only on what floats): the lit top edge and one ring instead of the depth shadow.
 - A note with nothing linking to it shows no divider over its one "Look for unlinked mentions" line; a key on the right of a menu item sits on its first line.
@@ -129,7 +129,7 @@ Notes and their mentions, closer (ICOR-63, the INKLINERL audit of notes and back
 
 ## [2.4.0] - 2026-12-04
 
-INKLINERL: the dense app layer, learned from Linear (Tom, 4 Dec 2026, after the mockups: "update all the plugins and theme ... with this final design"; ICOR-59; inkline-design DESIGN.md §51). New file `src/88-inklinerl.css`. No new colour, and none of it uses the marker.
+INKLINERL: the dense app layer, learned from Linear (4 Dec 2026, after the mockups: "update all the plugins and theme ... with this final design"; ICOR-59; inkline-design DESIGN.md §51). New file `src/88-inklinerl.css`. No new colour, and none of it uses the marker.
 
 ### Added
 - Tokens `--ik-row-dense` (32 px), `--ik-nav-h` (30 px), `--ik-r-xs` (6 px), `--ik-r-md` (12 px), `--ik-touch` (44 px) and `--ik-float-sm`, the small float for menus, suggesters and notices (paper at half strength). The command bar and dialogs keep `--ik-float`.
@@ -161,7 +161,7 @@ INKLINERL: the dense app layer, learned from Linear (Tom, 4 Dec 2026, after the 
 
 ## [2.3.6] - 2026-12-03
 
-The tab strip is calm, the INKLINER way (Tom, 3 Dec 2026: "fix tab design using INKLINER Raycast design").
+The tab strip is calm, the INKLINER way (3 Dec 2026: "fix tab design using INKLINER Raycast design").
 
 - Every tab is a 30 px row with the 8 px row corner, centred in the 40 px strip. Inactive tabs are plain text in the
   dim ink with a soft wash on hover; the vertical bar app.css draws between tabs is gone, and so are the capsule curves.
@@ -184,7 +184,7 @@ The tab strip is calm, the INKLINER way (Tom, 3 Dec 2026: "fix tab design using 
 
 ## [2.3.5] - 2026-12-03
 
-The properties block is a plain section, folded to one quiet row (Tom, 3 Dec 2026, on a hover preview card in Focus:
+The properties block is a plain section, folded to one quiet row (3 Dec 2026, on a hover preview card in Focus:
 "preview cards, the properties collapse is broken UI").
 
 - The header row has its chevron inside it, before the word "Properties": the 14 px fold chevron in the faint ink,
@@ -207,7 +207,7 @@ The properties block is a plain section, folded to one quiet row (Tom, 3 Dec 202
 
 ## [2.3.4] - 2026-12-03
 
-Pills are chips, one line each (Tom, 3 Dec 2026: "the badges shouldn't look like this with two lines").
+Pills are chips, one line each (3 Dec 2026: "the badges shouldn't look like this with two lines").
 
 - A pill in Properties and in a base cell (a link, a list item, a tag) has a chip's 6 px corner instead of a fully
   rounded capsule, is 22 px tall, and is always one line. A name too long for its row ends in "…"; ICOR Objects puts
@@ -276,14 +276,14 @@ Run-3 design review (INKLINER): the marker is never a ring, a fill or a frame.
 
 ## 2.3.0 (2026-12-02)
 
-- Note types have colours of their own (Tom, 2026-12-02). A type's own folder wears its type's colour, and so does
+- Note types have colours of their own (2026-12-02). A type's own folder wears its type's colour, and so does
   everything in it: `02 My Life/Goals` and `02 My Life/Projects` in the ICOR for Teams purple (#8863F3, #5B3AC0 on
   paper), `02 My Life/Habits` in Output pink "as it is tasks to do". Key Elements and Topics stay Control green.
 - `03 Journal` is Input blue, in the file tree and its Journal button in the ribbon: "Inside the courses, I thought it's
   an input concept, and therefore it would be blue." `_System/schema.json` says the same (`palette`, and a `color` per
   type); with ICOR for Life - Interface 1.2.0 the schema decides, these rules are the fallback without it.
 - `--ik-place-teams`, the teams shade for small text: #BBA6FF on ink, #5B3AC0 on paper, beside the four stages'.
-- The folder order of 2026-12-02 (Tom: "move inbox top, then daily notes then journal"): `00 Inbox`, `01 Daily Notes`,
+- The folder order of 2026-12-02 (decision: "move inbox top, then daily notes then journal"): `00 Inbox`, `01 Daily Notes`,
   `02 Journal` (Input) and `03 My Life` (Control, with Goals, Projects and Habits in their type colours) have their
   colours, icons and labels. The earlier 3.0 names (00 Daily Notes, 01 Inbox, 02 My Life, 03 Journal) keep theirs, so a
   vault that has not moved yet looks the same.
@@ -309,7 +309,7 @@ Run-3 design review (INKLINER): the marker is never a ring, a fill or a frame.
 
 ## 2.2.0 (2026-11-30)
 
-- The dark room is INKLINER's ink by default (Tom: "reconsider the styling/color of the surfaces"). The page is #090a0c,
+- The dark room is INKLINER's ink by default (decision: "reconsider the styling/color of the surfaces"). The page is #090a0c,
   the sidebars a step up (#0d0e11), cards and wells paper mixed into ink at 3.2 / 6 / 9 % (#111113, #171819), menus and
   the command bar on #15161a. Depth comes from light on a near-black ground, not from grey boxes.
   Graphite, 1.15.0's grey, stays under Style Settings -> Dark room.
@@ -345,7 +345,7 @@ Run-3 design review (INKLINER): the marker is never a ring, a fill or a frame.
 
 ## 2.0.0 (2026-11-30)
 
-INKLINER: INKLINE refined (Tom). The interface goes quiet so the one thing that matters can
+INKLINER: INKLINE refined . The interface goes quiet so the one thing that matters can
 be seen. The audit behind it is in the vault's `08 Workbench/2026-11-30 INKLINER Obsidian audit/`.
 
 - One marker. The marker (#FF5A2D) now marks the one action, the `.mod-cta` button, and nothing else. Off: the stroke
@@ -378,30 +378,30 @@ be seen. The audit behind it is in the vault's `08 Workbench/2026-11-30 INKLINER
 
 ## 1.15.0 (2026-11-29)
 
-- The ink room is a neutral graphite, not black (Tom): the dark mode's page is #191919 instead of near-black, the
+- The ink room is a neutral graphite, not black : the dark mode's page is #191919 instead of near-black, the
   sidebars a step deeper (#141414), cards and columns a step lighter (#202020), raised surfaces #2a2a2a and dialogs and
   menus #232323, all without a tint. Measured against common dark modes, and kept on the darker side so the room stays quiet. Text, the marker and the light room are unchanged.
-- A second shade per room (Tom), under Style Settings: the dark room is Graphite (the default above) or Ink, the full
+- A second shade per room , under Style Settings: the dark room is Graphite (the default above) or Ink, the full
   dark, neutral (page #111111, sidebar #0e0e0e, cards #1f1f1f); the light room is Cream (INKLINE's
   paper, the default) or Paper, a brighter page nearly white with white cards.
 
 
 ## 1.14.7 (2026-11-29)
 
-- Tabs show the hand too (Tom). Obsidian leaves a tab header on the arrow even where its icons read `--cursor`;
+- Tabs show the hand too . Obsidian leaves a tab header on the arrow even where its icons read `--cursor`;
   INKLINE gives it `cursor: var(--cursor)`, so 1.14.6's promise holds for tabs as well.
 
 
 ## 1.14.6 (2026-11-29)
 
-- The hand on everything you can click (Tom): ribbon icons, tabs, menu items, file rows and buttons now show the
+- The hand on everything you can click : ribbon icons, tabs, menu items, file rows and buttons now show the
   pointing hand on hover instead of the arrow. Obsidian draws them with `cursor: var(--cursor)` and sets that to the
   arrow on a computer; INKLINE sets it to the hand, as Obsidian does on phones. Links keep `--cursor-link`.
 
 
 ## 1.14.5 (2026-11-29)
 
-- The picker row (Tom): one way for every picker in the suite to show what it offers instead of a bare path. A
+- The picker row : one way for every picker in the suite to show what it offers instead of a bare path. A
   thumbnail for a picture or an icon for anything else, the name without its extension, the folder in a quiet second
   line, and the kind as a small badge (PNG, PDF). Plugins write `.ink-pick` markup in their suggestions; the theme draws
   it (src/66-pick.css). First used by ICOR AI Chat's picture picker.
@@ -415,20 +415,20 @@ be seen. The audit behind it is in the vault's `08 Workbench/2026-11-30 INKLINER
 ## 1.14.3 (2026-11-29)
 
 - Fixed: the search line of a prompt (quick switcher, command palette, every picker) was drawn as an ink well, its
-  focus ring round all four sides, and the prompt's rounded corners cut the ring off (Tom). Prompt search lines are
+  focus ring round all four sides, and the prompt's rounded corners cut the ring off . Prompt search lines are
   out of the well rule now: a hairline under them that turns to the pen on focus.
 
 
 ## 1.14.2 (2026-11-29)
 
-- Fixed, for real this time: pills in properties still lost 2px on hover and the pointer flickered at their edge (Tom).
+- Fixed, for real this time: pills in properties still lost 2px on hover and the pointer flickered at their edge .
   Obsidian sets `--pill-border-width: 0` for pills in properties with a heavier selector, which outweighed 1.14.1's
   fix; the theme now sets 1px at the same weight.
 
 
 ## 1.14.1 (2026-11-29)
 
-- Fixed: pills jumped on hover (Tom). Obsidian draws a hovered pill's border at `--pill-border-width`, which it leaves
+- Fixed: pills jumped on hover . Obsidian draws a hovered pill's border at `--pill-border-width`, which it leaves
   at 0, while INKLINE's pill has 1px: each hover took 2px off the pill and the row reflowed. The pill now keeps 1px.
 - Fixed: tooltips broke short labels onto two lines and spilled out of their box. Obsidian writes a fixed width and
   height on each tooltip, measured before INKLINE's padding; the label now takes its own size (up to 260px) and a
@@ -437,19 +437,19 @@ be seen. The audit behind it is in the vault's `08 Workbench/2026-11-30 INKLINER
 
 ## 1.14.0 (2026-11-29)
 
-- Pills in properties show their remove button only on hover (Tom). It sits over the end of the
+- Pills in properties show their remove button only on hover . It sits over the end of the
   pill, the label fading under it, so the pill keeps its width and nothing shifts; keyboard focus shows it too.
 
 
 ## 1.13.1 (2026-11-29)
 
-- Fixed: the first and last backlink card lost their rounded corners (Tom). Obsidian rounds and clips the box around
+- Fixed: the first and last backlink card lost their rounded corners . Obsidian rounds and clips the box around
   the cards; it no longer does in backlinks, and each card rounds itself.
 
 
 ## 1.13.0 (2026-11-29)
 
-- Backlinks as cards (Tom, 2026-11-29). In a note's own backlinks and in the side pane, each source is
+- Backlinks as cards (2026-11-29). In a note's own backlinks and in the side pane, each source is
   a group titled in the interface face (no longer small mono capitals), and each block that mentions the note is a card
   of its own under it: body type, a hairline edge, a 4px corner, indented beneath its source, no rule down the side. The
   match is no longer washed with the marker: the link is the mention. ICOR Objects 0.13.0 adds the source's type icon,
@@ -458,7 +458,7 @@ be seen. The audit behind it is in the vault's `08 Workbench/2026-11-30 INKLINER
 
 ## 1.12.0 (2026-11-29)
 
-- The ribbon in ICOR colours (Tom, 2026-11-29). In the left ribbon, each ICOR for Life app now takes the colour of its
+- The ribbon in ICOR colours (2026-11-29). In the left ribbon, each ICOR for Life app now takes the colour of its
   ICOR stage, the colour of its folder in the file tree: today's daily note in Input blue; the Journal, New object, the
   SQLite dashboards and the PDF highlights panel in Control green; the Planner in Output pink; AI chat, Terminal, the
   myICOR dashboard and the Focus map in Refine orange. Obsidian's own tools keep the muted icon colour, so the apps stand
@@ -469,7 +469,7 @@ be seen. The audit behind it is in the vault's `08 Workbench/2026-11-30 INKLINER
 
 ## 1.11.0 (2026-11-28)
 
-- The content of a coloured folder takes that folder's colour (Tom, 2026-11-28). Everything inside a stage folder, at any
+- The content of a coloured folder takes that folder's colour (2026-11-28). Everything inside a stage folder, at any
   depth, now reads in the stage's colour: subfolders with their name and glyph as before, and now files and the collapse
   chevrons too, a step softer (70% of the stage colour over the row colour; chevrons at 60%), so the folder on top and
   the folder names still stand out. Hover, the open note and a selection keep their own colours.
@@ -479,7 +479,7 @@ be seen. The audit behind it is in the vault's `08 Workbench/2026-11-30 INKLINER
   branch (`data-icor-branch`) on every folder it colours; without it, the stage folders set it by full name (2.4).
 - Fixed: dated folders under a stage folder ("08 Workbench/2026-11-28 ...") showed grey. The `/20` test that kept date
   trees and AI Chat sessions plain also caught them; it is gone, and date folders and sessions are in their stage too.
-- The ICOR for Life banner is centred (Tom: "seems offset to the right"). The banner's box was centred, but the artwork
+- The ICOR for Life banner is centred (decision: "seems offset to the right"). The banner's box was centred, but the artwork
   inside the 640x160 image was not: 92px of transparent margin on the left and 67px on the right (dark), 133px and 117px
   (light). Both images are shifted left inside the same canvas, nothing cropped, and re-encoded at the same size.
 

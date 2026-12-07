@@ -11,7 +11,7 @@
    the real sidebar ground, with the alpha key intact. Same picture, 72KB
    less theme.
 
-   CENTRED (1.11.0, Tom 2026-11-28: "seems offset to the right"). The box
+   CENTRED (1.11.0, 2026-11-28: "seems offset to the right"). The box
    was centred, but the artwork inside the image was not: 92px of
    transparent margin on the left and 67px on the right (dark), 133px and
    117px (light). Both are shifted left inside the same 640x160 canvas, to

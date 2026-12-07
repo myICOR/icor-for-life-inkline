@@ -177,7 +177,7 @@ for (const host of [null, ...hostBuilds()]) {
       assert.match(src, /@media \(hover: hover\)[\s\S]*input::-webkit-calendar-picker-indicator { opacity: 0; }/);
     });
 
-    if (host) test(`names and chip words are in the text colour, never the type colour (Tom, 5 Dec) ${label}`, () => {
+    if (host) test(`names and chip words are in the text colour, never the type colour (5 Dec) ${label}`, () => {
       near(r.linkColor, TEXT[room], 'a name');
       near(r.pillText, TEXT[room], "a chip's words");
     });

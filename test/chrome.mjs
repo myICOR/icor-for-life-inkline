@@ -18,7 +18,7 @@ import { join } from 'node:path';
 import { tmpdir, homedir } from 'node:os';
 
 /* Chrome for Testing only (Playwright's or Puppeteer's download), never the person's own Chrome: a headless run of
-   /Applications/Google Chrome.app shares its process and can block the real one (Tom, 5 Dec 2026). CHROME_BIN
+   /Applications/Google Chrome.app shares its process and can block the real one (5 Dec 2026). CHROME_BIN
    overrides; with neither, the tests stop and say so. */
 function chromeForTesting() {
   const roots = [join(homedir(), 'Library/Caches/ms-playwright'), join(homedir(), '.cache/puppeteer/chrome')];

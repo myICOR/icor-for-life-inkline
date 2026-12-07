@@ -3,7 +3,7 @@
  * Until 1.8.0 the theme drew `.micor-tree-slot` - the class myICOR Connect put
  * on Obsidian's `.nav-buttons-container` - as a branded launcher row: centred
  * on a 24px grid, its own 4px gap and 8px margin, every suite launcher ranked
- * before the host's controls, all of it measured here. On 2026-11-23 Tom moved
+ * before the host's controls, all of it measured here. On 2026-11-23 the suite moved
  * every plugin launcher into Obsidian's left ribbon, so what is left in the row
  * is Obsidian's own (new note, new folder, sort, auto-reveal, collapse), and
  * the theme stops styling the slot. The gate now asserts the opposite of what

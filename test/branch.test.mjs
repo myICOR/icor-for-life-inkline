@@ -1,4 +1,4 @@
-/* The branch (1.11.0, Tom 2026-11-28): the content of a coloured folder takes
+/* The branch (1.11.0, 2026-11-28): the content of a coloured folder takes
  * that folder's colour.
  *
  * Measured behind Obsidian's own app.css (test/obsidian-host.mjs), because the
@@ -7,7 +7,7 @@
  * until the host's rows actually paint with it.
  *
  * The tree is nested the way Obsidian nests it (.nav-folder > .nav-folder-title
- * + .nav-folder-children), with the case Tom's screenshot showed: a dated
+ * + .nav-folder-children), with the case the screenshot showed: a dated
  * Workbench folder ("08 Workbench/2026-11-28 ...") and a README inside 08
  * Workbench, which rendered grey under a coloured Workbench until 1.10.0.
  */

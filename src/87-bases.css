@@ -118,7 +118,7 @@ body.is-mobile { --bases-table-row-height: var(--ik-touch, 44px); }
 .bases-view .bases-tr > .bases-td:first-child .bases-table-cell { padding-inline-start: var(--size-4-5, 20px); }
 .bases-view .bases-thead .bases-tr > .bases-td:first-child .bases-table-header { padding-inline-start: var(--size-4-3, 12px); }   /* + its label's own 8 px */
 
-/* the name: in the text colour, never underlined; only its type icon carries the type's colour (Tom, 5 Dec 2026:
+/* the name: in the text colour, never underlined; only its type icon carries the type's colour (5 Dec 2026:
    "the icon with color is enough and the titles don't need to have the same color") */
 .bases-view .bases-td[data-property="file.name"] .internal-link { color: var(--ik-text); font-weight: 450; text-decoration: none; }
 .bases-view .bases-td[data-property="file.name"] .internal-link:is(:hover, :focus-visible) {

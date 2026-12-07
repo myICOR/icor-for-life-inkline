@@ -97,7 +97,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
  * Kept: collapse all, permanent under the same ruling.
  *
  * The suite launchers (Focus, the AI Team robot, Connect's) left this
- * row for Obsidian's left ribbon (Tom, 2026-11-23). Since 1.9.0 the theme
+ * row for Obsidian's left ribbon (2026-11-23). Since 1.9.0 the theme
  * does not style the row: what remains is Obsidian's own, drawn as app.css
  * draws it. NOTE for the scaffold: with the launchers in the ribbon, the
  * ribbon is their only visible route, so `icor-hide-ribbon` (src/80-ribbon.css)
@@ -129,7 +129,7 @@ body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-p
  * prevent. An arm that matches nothing costs nothing and keeps a member on
  * an older Obsidian covered, so do not "clean up" the two that look dead.
  * ------------------------------------------------------------------ */
-/* The sort arm below is Tom's dated exception, 2026-08-30 ("sorting not needed"): one control under one toggle, its price written above, and it licenses no other only-route hide anywhere in the suite (Iris ruling, 2026-09-17). */
+/* The sort arm below is a dated exception, 2026-08-30 ("sorting not needed"): one control under one toggle, its price written above, and it licenses no other only-route hide anywhere in the suite (Iris ruling, 2026-09-17). */
 .nav-buttons-container .clickable-icon[aria-label="New folder"],
 .nav-buttons-container .clickable-icon:has(svg.lucide-folder-plus),
 .nav-buttons-container .clickable-icon[aria-label="New note"],

@@ -1,6 +1,6 @@
 /* THE PILL GATE: a property's pills are chips, one line each (2.3.4).
  *
- * Tom, 3 Dec 2026, with a screenshot of a Projects row: "the badges shouldn't
+ * 3 Dec 2026, with a screenshot of a Projects row: "the badges shouldn't
  * look like this with two lines". A link pill was a fully rounded capsule and
  * its name broke onto a second line (38 px tall), because app.css gives the
  * label word-break: break-word and never nowrap. INKLINER's corner law makes a

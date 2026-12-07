@@ -1,5 +1,5 @@
 /* ============================================================
-   BACKLINKS AS CARDS (1.13.0, Tom 2026-11-29)
+   BACKLINKS AS CARDS (1.13.0, 2026-11-29)
 
    Every mention of a note is shown where it was written: one group
    per source note, and under it each block that mentions this note
@@ -42,7 +42,7 @@
   margin: var(--size-2-1, 2px) 0 10px 22px;
   padding: 0;
   /* Obsidian rounds this box (10px) and clips it, which cut the corners
-     off the first and last card (Tom, 2026-11-29): the cards round
+     off the first and last card (2026-11-29): the cards round
      themselves */
   border-radius: 0;
   overflow: visible;

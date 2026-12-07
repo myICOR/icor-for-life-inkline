@@ -1,6 +1,6 @@
 /* THE TAB GATE: the tab strip is a calm row of tabs, the INKLINER way (2.3.6).
  *
- * Tom, 3 Dec 2026, with a screenshot of the tab strip with about fifteen tabs
+ * 3 Dec 2026, with a screenshot of the tab strip with about fifteen tabs
  * open: "fix tab design using INKLINER Raycast design". The active tab was a
  * pill with a ring, taller than the strip; every title was squeezed to "P..";
  * a vertical bar stood between tabs; the X was big and always there. app.css
@@ -38,7 +38,7 @@ import { hostBuilds } from './obsidian-host.mjs';
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const themeCss = readFileSync(process.env.THEME_CSS || resolve(repo, 'theme.css'), 'utf8');
 
-const TITLES = ['Projects', 'Project Phoenix brief', 'Weekly review', 'Paco', 'Product roadmap', 'Pricing page',
+const TITLES = ['Projects', 'Project Phoenix brief', 'Weekly review', 'Piet', 'Product roadmap', 'Pricing page',
   'Podcast notes', 'Planner', 'Goals 2027', 'Reading queue', 'Henrik Berg', 'Q4 board deck', 'Graph view',
   'Website relaunch', 'Inbox'];
 const ACTIVE = 12; /* past the right edge of a 900 px window when the strip is scrolled to its start */

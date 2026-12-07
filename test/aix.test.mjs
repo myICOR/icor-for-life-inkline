@@ -1,4 +1,4 @@
-/* AI EXPANSION CARD (2.9.0, ICOR-78): what the AI added stands apart. Tom, 5 Dec 2026: "I want the AI Expansion
+/* AI EXPANSION CARD (2.9.0, ICOR-78): what the AI added stands apart. 5 Dec 2026: "I want the AI Expansion
  * INKLINERL designed like a Card, so it stands out as a separate content vs my personal content." The design:
  * 08 Workbench/2026-12-04 Linear UI study and INKLINER upgrade/design - AI Expansion card.md. Read from
  * src/93-aix.css and the built theme.css. */

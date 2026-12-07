@@ -131,7 +131,7 @@
 .ik-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
 
 /* ---------- segmented control (INKLINERL, plugin kit 2.2.0) -----------
-   One control for 2 to 4 views or filters (ICOR-70, Tom 5 Dec 2026: "tabs
+   One control for 2 to 4 views or filters (ICOR-70, 5 Dec 2026: "tabs
    like this are not properly INKLINERL designed yet"). Our own look, not a
    reference product's (rule 21): a hairline track, the chosen segment a flat
    soft fill (no raised shadow, rule 18), the words in the text colour, the

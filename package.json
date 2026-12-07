@@ -1,6 +1,7 @@
 {
   "name": "myicor-inkline",
   "version": "2.10.1",
+  "author": "Paperless Movement S.L.",
   "private": true,
   "scripts": {
     "build": "node build.mjs",

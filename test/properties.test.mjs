@@ -1,7 +1,7 @@
 /* THE PROPERTIES GATE: the properties block is a plain section, folded to one
  * quiet row, never a card in a card (2.3.5).
  *
- * Tom, 3 Dec 2026, with a screenshot of a hover preview card in Focus: "preview
+ * 3 Dec 2026, with a screenshot of a hover preview card in Focus: "preview
  * cards, the properties collapse is broken UI". In the Gradient look the folded
  * properties were a glass box with the 18 px glass corner and 2 px of padding,
  * so a capsule; Obsidian's chevron hung over its left edge (app.css puts it at

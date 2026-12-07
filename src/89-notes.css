@@ -174,14 +174,14 @@ body .ico-day-pill:hover .ico-day-pill__text {
 
 /* ---------- one divider above the mentions ------------------------------- */
 /* The note's block drew two hairlines 14 px apart: its own top rule and the
-   rule under its (empty) button row (Tom, 5 Dec, on a source note). One. */
+   rule under its (empty) button row (5 Dec, on a source note). One. */
 .embedded-backlinks > .nav-header {
   border-bottom: 0;
 }
 
 /* ---------- the type chip above the title -------------------------------- */
 /* ICOR Objects' type chip ("Source", "Person") sat 4 px over the title
-   (Tom, 5 Dec: too tight): 12 px, on the spacing scale. */
+   (5 Dec: too tight): 12 px, on the spacing scale. */
 .markdown-source-view .ico-type-badge-row,
 .markdown-reading-view .ico-type-badge-row {
   margin-bottom: var(--size-4-3, 12px);
@@ -252,7 +252,7 @@ body.is-mobile .menu .menu-item {
 }
 
 /* ---------- one header height across the window -------------------------- */
-/* Tom, 5 Dec: header rows "pixel perfect with sidebar headers". Every header
+/* 5 Dec: header rows "pixel perfect with sidebar headers". Every header
    row is Obsidian's --header-height, so their bottom hairlines make one line
    across the left sidebar, the note and the right sidebar. The note's view
    header was squeezed to 38.6 px by its column (it could shrink); a sidebar
