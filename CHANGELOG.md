@@ -8,6 +8,13 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [3.0.0] - 2026-12-08
+
+### The ICOR for Life 3.0 launch version (8 Dec 2026)
+
+- **ICOR for Life - INKLINE 3.0.0 is the launch version of ICOR for Life 3.0**: the INKLINERL design for the whole suite, the plugins' INKLINERL layer, inline objects in every note and the Context sidebar, as 2.10.1 has them. It carries the suite's version, 3.0.
+- Nothing in your notes or settings changes; the theme only changes the look.
+
 ## [2.10.1] - 2026-12-05
 
 ### Flow qualification fixes (5 Dec 2026)
