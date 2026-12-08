@@ -125,3 +125,17 @@ test('the theme paints the banner without needing any plugin', () => {
   assert.match(themeCss, /\.nav-header:has\(a\.micor-banner\)::before\s*\{\s*display:\s*none/,
     'the painted banner no longer stands down for the injected anchor, so a plugin vault draws it twice');
 });
+
+/* 3.0.1: the shipped file carries no comments but the three it needs: the
+   one-line pointer to src/, the Style Settings block and the font notices
+   (the OFL wants its notice in every copy). */
+test('theme.css keeps only the source pointer, the @settings block and the font notices', () => {
+  const comments = themeCss.match(/\/\*[\s\S]*?\*\//g) ?? [];
+  assert.equal(comments.length, 3, `theme.css carries ${comments.length} comments`);
+  assert.match(comments[0], /the commented source is src\//);
+  assert.ok(comments.some((c) => /^\/\*\s*@settings\b/.test(c)), 'no @settings block');
+  const notice = comments.find((c) => /Open Font License/.test(c));
+  assert.ok(notice, 'no font notice');
+  for (const f of ['Inter', 'Instrument Sans', 'Caveat', 'Spline Sans Mono']) assert.match(notice, new RegExp(`${f}\\s+Copyright`), `${f}'s copyright line`);
+  assert.match(notice, /PERMISSION & CONDITIONS/, 'the licence text itself');
+});

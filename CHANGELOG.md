@@ -8,6 +8,18 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [3.0.1] - 2026-12-08
+
+### Clean for the community directory's review (8 Dec 2026)
+
+- **Requires Obsidian 1.11.4 or newer** (was 1.5.8), the version the ICOR for Life suite's core plugins need. On an older Obsidian, 3.0.0 stays installed.
+- **theme.css is about a fifth smaller** (558 KB, was 690 KB): the built file carries no comments. The commented source stays in `src/`; the shipped file keeps the Style Settings block and the font notices.
+- **Underlines without the flagged properties**: links, notice buttons, ICOR Objects' date chips and a Bases name on hover set their underline as one `text-decoration` value, the same colour, style and thickness as before. A strikethrough and an underline in the text's own colour drop the extra colour.
+- **Hidden labels by opacity**: the Bases toolbar's menu words and the kit's icon-only segments stay for screen readers in a 1 px see-through box, as in the ICOR kit 1.15.0, in place of `clip-path`.
+- **Notice buttons** keep their 8 px between and 4 px between rows through `gap`; the AI expansion label leaves its indent to Obsidian.
+- Issues are open on this repository: README and CONTRIBUTING say so.
+- Nothing in your notes or settings changes, and nothing looks different.
+
 ## [3.0.0] - 2026-12-08
 
 ### The ICOR for Life 3.0 launch version (8 Dec 2026)

@@ -11,9 +11,19 @@ const css = raw.replace(/\/\*[\s\S]*?\*\//g, '');
 const built = readFileSync(new URL('../theme.css', import.meta.url), 'utf8');
 const rule = (sel) => { const i = css.indexOf(sel); assert.ok(i >= 0, `no rule for ${sel}`); const o = css.indexOf('{', i); return css.slice(o + 1, css.indexOf('}', o)); };
 
+/* Where a src/ layer lands in the built file: its first whole rule (theme.css ships without comments since 3.0.1, so a
+   layer is found by its rules, not its title; whitespace is compared loosely). */
+const flat = (s) => s.replace(/\s+/g, ' ');
+const layerAt = (file) => {
+  const src = readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').trim();
+  const first = flat(src.slice(0, src.indexOf('}') + 1));
+  const all = flat(built);
+  assert.equal(all.split(first).length - 1, 1, `${file}: its first rule is not in theme.css exactly once`);
+  return all.indexOf(first);
+};
+
 test('the layer is in the build, after calm notes (whose glyph table it reads)', () => {
-  assert.ok(built.includes('AI EXPANSION CARD (2.9.0)'));
-  assert.ok(built.indexOf('AI EXPANSION CARD (2.9.0)') > built.indexOf('CALM NOTES (2.7.0)'));
+  assert.ok(layerAt('93-aix.css') > layerAt('91-calm.css'));
 });
 
 test('the class contract is drawn: ik-aix, --first, --last, --fold, __label, and the glyph variable', () => {
