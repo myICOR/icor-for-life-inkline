@@ -91,10 +91,10 @@ body.is-mobile { --bases-table-row-height: var(--ik-touch, 44px); }
   border-radius: var(--ik-r-xs, 6px); background: var(--ik-fill-2); color: var(--ik-text-2);
   font-size: var(--ik-t-meta); font-variant-numeric: tabular-nums;
 }
-/* the menus show their icon; their word stays for screen readers (clipped, not display: none, which would leave
+/* the menus show their icon; their word stays for screen readers (a 1 px see-through box, not display: none, which would leave
    the buttons nameless: Obsidian gives them no aria-label) */
 .bases-header .bases-toolbar .bases-toolbar-item:not(.bases-toolbar-views-menu, .bases-toolbar-result-count, .bases-toolbar-new-item-menu) .text-button-label {
-  display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; white-space: nowrap;
 }
 /* New keeps its word, in a ring: the one way in, never the marker */
 .bases-header .bases-toolbar-new-item-menu .text-icon-button { margin-inline-start: var(--size-2-3, 6px); padding: 0 10px; color: var(--ik-text); box-shadow: inset 0 0 0 1px var(--ik-border-2); }
@@ -122,7 +122,7 @@ body.is-mobile { --bases-table-row-height: var(--ik-touch, 44px); }
    "the icon with color is enough and the titles don't need to have the same color") */
 .bases-view .bases-td[data-property="file.name"] .internal-link { color: var(--ik-text); font-weight: 450; text-decoration: none; }
 .bases-view .bases-td[data-property="file.name"] .internal-link:is(:hover, :focus-visible) {
-  text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px;
+  --ink-name-line: underline color-mix(in srgb, currentColor 40%, transparent); text-decoration: var(--ink-name-line); text-underline-offset: 3px;
 }
 .bases-view .bases-td .internal-link.ico-base-name { color: var(--ik-text); }
 /* a name too long for its column ends in an ellipsis, never cut mid-letter (rule 4) */

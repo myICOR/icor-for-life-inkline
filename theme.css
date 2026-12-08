@@ -1199,22 +1199,23 @@ strong, b, .cm-strong { font-weight: 640; }
 .markdown-rendered p { margin-block: 0 1.1em; }
 .markdown-rendered { line-height: var(--ink-content-lh); }
 
-/* links: text with a quiet underline at rest; hover draws it in the text's colour */
+/* links: text with a quiet underline at rest; hover draws it in the text's colour.
+   The underline is one `text-decoration` shorthand (line, colour, thickness) held in
+   --ink-link-line, so each state sets the whole line at once. */
 .markdown-rendered a,
 .cm-s-obsidian span.cm-link,
 .cm-s-obsidian span.cm-hmd-internal-link,
 .cm-s-obsidian span.cm-url {
-  text-decoration: underline;
-  text-decoration-color: var(--ik-border-2);
+  --ink-link-line: underline var(--ik-border-2) 1px;
+  text-decoration: var(--ink-link-line);
   text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
   transition: color 140ms var(--ink-ease-draw), text-decoration-color 140ms var(--ink-ease-draw);
 }
 .markdown-rendered a:hover,
 .cm-s-obsidian span.cm-hmd-internal-link:hover,
 .cm-s-obsidian span.cm-link:hover {
-  text-decoration: underline;
-  text-decoration-color: currentColor;
+  --ink-link-line: underline currentColor;   /* auto thickness on hover, as before */
+  text-decoration: var(--ink-link-line);
 }
 .external-link { background-image: none; padding-right: 0; }
 .external-link::after {
@@ -1412,7 +1413,7 @@ strong, b, .cm-strong { font-weight: 640; }
   font-size: 14px;
   color: var(--ink-paper-dim);
 }
-.empty-state-action:hover { color: var(--ink-paper); text-decoration: underline; text-decoration-color: currentColor; }
+.empty-state-action:hover { color: var(--ink-paper); text-decoration: underline; }
 
 /* tooltips: INKLINE's one tooltip (.ik-tip, inkline.css; DESIGN 13). A small
    label that names a control: no hand, no tilt, no arrow, no shadow.
@@ -2196,7 +2197,8 @@ select.dropdown:hover, select.dropdown:focus, select.dropdown:focus-visible {
 .setting-hotkey.has-conflict {
   background: var(--ink-destructive);
   color: var(--ink-on-destructive);
-  text-decoration: underline wavy;
+  --ink-conflict-line: underline wavy;
+  text-decoration: var(--ink-conflict-line);
   text-underline-offset: 3px;
 }
 .suggestion-note, .suggestion-flair, .suggestion-aux {
@@ -2534,7 +2536,7 @@ li.is-collapsed .list-bullet::after,
 /* footnotes, strikethrough, kbd */
 .footnote-ref, .footnotes { font-family: var(--ink-font-label); font-size: 0.8em; }
 .footnotes { color: var(--ink-paper-dim); border-top: 1px solid var(--ink-hairline); }
-.cm-strikethrough, .markdown-rendered del { color: var(--ink-paper-faint); text-decoration-color: var(--ink-paper-faint); }
+.cm-strikethrough, .markdown-rendered del { color: var(--ink-paper-faint); }
 
 /* properties (frontmatter): mono labels, quiet divider, neutral focus */
 /* THE PROPERTIES BLOCK IS A PLAIN SECTION (2.3.5, 3 Dec 2026, on a hover preview: "the properties collapse is
@@ -4425,7 +4427,7 @@ body:not(.icor-rooms-off) .side-dock-ribbon-action:is([aria-label="Open today's 
 .ik-seg.ik-seg > [aria-selected="true"] .ik-seg__count, .ik-seg.ik-seg > [aria-checked="true"] .ik-seg__count, .ik-seg.ik-seg > [aria-pressed="true"] .ik-seg__count { color: var(--ik-text-2, var(--text-muted)); }
 /* icon-only: a square segment; the name is its aria-label (Obsidian shows it on hover) */
 .ik-seg.ik-seg > .ik-seg__opt--icon, .ik-seg.ik-seg.ik-seg--icons > * { padding: 0; width: calc(var(--ik-seg-h) - 2 * var(--ik-seg-pad)); }
-.ik-seg__opt--icon .ik-seg__label, .ik-seg--icons .ik-seg__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ik-seg__opt--icon .ik-seg__label, .ik-seg--icons .ik-seg__label { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; white-space: nowrap; }
 /* the small one, for a 28 px bar inside a panel head */
 .ik-seg.ik-seg.ik-seg--sm { --ik-seg-h: 28px; }
 .ik-seg.ik-seg.ik-seg--sm > * { padding: 0 var(--size-4-2, 8px); font-size: var(--ik-t-meta, 12px); border-radius: var(--ik-r-chip, 6px); }
@@ -5038,10 +5040,10 @@ body.is-mobile { --bases-table-row-height: var(--ik-touch, 44px); }
   border-radius: var(--ik-r-xs, 6px); background: var(--ik-fill-2); color: var(--ik-text-2);
   font-size: var(--ik-t-meta); font-variant-numeric: tabular-nums;
 }
-/* the menus show their icon; their word stays for screen readers (clipped, not display: none, which would leave
+/* the menus show their icon; their word stays for screen readers (a 1 px see-through box, not display: none, which would leave
    the buttons nameless: Obsidian gives them no aria-label) */
 .bases-header .bases-toolbar .bases-toolbar-item:not(.bases-toolbar-views-menu, .bases-toolbar-result-count, .bases-toolbar-new-item-menu) .text-button-label {
-  display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; white-space: nowrap;
 }
 /* New keeps its word, in a ring: the one way in, never the marker */
 .bases-header .bases-toolbar-new-item-menu .text-icon-button { margin-inline-start: var(--size-2-3, 6px); padding: 0 10px; color: var(--ik-text); box-shadow: inset 0 0 0 1px var(--ik-border-2); }
@@ -5069,7 +5071,7 @@ body.is-mobile { --bases-table-row-height: var(--ik-touch, 44px); }
    "the icon with color is enough and the titles don't need to have the same color") */
 .bases-view .bases-td[data-property="file.name"] .internal-link { color: var(--ik-text); font-weight: 450; text-decoration: none; }
 .bases-view .bases-td[data-property="file.name"] .internal-link:is(:hover, :focus-visible) {
-  text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px;
+  --ink-name-line: underline color-mix(in srgb, currentColor 40%, transparent); text-decoration: var(--ink-name-line); text-underline-offset: 3px;
 }
 .bases-view .bases-td .internal-link.ico-base-name { color: var(--ik-text); }
 /* a name too long for its column ends in an ellipsis, never cut mid-letter (rule 4) */
@@ -5414,17 +5416,17 @@ body:not(.is-phone) .notice-container {
 }
 .notice > .notice-message { flex: 1 1 auto; min-width: 0; }
 .notice progress { flex-basis: 100%; }
-.notice .notice-button-container { column-gap: var(--size-4-2, 8px); }
+.notice .notice-button-container { gap: var(--size-4-1, 4px) var(--size-4-2, 8px); }   /* app.css's row gap, 8 px between buttons */
 .notice .notice-cta,
 .notice a,
 .notice button:not(.clickable-icon) {
   color: var(--ik-text);
-  text-decoration: underline;
-  text-decoration-color: var(--ik-border-2);
+  --ink-cta-line: underline var(--ik-border-2);
+  text-decoration: var(--ink-cta-line);
   text-underline-offset: 3px;
 }
 @media (hover: hover) {
-  .notice .notice-cta:hover { color: var(--ik-text); text-decoration-color: var(--ik-text-3); }
+  .notice .notice-cta:hover { color: var(--ik-text); --ink-cta-line: underline var(--ik-text-3); }
 }
 /* On a phone the toast sits above the bottom bar, the width of the screen
    less its margins, the way the quiet toast sits at the foot of the
@@ -5747,20 +5749,21 @@ body .ico-day-pill {
   color: var(--ik-text);
 }
 body .ico-day-pill .ico-day-pill__text {
+  --ink-day-line-style: solid;
+  --ink-day-line-color: var(--ik-border-2);
+  --ink-day-line: underline var(--ink-day-line-style) var(--ink-day-line-color) 1px;
   border-bottom: 0;
-  text-decoration: underline;
-  text-decoration-color: var(--ik-border-2);
-  text-decoration-thickness: 1px;
+  text-decoration: var(--ink-day-line);
   text-underline-offset: 4px;
 }
 body .ico-day-pill.is-unwritten {
   color: var(--ik-text-2);
 }
 body .ico-day-pill.is-unwritten .ico-day-pill__text {
-  text-decoration-style: dashed;
+  --ink-day-line-style: dashed;
 }
 body .ico-day-pill:hover .ico-day-pill__text {
-  text-decoration-color: currentColor;
+  --ink-day-line-color: currentColor;
 }
 
 /* ---------- one divider above the mentions ------------------------------- */
@@ -6486,7 +6489,6 @@ body:not(.icor-props-folding) .ik-fresh .metadata-container:not(:focus-within) .
   font-weight: 500;
   line-height: 16px;
   letter-spacing: 0;
-  text-indent: 0;
   white-space: nowrap;
 }
 .ik-aix__label .ik-aix__glyph {

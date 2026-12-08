@@ -156,20 +156,21 @@ body .ico-day-pill {
   color: var(--ik-text);
 }
 body .ico-day-pill .ico-day-pill__text {
+  --ink-day-line-style: solid;
+  --ink-day-line-color: var(--ik-border-2);
+  --ink-day-line: underline var(--ink-day-line-style) var(--ink-day-line-color) 1px;
   border-bottom: 0;
-  text-decoration: underline;
-  text-decoration-color: var(--ik-border-2);
-  text-decoration-thickness: 1px;
+  text-decoration: var(--ink-day-line);
   text-underline-offset: 4px;
 }
 body .ico-day-pill.is-unwritten {
   color: var(--ik-text-2);
 }
 body .ico-day-pill.is-unwritten .ico-day-pill__text {
-  text-decoration-style: dashed;
+  --ink-day-line-style: dashed;
 }
 body .ico-day-pill:hover .ico-day-pill__text {
-  text-decoration-color: currentColor;
+  --ink-day-line-color: currentColor;
 }
 
 /* ---------- one divider above the mentions ------------------------------- */

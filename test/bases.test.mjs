@@ -73,7 +73,7 @@ function fixture(room, host, touch) {
       rowShadow: cs('#r1').boxShadow, theadRowShadow: cs('#th-row').boxShadow, cellShadow: cs('#r0-name').boxShadow,
       thIcon: cs('#th-icon').display, theadBg: cs('#thead').backgroundColor, theadPos: cs('#thead').position, thName: { size: cs('#th-name').fontSize, color: cs('#th-name').color },
       bh: box('#bh').height, vh: box('#vh').height,
-      labels: { sort: [cs('#sort .text-button-label').display, box('#sort .text-button-label').width, cs('#sort .text-button-label').clipPath], views: box('#views .text-button-label').width, newer: box('#new .text-button-label').width, countIcon: cs('#count .text-button-icon').display },
+      labels: { sort: [cs('#sort .text-button-label').display, box('#sort .text-button-label').width, cs('#sort .text-button-label').opacity], views: box('#views .text-button-label').width, newer: box('#new .text-button-label').width, countIcon: cs('#count .text-button-icon').display },
       items: ['#views', '#count', '#sort', '#filter', '#new'].map((s) => [box(s).left, box(s).right]),
       link: { deco: cs('#r0-link').textDecorationLine, overflow: cs('#r0-link').textOverflow, w: box('#r0-link').width, cellW: box('#r0-name').width },
       pill: { h: box('#p0').height, l: cs('#p0').paddingLeft, r: cs('#p0').paddingRight, bg: cs('#p0').backgroundColor, w: box('#p0').width, text: q('#p0 .multi-select-pill-content').scrollWidth <= q('#p0 .multi-select-pill-content').clientWidth + 0.5 },
@@ -149,7 +149,7 @@ for (const host of [null, ...hostBuilds()]) {
     if (host) test(`the toolbar is on the header height; menu words are clipped, not removed; the count and New keep theirs ${label}`, () => {
       assert.equal(r.bh, 40, `the toolbar is ${r.bh} px, not Obsidian's --header-height (40 px)`);
       assert.equal(r.labels.sort[0], 'block', 'the Sort label is display: none, so the button has no name');
-      assert.ok(r.labels.sort[1] <= 2 && r.labels.sort[2] === "inset(50%)", `the Sort label still shows: ${JSON.stringify(r.labels)}`);
+      assert.ok(r.labels.sort[1] <= 2 && r.labels.sort[2] === "0", `the Sort label still shows: ${JSON.stringify(r.labels)}`);   // hidden by opacity, not clip-path (the directory's CSS scan, 8 Dec 2026)
       assert.ok(r.labels.views > 20 && r.labels.newer > 15, 'the views menu or New lost its word');
       assert.equal(r.labels.countIcon, 'none');
     });
