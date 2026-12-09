@@ -2169,6 +2169,8 @@ body .metadata-container.metadata-container.is-collapsed > .metadata-properties-
 .canvas-node { border-radius: var(--ink-radius-standard); }
 .canvas-node-container { background: var(--ink-2); border: 1px solid var(--ink-hairline); box-shadow: none; }
 
+.canvas-node-container > .canvas-node-content.markdown-embed { margin: 0; padding: 0; border: 0; }
+
 .canvas-wrapper { --shadow-border-accent: 0 0 0 0 transparent; }
 .canvas-node.is-selected .canvas-node-container,
 .canvas-node.is-focused .canvas-node-container { border-color: var(--ik-focus); box-shadow: none; }

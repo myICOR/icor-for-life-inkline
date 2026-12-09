@@ -8,6 +8,10 @@ Releases before 1.6.1 are described by their tags and release notes on
 GitHub; this file starts with 1.6.1.
 
 
+## [3.0.2] - 2026-12-09
+
+- **Coloured canvas cards are tinted edge to edge.** A card's content took the embed margin of transclusions (1em above and below), so a coloured card showed two dark bands inside its border. Canvas cards now have no embed margin, padding or thread.
+
 ## [3.0.1] - 2026-12-08
 
 ### Clean for the community directory's review (8 Dec 2026)

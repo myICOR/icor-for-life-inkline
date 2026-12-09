@@ -2613,6 +2613,11 @@ body .metadata-container.metadata-container.is-collapsed > .metadata-properties-
 /* canvas */
 .canvas-node { border-radius: var(--ink-radius-standard); }
 .canvas-node-container { background: var(--ink-2); border: 1px solid var(--ink-hairline); box-shadow: none; }
+/* a card's content is a .markdown-embed, but it is not a transclusion: no thread
+   and no margin. The theme's 1em embed margin above and below left two untinted
+   bands inside a coloured card, because Obsidian tints .canvas-node-content
+   (Tom, 9 Dec 2026: "an issue with the coloring of the blocks"). */
+.canvas-node-container > .canvas-node-content.markdown-embed { margin: 0; padding: 0; border: 0; }
 /* a selected or focused card is one hairline at 70% grey (2.3.3, run-3 round 2).
    app.css draws both in --color-accent, which this theme sets to the marker, as
    the card's border plus a 2 px ring (--shadow-border-accent); the ring goes, so
