@@ -254,17 +254,17 @@ body:not(.is-phone) .notice-container {
 }
 .notice > .notice-message { flex: 1 1 auto; min-width: 0; }
 .notice progress { flex-basis: 100%; }
-.notice .notice-button-container { column-gap: var(--size-4-2, 8px); }
+.notice .notice-button-container { gap: var(--size-4-1, 4px) var(--size-4-2, 8px); }   /* app.css's row gap, 8 px between buttons */
 .notice .notice-cta,
 .notice a,
 .notice button:not(.clickable-icon) {
   color: var(--ik-text);
-  text-decoration: underline;
-  text-decoration-color: var(--ik-border-2);
+  --ink-cta-line: underline var(--ik-border-2);
+  text-decoration: var(--ink-cta-line);
   text-underline-offset: 3px;
 }
 @media (hover: hover) {
-  .notice .notice-cta:hover { color: var(--ik-text); text-decoration-color: var(--ik-text-3); }
+  .notice .notice-cta:hover { color: var(--ik-text); --ink-cta-line: underline var(--ik-text-3); }
 }
 /* On a phone the toast sits above the bottom bar, the width of the screen
    less its margins, the way the quiet toast sits at the foot of the

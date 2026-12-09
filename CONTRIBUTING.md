@@ -1,6 +1,6 @@
 # Contributing to INKLINE
 
-This repository does not take pull requests. Bugs and ideas go to the ICOR for Life community at https://myicor.com.
+Bugs and ideas are welcome as GitHub issues in this repository, or in the ICOR for Life community at https://myicor.com. Pull requests are not merged here: a pull request is read as a suggestion and, if we take it, carried over by us with credit.
 
 ## License
 

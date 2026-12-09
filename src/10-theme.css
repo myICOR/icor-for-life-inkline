@@ -1066,22 +1066,23 @@ strong, b, .cm-strong { font-weight: 640; }
 .markdown-rendered p { margin-block: 0 1.1em; }
 .markdown-rendered { line-height: var(--ink-content-lh); }
 
-/* links: text with a quiet underline at rest; hover draws it in the text's colour */
+/* links: text with a quiet underline at rest; hover draws it in the text's colour.
+   The underline is one `text-decoration` shorthand (line, colour, thickness) held in
+   --ink-link-line, so each state sets the whole line at once. */
 .markdown-rendered a,
 .cm-s-obsidian span.cm-link,
 .cm-s-obsidian span.cm-hmd-internal-link,
 .cm-s-obsidian span.cm-url {
-  text-decoration: underline;
-  text-decoration-color: var(--ik-border-2);
+  --ink-link-line: underline var(--ik-border-2) 1px;
+  text-decoration: var(--ink-link-line);
   text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
   transition: color 140ms var(--ink-ease-draw), text-decoration-color 140ms var(--ink-ease-draw);
 }
 .markdown-rendered a:hover,
 .cm-s-obsidian span.cm-hmd-internal-link:hover,
 .cm-s-obsidian span.cm-link:hover {
-  text-decoration: underline;
-  text-decoration-color: currentColor;
+  --ink-link-line: underline currentColor;   /* auto thickness on hover, as before */
+  text-decoration: var(--ink-link-line);
 }
 .external-link { background-image: none; padding-right: 0; }
 .external-link::after {
@@ -1279,7 +1280,7 @@ strong, b, .cm-strong { font-weight: 640; }
   font-size: 14px;
   color: var(--ink-paper-dim);
 }
-.empty-state-action:hover { color: var(--ink-paper); text-decoration: underline; text-decoration-color: currentColor; }
+.empty-state-action:hover { color: var(--ink-paper); text-decoration: underline; }
 
 /* tooltips: INKLINE's one tooltip (.ik-tip, inkline.css; DESIGN 13). A small
    label that names a control: no hand, no tilt, no arrow, no shadow.
@@ -2063,7 +2064,8 @@ select.dropdown:hover, select.dropdown:focus, select.dropdown:focus-visible {
 .setting-hotkey.has-conflict {
   background: var(--ink-destructive);
   color: var(--ink-on-destructive);
-  text-decoration: underline wavy;
+  --ink-conflict-line: underline wavy;
+  text-decoration: var(--ink-conflict-line);
   text-underline-offset: 3px;
 }
 .suggestion-note, .suggestion-flair, .suggestion-aux {
@@ -2401,7 +2403,7 @@ li.is-collapsed .list-bullet::after,
 /* footnotes, strikethrough, kbd */
 .footnote-ref, .footnotes { font-family: var(--ink-font-label); font-size: 0.8em; }
 .footnotes { color: var(--ink-paper-dim); border-top: 1px solid var(--ink-hairline); }
-.cm-strikethrough, .markdown-rendered del { color: var(--ink-paper-faint); text-decoration-color: var(--ink-paper-faint); }
+.cm-strikethrough, .markdown-rendered del { color: var(--ink-paper-faint); }
 
 /* properties (frontmatter): mono labels, quiet divider, neutral focus */
 /* THE PROPERTIES BLOCK IS A PLAIN SECTION (2.3.5, 3 Dec 2026, on a hover preview: "the properties collapse is

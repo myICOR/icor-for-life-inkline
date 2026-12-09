@@ -287,7 +287,60 @@ function build() {
   return header + parts.join('\n');
 }
 
-const result = build();
+/* THE SHIPPED FILE CARRIES NO COMMENTS (3.0.1). The comments live in src/,
+   where they are read; theme.css is what Obsidian loads and what the
+   community directory weighs (it flagged 690 KB as larger than recommended,
+   140 KB of it comments). Two kinds stay, because something needs them:
+     - the Style Settings block (`/* @settings ... *\/`): the plugin reads
+       its YAML from the comment, and it is the theme's only settings UI;
+     - the font notices (the comment that names each typeface's copyright and
+       carries the SIL Open Font License text): the OFL asks for the notice in
+       every copy, and theme.css is the copy a member installs.
+   Plus one line at the top that says where the source is. Strings and url()
+   values are copied as they are, so a `/*` inside one is never taken for a
+   comment. */
+function keepComment(text) {
+  return /^\/\*\s*@settings\b/.test(text) || /\bCopyright\b/.test(text) && /Open Font License/.test(text);
+}
+
+function stripComments(css) {
+  let out = '';
+  let i = 0;
+  while (i < css.length) {
+    const c = css[i];
+    if (c === '/' && css[i + 1] === '*') {
+      const end = css.indexOf('*/', i + 2);
+      const stop = end === -1 ? css.length : end + 2;
+      const text = css.slice(i, stop);
+      if (keepComment(text)) out += text;
+      i = stop;
+      continue;
+    }
+    if (c === '"' || c === "'") {
+      let j = i + 1;
+      while (j < css.length && css[j] !== c) { if (css[j] === '\\') j++; j++; }
+      out += css.slice(i, j + 1);
+      i = j + 1;
+      continue;
+    }
+    if (css.startsWith('url(', i) && css[i + 4] !== '"' && css[i + 4] !== "'") {
+      const end = css.indexOf(')', i);
+      const stop = end === -1 ? css.length : end + 1;
+      out += css.slice(i, stop);
+      i = stop;
+      continue;
+    }
+    out += c;
+    i++;
+  }
+  /* what a removed comment leaves: trailing blanks and runs of empty lines */
+  return out.replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n');
+}
+
+const SHIPPED_HEADER =
+  `/* ICOR for Life - INKLINE. Built from src/ by build.mjs; the commented source is src/. */\n`;
+
+const result = SHIPPED_HEADER + stripComments(build());
 
 /* The plugin kit (2.1.0): src/68-kit.css also ships on its own as
    kit/ik-kit.css, for each ICOR plugin to bundle, so a plugin draws the same

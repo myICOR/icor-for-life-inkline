@@ -46,7 +46,7 @@ It connects to nothing.
 
 ## Getting started
 
-Requires Obsidian 1.5.8 or newer.
+Requires Obsidian 1.11.4 or newer (on an older Obsidian, version 3.0.0 stays installed).
 
 **Settings, Appearance, Themes, Manage**, search "ICOR for Life - INKLINE",
 install, use.
@@ -76,13 +76,15 @@ The plugin is optional. The theme is complete without it.
 ## Good to know
 
 - **Beta.** In daily use in a real vault, and you will find rough edges. If
-  something looks off, tell us in the ICOR for Life community at
-  https://myicor.com.
+  something looks off, open an issue here or tell us in the ICOR for Life
+  community at https://myicor.com.
 
 ## Support
 
-The ICOR for Life community at https://myicor.com. This repository does not
-take issues or pull requests.
+Bugs and ideas are welcome as issues in this repository, or in the ICOR for
+Life community at https://myicor.com. A pull request is read as a suggestion:
+if we take it, we carry it over ourselves, with credit. A security problem
+never goes in a public issue: see `SECURITY.md`.
 
 ## Licence
 

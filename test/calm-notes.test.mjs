@@ -10,9 +10,19 @@ const css = readFileSync(new URL('../src/91-calm.css', import.meta.url), 'utf8')
 const built = readFileSync(new URL('../theme.css', import.meta.url), 'utf8');
 const rule = (sel) => { const i = css.indexOf(sel); assert.ok(i >= 0, `no rule for ${sel}`); const o = css.indexOf('{', i); return css.slice(o + 1, css.indexOf('}', o)); };
 
+/* Where a src/ layer lands in the built file: its first whole rule (theme.css ships without comments since 3.0.1, so a
+   layer is found by its rules, not its title; whitespace is compared loosely). */
+const flat = (s) => s.replace(/\s+/g, ' ');
+const layerAt = (file) => {
+  const src = readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').trim();
+  const first = flat(src.slice(0, src.indexOf('}') + 1));
+  const all = flat(built);
+  assert.equal(all.split(first).length - 1, 1, `${file}: its first rule is not in theme.css exactly once`);
+  return all.indexOf(first);
+};
+
 test('the layer is in the build, after everything else it adjusts', () => {
-  assert.ok(built.includes('CALM NOTES (2.7.0)'));
-  assert.ok(built.indexOf('CALM NOTES (2.7.0)') > built.indexOf('NOTES AND MENTIONS (2.4.1)'));
+  assert.ok(layerAt('91-calm.css') > layerAt('89-notes.css'));
 });
 
 test('the size variables sit on the rooms, so they win over 10-theme\'s room blocks in the built theme', () => {
