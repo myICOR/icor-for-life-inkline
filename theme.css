@@ -2195,6 +2195,12 @@ body .metadata-container.metadata-container.is-collapsed > .metadata-properties-
   background: transparent;
 }
 
+.canvas-node-group.is-themed .canvas-group-label:not([contenteditable=true]),
+.canvas-node-group.is-themed .canvas-group-label:not([contenteditable=true]).mod-foreground-light,
+.canvas-node-group.is-themed .canvas-group-label:not([contenteditable=true]).mod-foreground-dark {
+  color: oklch(from var(--canvas-color) clamp(0, (0.59 - l) * 1000, 1) 0 0);
+}
+
 .progress-bar { background: var(--ink-track); border-radius: var(--ink-radius-pill); }
 
 input[type="range"]::-webkit-slider-runnable-track { background: var(--ink-track); }

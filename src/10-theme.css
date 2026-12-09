@@ -2682,6 +2682,18 @@ body .metadata-container.metadata-container.is-collapsed > .metadata-properties-
   color: var(--ink-paper-faint);
   background: transparent;
 }
+/* A coloured group's label sits on its full colour (Obsidian's rule), and the
+   words take dark ink on a light colour and paper on a dark one, read from the
+   colour's own lightness (oklch L, threshold 0.59), never from the theme's
+   on-accent pair, which INKLINE turns round for the marker and which left white
+   words on a yellow group (Tom, 9 Dec 2026: "readable at all time"). Measured
+   on the canvas palette and the hex colours members pick: yellow, orange, pink,
+   blue and brown get dark ink, purple, grey and the dark colours paper. */
+.canvas-node-group.is-themed .canvas-group-label:not([contenteditable=true]),
+.canvas-node-group.is-themed .canvas-group-label:not([contenteditable=true]).mod-foreground-light,
+.canvas-node-group.is-themed .canvas-group-label:not([contenteditable=true]).mod-foreground-dark {
+  color: oklch(from var(--canvas-color) clamp(0, (0.59 - l) * 1000, 1) 0 0);
+}
 
 /* progress bars are drawn ink, never chrome. There is deliberately no rule for
    the FILL here: .progress-bar-inner does not exist in Obsidian on any shipped
